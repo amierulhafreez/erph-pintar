@@ -206,11 +206,11 @@ service cloud.firestore {
     }
 
     match /access_codes/{codeId} {
-      // Allow single-document lookup by exact code string, while strictly restricting list to Admin only.
-      allow get: if true;
+      // Allow single-document lookup by exact code string for authenticated Google users only, while strictly restricting list to Admin only.
+      allow get: if isAuthenticated();
       allow list: if isAdmin();
       allow create, delete: if isAdmin() && (request.method == 'delete' || isValidAccessCode(request.resource.data));
-      allow update: if isValidAccessCode(request.resource.data) && (
+      allow update: if isAuthenticated() && isValidAccessCode(request.resource.data) && (
         isAdmin() ||
         (
           resource.data.status == 'unused' &&
@@ -218,7 +218,7 @@ service cloud.firestore {
           request.resource.data.code == resource.data.code &&
           request.resource.data.note == resource.data.note &&
           request.resource.data.createdAt == resource.data.createdAt &&
-          (!isAuthenticated() || request.resource.data.redeemedByUid == request.auth.uid)
+          request.resource.data.redeemedByUid == request.auth.uid
         )
       );
     }

@@ -196,6 +196,9 @@ export default function App() {
         );
       } else {
         setUserProfile(null);
+        setLocalLicense(null);
+        setLocalTrialSession(false);
+        simpanSesiPercubaanTempatan(false);
         setAuthLoading(false);
       }
     });
@@ -508,16 +511,17 @@ export default function App() {
     };
 
   const canAccessApp =
-    isUserLicensed(
+    !!currentUser &&
+    (isUserLicensed(
       currentUser,
       userProfile,
       localLicense,
       localTrialSession,
       activeSubjectKey
     ) ||
-    (!fullLicensedStatus &&
-      usedTrials === FREE_TRIAL_LIMIT &&
-      seventhTrialRphId === rph.id);
+      (!fullLicensedStatus &&
+        usedTrials === FREE_TRIAL_LIMIT &&
+        seventhTrialRphId === rph.id));
 
   if (authLoading) {
     return (
@@ -544,16 +548,9 @@ export default function App() {
         currentSubjectKey={activeSubjectKey}
         onGoogleLogin={handleGoogleLogin}
         onGoogleLogout={handleGoogleLogout}
-        onStartLocalTrial={() => {
-          simpanSesiPercubaanTempatan(true);
-          setLocalTrialSession(true);
-          setShowUpgradeGate(false);
-        }}
         onBackToTrial={
-          remainingTrials > 0
+          currentUser && remainingTrials > 0
             ? () => {
-                simpanSesiPercubaanTempatan(true);
-                setLocalTrialSession(true);
                 setShowUpgradeGate(false);
               }
             : undefined

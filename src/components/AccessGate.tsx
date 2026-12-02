@@ -47,7 +47,6 @@ interface AccessGateProps {
   currentSubjectKey?: string;
   onGoogleLogin: () => Promise<void>;
   onGoogleLogout: () => Promise<void>;
-  onStartLocalTrial?: () => void;
   onBackToTrial?: () => void;
   onLicenseActivated: (
     updatedProfile?: UserProfileDoc,
@@ -62,7 +61,6 @@ export const AccessGate: React.FC<AccessGateProps> = ({
   currentSubjectKey = 'kimia',
   onGoogleLogin,
   onGoogleLogout,
-  onStartLocalTrial,
   onBackToTrial,
   onLicenseActivated,
 }) => {
@@ -88,6 +86,13 @@ export const AccessGate: React.FC<AccessGateProps> = ({
     e.preventDefault();
     setErrorMsg(null);
     setSuccessMsg(null);
+
+    if (!currentUser) {
+      setErrorMsg(
+        'Sila log masuk akaun Google anda pada Langkah 1 terlebih dahulu sebelum menebus Kod Akses Unik.'
+      );
+      return;
+    }
 
     if (!codeInput.trim()) {
       setErrorMsg('Sila masukkan kod akses unik anda terlebih dahulu.');
@@ -427,7 +432,7 @@ export const AccessGate: React.FC<AccessGateProps> = ({
           </div>
 
           <div className="flex items-center gap-2.5">
-            {onBackToTrial && remainingTrials > 0 && !isRevoked && (
+            {currentUser && onBackToTrial && remainingTrials > 0 && !isRevoked && (
               <button
                 type="button"
                 onClick={onBackToTrial}
@@ -590,18 +595,6 @@ export const AccessGate: React.FC<AccessGateProps> = ({
                 {authNotice && (
                   <div className="p-3 rounded-xl bg-amber-50 border border-amber-200 text-amber-800 text-xs leading-relaxed space-y-2">
                     <p>{authNotice}</p>
-                    {onStartLocalTrial && remainingTrials > 0 && (
-                      <button
-                        type="button"
-                        onClick={onStartLocalTrial}
-                        className="w-full py-2 px-3 rounded-lg bg-amber-600 hover:bg-amber-700 text-white font-bold text-xs transition flex items-center justify-center gap-1.5"
-                      >
-                        <span>
-                          Teruskan Percubaan Percuma Tanpa Popup ({remainingTrials}/{FREE_TRIAL_LIMIT} Baki)
-                        </span>
-                        <ArrowRight className="w-3.5 h-3.5" />
-                      </button>
-                    )}
                   </div>
                 )}
               </div>
@@ -728,13 +721,23 @@ export const AccessGate: React.FC<AccessGateProps> = ({
               </div>
 
               <form onSubmit={handleRedeem} className="space-y-3.5">
+                {!currentUser && (
+                  <div className="p-3 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 text-xs font-medium flex items-start gap-2">
+                    <AlertCircle className="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />
+                    <span>
+                      Sila <strong>Log Masuk Google (Langkah 1 di atas)</strong> terlebih dahulu untuk mengaktifkan Kod Akses Unik anda.
+                    </span>
+                  </div>
+                )}
+
                 <div>
                   <input
                     type="text"
                     value={codeInput}
+                    disabled={!currentUser || submitting}
                     onChange={(e) => setCodeInput(e.target.value.toUpperCase())}
-                    placeholder={`${codePrefix}-XXXXXX`}
-                    className={`w-full px-4 py-3 text-base font-mono tabular-nums font-bold tracking-widest uppercase rounded-xl border border-slate-300 focus:outline-hidden focus:ring-2 ${getFocusRingStyle()} bg-slate-50 text-slate-900 placeholder:text-slate-400`}
+                    placeholder={!currentUser ? 'Log masuk Google dahulu...' : `${codePrefix}-XXXXXX`}
+                    className={`w-full px-4 py-3 text-base font-mono tabular-nums font-bold tracking-widest uppercase rounded-xl border border-slate-300 focus:outline-hidden focus:ring-2 ${getFocusRingStyle()} bg-slate-50 text-slate-900 placeholder:text-slate-400 disabled:opacity-50 disabled:cursor-not-allowed`}
                   />
                 </div>
 
@@ -754,11 +757,13 @@ export const AccessGate: React.FC<AccessGateProps> = ({
 
                 <button
                   type="submit"
-                  disabled={submitting}
-                  className={`w-full py-3 px-5 rounded-xl ${getSubmitBtnStyle()} disabled:opacity-60 text-white font-bold text-xs sm:text-sm transition flex items-center justify-center gap-2 shadow-md`}
+                  disabled={!currentUser || submitting}
+                  className={`w-full py-3 px-5 rounded-xl ${getSubmitBtnStyle()} disabled:opacity-50 disabled:cursor-not-allowed text-white font-bold text-xs sm:text-sm transition flex items-center justify-center gap-2 shadow-md`}
                 >
                   <span>
-                    {submitting
+                    {!currentUser
+                      ? 'Log Masuk Google Dahulu Untuk Tebus Kod'
+                      : submitting
                       ? 'Mengesahkan Kod Akses...'
                       : 'Sahkan & Aktifkan Akses Tanpa Had'}
                   </span>

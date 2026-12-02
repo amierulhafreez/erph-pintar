@@ -387,7 +387,6 @@ export function isUserAdmin(
   profile?: UserProfileDoc | null,
   localLicense?: LocalLicenseState | null
 ): boolean {
-  if (localLicense?.isAdmin) return true;
   if (!user) return false;
   if (
     user.email &&
@@ -395,11 +394,13 @@ export function isUserAdmin(
   ) {
     return true;
   }
+  if (localLicense?.isAdmin) return true;
   return profile?.role === 'admin';
 }
 
 /**
  * Returns true ONLY if the user has full unlimited access (Admin or redeemed unique Access Code).
+ * Strictly requires an authenticated Google user.
  */
 export function isUserFullLicensed(
   user: User | null,
@@ -407,6 +408,7 @@ export function isUserFullLicensed(
   localLicense?: LocalLicenseState | null,
   subject?: string
 ): boolean {
+  if (!user) return false;
   if (isUserAdmin(user, profile, localLicense)) return true;
   if (profile?.accessStatus === 'revoked') return false;
 
@@ -495,19 +497,18 @@ export function getRemainingTrialCount(
 }
 
 /**
- * Returns true if the user can currently access the app (either Full Licensed OR logged-in with remaining Free Trial quota > 0).
+ * Returns true if the user can currently access the app (logged-in via Google AND either Full Licensed OR remaining Free Trial quota > 0).
  */
 export function isUserLicensed(
   user: User | null,
   profile: UserProfileDoc | null,
   localLicense?: LocalLicenseState | null,
-  localTrialSessionActive?: boolean,
+  _localTrialSessionActive?: boolean,
   subject?: string
 ): boolean {
+  if (!user) return false;
   if (isUserFullLicensed(user, profile, localLicense, subject)) return true;
   if (profile?.accessStatus === 'revoked') return false;
-  const hasLoggedInOrStartedTrial = !!user || !!localTrialSessionActive;
-  if (!hasLoggedInOrStartedTrial) return false;
   return getRemainingTrialCount(user, profile, localLicense, subject) > 0;
 }
 
@@ -661,7 +662,7 @@ export async function logKeluar(): Promise<void> {
 }
 
 /**
- * Redeem a unique 1-to-1 access code for the user (supports both Google-authenticated and direct code verification)
+ * Redeem a unique 1-to-1 access code for the user (strictly requires Google authentication first)
  */
 export async function tebusKodAksesUnik(
   rawCode: string,
@@ -672,6 +673,15 @@ export async function tebusKodAksesUnik(
   updatedProfile?: UserProfileDoc;
   localLicense?: LocalLicenseState;
 }> {
+  const user = auth.currentUser;
+  if (!user || !user.email) {
+    return {
+      success: false,
+      message:
+        'Sila log masuk dengan akaun Google anda terlebih dahulu sebelum menebus Kod Akses Unik. Setiap kod akses diikat kepada 1 akaun Google sahaja.',
+    };
+  }
+
   const normalizedCode = rawCode.trim().toUpperCase();
   if (normalizedCode.length < 3) {
     return {
@@ -680,8 +690,17 @@ export async function tebusKodAksesUnik(
     };
   }
 
-  // Master Admin Code shortcut for owner Cikgu Hafreez if popup is blocked
+  // Master Admin Code shortcut for owner Cikgu Hafreez (still requires Google login)
   if (normalizedCode === MASTER_ADMIN_CODE) {
+    const isOwnerEmail = ADMIN_EMAILS.some(
+      (e) => e.toLowerCase() === user.email?.toLowerCase()
+    );
+    if (!isOwnerEmail) {
+      return {
+        success: false,
+        message: 'Kod ini dikhaskan untuk akaun Admin rasmi sahaja.',
+      };
+    }
     const adminLic: LocalLicenseState = {
       code: MASTER_ADMIN_CODE,
       isAdmin: true,
@@ -696,7 +715,6 @@ export async function tebusKodAksesUnik(
     };
   }
 
-  const user = auth.currentUser;
   const codePath = `access_codes/${normalizedCode}`;
   const codeRef = doc(db, 'access_codes', normalizedCode);
 
@@ -748,26 +766,12 @@ export async function tebusKodAksesUnik(
     if (
       codeData.status === 'active' &&
       codeData.redeemedByUid &&
-      user &&
       codeData.redeemedByUid !== user.uid
     ) {
       return {
         success: false,
         message:
           'Kod akses ini telah pun ditebus oleh akaun Google yang lain. Setiap kod akses adalah unik untuk 1 individu sahaja.',
-      };
-    }
-
-    if (
-      codeData.status === 'active' &&
-      !user &&
-      codeData.redeemedByUid &&
-      codeData.redeemedByUid !== 'local_device_user'
-    ) {
-      return {
-        success: false,
-        message:
-          'Kod akses ini telah ditebus oleh pengguna lain. Sila log masuk dengan akaun Google yang berdaftar atau gunakan kod baharu.',
       };
     }
 
@@ -780,10 +784,10 @@ export async function tebusKodAksesUnik(
         code: codeData.code,
         status: 'active',
         note: codeData.note,
-        redeemedByUid: user?.uid || 'local_device_user',
-        redeemedByEmail: user?.email || 'pengguna@sekolah.edu.my',
+        redeemedByUid: user.uid,
+        redeemedByEmail: user.email,
         redeemedByName:
-          (user?.displayName || localProfil.namaGuru || 'Guru Cemerlang').slice(0, 140),
+          (user.displayName || localProfil.namaGuru || 'Guru Cemerlang').slice(0, 140),
         createdAt: codeData.createdAt,
         redeemedAt: nowIso,
       };
