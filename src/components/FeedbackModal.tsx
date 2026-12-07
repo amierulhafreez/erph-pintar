@@ -99,18 +99,51 @@ export const FeedbackModal: React.FC<FeedbackModalProps> = ({
 
     let serverSuccess = false;
 
-    // 1. Simpan terus ke backend API (Express Server -> file spreadsheet .csv)
+    // 1. Hantar ke backend API (/api/feedback -> Google Sheet + Telegram)
     try {
       const res = await fetch('/api/feedback', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(feedbackPayload),
       });
-      if (res.ok) {
+      const data = await res.json().catch(() => ({}));
+      if (res.ok && data?.success !== false) {
         serverSuccess = true;
       }
     } catch (err) {
       console.warn('API /api/feedback error:', err);
+    }
+
+    // 1b. Sandaran terus ke webhook MyTutorKimia (Google Sheet + Telegram) jika /api/feedback gagal
+    if (!serverSuccess) {
+      try {
+        const directEndpoint =
+          (import.meta.env.VITE_FEEDBACK_WEBHOOK_URL || '').trim() ||
+          'https://mytutorkimia.cikguhafreez.my/api/feedback';
+        const combinedMsg = hubungan.trim()
+          ? `${mesej.trim()}\n\nHubungan (Emel/Tel): ${hubungan.trim()}`
+          : mesej.trim();
+        const directRes = await fetch(directEndpoint, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            appName: 'e-RPH Pintar STEM',
+            category: kategori,
+            senderName: nama.trim(),
+            school: sekolah.trim(),
+            formLevel: `Guru (${subjek.trim()})`,
+            rating: penarafan,
+            chapterLabel: subjek.trim(),
+            message: combinedMsg,
+          }),
+        });
+        const directData = await directRes.json().catch(() => ({}));
+        if (directRes.ok && directData?.ok !== false) {
+          serverSuccess = true;
+        }
+      } catch (err) {
+        console.warn('Direct feedback webhook error:', err);
+      }
     }
 
     // 2. Simpan sandaran awan ke Firebase Firestore (jika online)
@@ -130,6 +163,10 @@ export const FeedbackModal: React.FC<FeedbackModalProps> = ({
     }
 
     setIsSubmitting(false);
+    if (!serverSuccess) {
+      setErrorMessage('Gagal menghantar maklum balas ke pelayan. Sila cuba sebentar lagi.');
+      return;
+    }
     setIsSuccess(true);
   };
 

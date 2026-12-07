@@ -360,17 +360,35 @@ Bagi SETIAP slot kelas yang ditemui, pulangkan:
 // PUSAT MAKLUM BALAS & SPREADSHEET KHAS e-RPH
 // ==========================================
 const SPREADSHEET_FILE = path.resolve(__dirname, 'data', 'maklum_balas_erph.csv');
+const TMP_SPREADSHEET_FILE = '/tmp/maklum_balas_erph.csv';
+const DEFAULT_FEEDBACK_WEBHOOK =
+  process.env.FEEDBACK_WEBHOOK_URL || 'https://mytutorkimia.cikguhafreez.my/api/feedback';
 
-function initSpreadsheetFile() {
-  const dir = path.dirname(SPREADSHEET_FILE);
+function getWritableSpreadsheetFile(): string {
+  try {
+    const dir = path.dirname(SPREADSHEET_FILE);
+    if (!fs.existsSync(dir)) {
+      fs.mkdirSync(dir, { recursive: true });
+    }
+    fs.accessSync(dir, fs.constants.W_OK);
+    return SPREADSHEET_FILE;
+  } catch {
+    return TMP_SPREADSHEET_FILE;
+  }
+}
+
+function initSpreadsheetFile(): string {
+  const targetFile = getWritableSpreadsheetFile();
+  const dir = path.dirname(targetFile);
   if (!fs.existsSync(dir)) {
     fs.mkdirSync(dir, { recursive: true });
   }
-  if (!fs.existsSync(SPREADSHEET_FILE)) {
+  if (!fs.existsSync(targetFile)) {
     // Write UTF-8 BOM (\uFEFF) so Excel opens Malay characters properly
     const header = '\uFEFF"Tarikh & Masa","Nama Guru","Sekolah","Subjek Diajar","Kategori","Penarafan (1-5)","Mesej Maklum Balas","Maklumat Hubungan"\n';
-    fs.writeFileSync(SPREADSHEET_FILE, header, 'utf8');
+    fs.writeFileSync(targetFile, header, 'utf8');
   }
+  return targetFile;
 }
 
 function escapeCsv(val: any): string {
@@ -379,10 +397,9 @@ function escapeCsv(val: any): string {
   return `"${str}"`;
 }
 
-// 1. Terima maklum balas baharu dan simpan ke dalam spreadsheet
-app.post('/api/feedback', (req, res) => {
+// 1. Terima maklum balas baharu, simpan CSV tempatan & hantar ke Google Sheet + Telegram
+app.post('/api/feedback', async (req, res) => {
   try {
-    initSpreadsheetFile();
     const { nama, sekolah, subjek, kategori, penarafan, mesej, emailAtauTelefon } = req.body || {};
 
     if (!nama || !sekolah || !subjek || !mesej) {
@@ -415,11 +432,58 @@ app.post('/api/feedback', (req, res) => {
       escapeCsv(emailAtauTelefon || '-'),
     ].join(',') + '\n';
 
-    fs.appendFileSync(SPREADSHEET_FILE, row, 'utf8');
+    try {
+      const targetFile = initSpreadsheetFile();
+      fs.appendFileSync(targetFile, row, 'utf8');
+    } catch (fsErr) {
+      console.warn('Local CSV feedback backup skipped:', fsErr);
+    }
+
+    // Forward to MyTutorKimia / Simulasi Kimia unified Google Sheet + Telegram webhook
+    const combinedMessage = emailAtauTelefon && String(emailAtauTelefon).trim()
+      ? `${String(mesej).trim()}\n\nHubungan (Emel/Tel): ${String(emailAtauTelefon).trim()}`
+      : String(mesej).trim();
+
+    let webhookOk = false;
+    let webhookError = '';
+    try {
+      const webhookRes = await fetch(DEFAULT_FEEDBACK_WEBHOOK, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          appName: 'e-RPH Pintar STEM',
+          category: kategori || 'Cadangan Penambahbaikan',
+          senderName: String(nama).trim(),
+          school: String(sekolah).trim(),
+          formLevel: `Guru (${String(subjek).trim()})`,
+          rating: Number(penarafan) || 5,
+          chapterLabel: String(subjek).trim(),
+          message: combinedMessage,
+        }),
+      });
+      const webhookJson: any = await webhookRes.json().catch(() => ({}));
+      if (webhookRes.ok && webhookJson?.ok !== false) {
+        webhookOk = true;
+      } else {
+        webhookError = webhookJson?.error || `HTTP ${webhookRes.status}`;
+      }
+    } catch (whErr: any) {
+      webhookError = whErr?.message || 'Webhook request failed';
+      console.error('Feedback webhook forwarding error:', whErr);
+    }
+
+    if (!webhookOk) {
+      return res.status(502).json({
+        success: false,
+        forwarded: false,
+        error: webhookError || 'Gagal menghantar maklum balas ke Google Sheet & Telegram.',
+      });
+    }
 
     return res.json({
       success: true,
-      message: 'Maklum balas anda telah berjaya disimpan ke dalam spreadsheet khas e-RPH!',
+      forwarded: true,
+      message: 'Maklum balas anda telah berjaya direkodkan dalam Google Sheet dan dihantar ke Telegram Cikgu Hafreez!',
     });
   } catch (err: any) {
     console.error('Error in /api/feedback:', err);
@@ -430,10 +494,10 @@ app.post('/api/feedback', (req, res) => {
 // 2. Muat turun fail spreadsheet khas .csv / Excel
 app.get('/api/feedback/export', (_req, res) => {
   try {
-    initSpreadsheetFile();
+    const targetFile = initSpreadsheetFile();
     res.setHeader('Content-Type', 'text/csv; charset=utf-8');
     res.setHeader('Content-Disposition', 'attachment; filename="maklum_balas_erph.csv"');
-    const content = fs.readFileSync(SPREADSHEET_FILE);
+    const content = fs.readFileSync(targetFile);
     return res.send(content);
   } catch (err: any) {
     return res.status(500).json({ success: false, error: err.message });
@@ -443,8 +507,8 @@ app.get('/api/feedback/export', (_req, res) => {
 // 3. Baca senarai maklum balas daripada spreadsheet untuk paparan Papan Pemuka Admin
 app.get('/api/feedback', (_req, res) => {
   try {
-    initSpreadsheetFile();
-    const raw = fs.readFileSync(SPREADSHEET_FILE, 'utf8');
+    const targetFile = initSpreadsheetFile();
+    const raw = fs.readFileSync(targetFile, 'utf8');
     const lines = raw.split('\n').filter((l) => l.trim().length > 0);
     // Remove header line
     const dataLines = lines.slice(1);
