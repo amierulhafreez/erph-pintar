@@ -138,7 +138,15 @@ export const WizardHeader: React.FC<WizardHeaderProps> = ({
             {/* Subject Switcher: If in Sains module, locked to Sains only. Otherwise allows major subject or Sains */}
             {onSubjekChange && (
               <div className="inline-flex items-center bg-slate-200/60 backdrop-blur-md p-0.5 rounded-full border border-white/80 shadow-[inset_0_1px_2px_rgba(0,0,0,0.06)]">
-                {portalSubject === 'sains' ? (
+                {portalSubject === 'sains-f1' ? (
+                  <span
+                    className="px-2.5 py-1 rounded-full text-xs font-extrabold apple-btn-violet shadow-xs flex items-center gap-1 select-none"
+                    title="Modul Sains Tingkatan 1 Kurikulum Persekolahan 2027 (KP2027)"
+                  >
+                    <Atom className="w-3.5 h-3.5" />
+                    <span>Sains T1 (KP2027)</span>
+                  </span>
+                ) : portalSubject === 'sains' ? (
                   <span
                     className="px-2.5 py-1 rounded-full text-xs font-extrabold apple-btn-icy shadow-xs flex items-center gap-1 select-none"
                     title="Modul Sains KSSM Tingkatan 2 – 5"

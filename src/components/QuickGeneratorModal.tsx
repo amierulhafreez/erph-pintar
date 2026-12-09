@@ -83,6 +83,8 @@ export const QuickGeneratorModal: React.FC<QuickGeneratorModalProps> = ({
           ? (currentSubjek === 'Sains' ? 'Sains' : 'Matematik')
           : portalSubject === 'matematik-tambahan'
           ? 'Matematik Tambahan'
+          : portalSubject === 'sains-f1'
+          ? 'Sains KP2027'
           : portalSubject === 'sains'
           ? 'Sains'
           : (currentSubjek === 'Sains' ? 'Sains' : 'Kimia');
@@ -214,6 +216,14 @@ export const QuickGeneratorModal: React.FC<QuickGeneratorModalProps> = ({
           ring: 'focus:ring-[#ab5e19]/30 focus:border-[#ab5e19]',
           highlightText: 'text-[#ab5e19]',
         };
+      case 'sains-f1':
+        return {
+          activeBtn: 'bg-violet-600 text-white border-violet-600 shadow-xs',
+          pillActive: 'bg-violet-600 text-white border-violet-600 shadow-xs ring-1 ring-violet-500/30',
+          badge: 'bg-violet-50 text-violet-700 border-violet-200',
+          ring: 'focus:ring-violet-500/30 focus:border-violet-500',
+          highlightText: 'text-violet-700',
+        };
       case 'sains':
         return {
           activeBtn: 'bg-sky-600 text-white border-sky-600 shadow-xs',
@@ -338,13 +348,15 @@ export const QuickGeneratorModal: React.FC<QuickGeneratorModalProps> = ({
     onClose();
   };
 
-  const isSingleSubj = portalSubject === 'sains' || portalSubject === 'matematik-tambahan' || portalSubject === 'matematik';
+  const isSingleSubj = portalSubject === 'sains' || portalSubject === 'sains-f1' || portalSubject === 'matematik-tambahan' || portalSubject === 'matematik';
 
   const btnClass =
     portalSubject === 'biologi'
       ? 'apple-btn-pink'
       : portalSubject === 'fizik'
       ? 'apple-btn-amber'
+      : portalSubject === 'sains-f1'
+      ? 'apple-btn-violet'
       : portalSubject === 'sains'
       ? 'apple-btn-icy'
       : portalSubject === 'matematik'
@@ -387,7 +399,15 @@ export const QuickGeneratorModal: React.FC<QuickGeneratorModalProps> = ({
               Mata Pelajaran
             </label>
             <div className={`grid ${isSingleSubj ? 'grid-cols-1' : 'grid-cols-2'} gap-1.5`}>
-              {portalSubject === 'sains' ? (
+              {portalSubject === 'sains-f1' ? (
+                <button
+                  type="button"
+                  className="py-1.5 px-2 rounded-lg text-xs font-bold border transition flex items-center justify-center gap-1 bg-violet-600 text-white border-violet-600 cursor-default"
+                >
+                  <Atom className="w-3 h-3" />
+                  <span>Sains T1 (KP2027)</span>
+                </button>
+              ) : portalSubject === 'sains' ? (
                 <button
                   type="button"
                   className="py-1.5 px-2 rounded-lg text-xs font-bold border transition flex items-center justify-center gap-1 bg-sky-600 text-white border-sky-600 cursor-default"

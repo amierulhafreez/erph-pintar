@@ -80,6 +80,8 @@ export const LandingPortal: React.FC<LandingPortalProps> = ({ openFeedbackOnLoad
         return <Atom className="w-7 h-7 text-[#c97523]" />;
       case 'sains':
         return <Sparkles className="w-7 h-7 text-sky-600" />;
+      case 'sains-f1':
+        return <Sparkles className="w-7 h-7 text-violet-600" />;
       case 'matematik':
         return <Calculator className="w-7 h-7 text-indigo-600" />;
       case 'matematik-tambahan':
@@ -99,6 +101,8 @@ export const LandingPortal: React.FC<LandingPortalProps> = ({ openFeedbackOnLoad
         return 'bg-gradient-to-br from-[#e69949]/20 via-[#fdf3e7] to-transparent border border-[#f4c99c] shadow-sm';
       case 'sains':
         return 'bg-gradient-to-br from-sky-500/15 via-cyan-500/10 to-transparent border border-sky-500/25 shadow-sky-500/10';
+      case 'sains-f1':
+        return 'bg-gradient-to-br from-violet-500/15 via-purple-500/10 to-transparent border border-violet-500/25 shadow-violet-500/10';
       case 'matematik':
         return 'bg-gradient-to-br from-indigo-500/15 via-blue-500/10 to-transparent border border-indigo-500/25 shadow-indigo-500/10';
       case 'matematik-tambahan':
@@ -123,6 +127,8 @@ export const LandingPortal: React.FC<LandingPortalProps> = ({ openFeedbackOnLoad
         return 'from-indigo-400/20 via-blue-300/10';
       case 'charcoal':
         return 'from-slate-500/20 via-zinc-400/10';
+      case 'violet':
+        return 'from-violet-400/25 via-purple-300/15';
       default:
         return 'from-slate-400/10 via-slate-300/5';
     }
@@ -143,6 +149,8 @@ export const LandingPortal: React.FC<LandingPortalProps> = ({ openFeedbackOnLoad
         return 'hover:border-indigo-500/50 hover:shadow-[0_20px_50px_-10px_rgba(99,102,241,0.22)]';
       case 'charcoal':
         return 'hover:border-slate-600/60 hover:shadow-[0_20px_50px_-10px_rgba(30,41,59,0.3)]';
+      case 'violet':
+        return 'hover:border-violet-500/50 hover:shadow-[0_20px_50px_-10px_rgba(124,58,237,0.22)]';
       default:
         return 'hover:border-slate-300';
     }
@@ -163,6 +171,8 @@ export const LandingPortal: React.FC<LandingPortalProps> = ({ openFeedbackOnLoad
         return 'bg-indigo-500/10 text-indigo-800 border-indigo-500/25';
       case 'charcoal':
         return 'bg-slate-700/10 text-slate-900 border-slate-700/25';
+      case 'violet':
+        return 'bg-violet-500/10 text-violet-800 border-violet-500/25';
       default:
         return 'bg-slate-100 text-slate-700 border-slate-200';
     }
@@ -183,6 +193,8 @@ export const LandingPortal: React.FC<LandingPortalProps> = ({ openFeedbackOnLoad
         return 'apple-btn-indigo';
       case 'charcoal':
         return 'apple-btn-charcoal';
+      case 'violet':
+        return 'apple-btn-violet';
       default:
         return 'bg-slate-900 hover:bg-slate-800 text-white';
     }
@@ -201,6 +213,8 @@ export const LandingPortal: React.FC<LandingPortalProps> = ({ openFeedbackOnLoad
         return 'text-indigo-600';
       case 'charcoal':
         return 'text-slate-700';
+      case 'violet':
+        return 'text-violet-600';
       default:
         return 'text-emerald-600';
     }
@@ -385,8 +399,13 @@ export const LandingPortal: React.FC<LandingPortalProps> = ({ openFeedbackOnLoad
 
                   {/* Title & Tagline */}
                   <div>
-                    <h3 className="text-2xl font-black text-slate-900 tracking-[-0.03em] flex items-center gap-2">
+                    <h3 className="text-2xl font-black text-slate-900 tracking-[-0.03em] flex items-center flex-wrap gap-2">
                       <span>{sub.name}</span>
+                      {sub.key === 'sains-f1' && (
+                        <span className="text-[10px] font-extrabold px-2.5 py-0.5 rounded-full bg-violet-600 text-white shadow-2xs">
+                          BAHARU • KP2027
+                        </span>
+                      )}
                       {!isReady && (
                         <span className="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-amber-500/15 text-amber-900 border border-amber-500/25">
                           Akan Datang

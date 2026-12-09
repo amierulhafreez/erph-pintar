@@ -263,3 +263,46 @@ export const PANDUAN_5E_HIKMAH = {
     cadanganMasa: '5 - 10 Minit',
   },
 };
+
+// ==========================================
+// DATA PEDAGOGI KHUSUS KURIKULUM PERSEKOLAHAN 2027 (KP2027)
+// ==========================================
+export const SENARAI_KOMPETENSI_KP2027 = [
+  '1. Perkembangan Diri (Kesedaran & Pengurusan Kendiri / Kerohanian / Sosial)',
+  '2. Komunikasi (Interpersonal, Intrapersonal & Kolaborasi)',
+  '3. Tanggungjawab (Kelestarian Alam Sekitar, Kewarganegaraan & Etika)',
+  '4. Fasih Digital (Pengurusan Data, Pemikiran Komputasional & Kandungan Digital)',
+  '5. Literasi Pelbagai (Multimodal, Visual, Media & Literasi Maklumat)',
+  '6. Kemahiran Berfikir (Kritis, Kreatif & Inovatif)',
+  '7. Pembelajaran Sepanjang Hayat (Belajar Cara Belajar & Budaya Membaca)',
+];
+
+export const SENARAI_KARAKTER_KP2027 = [
+  'Penyayang (Empati, prihatin & menghargai hidupan serta alam sekitar)',
+  'Berdaya Tahan (Growth mindset, tabah & tekun dalam penyiasatan saintifik)',
+  'Berupaya Memimpin (Proaktif, berintegriti & membimbing rakan dalam kumpulan)',
+  'Warganegara Aktif (Bertanggungjawab terhadap kelestarian & kesejahteraan komuniti)',
+];
+
+export const SENARAI_ELEMEN_NILAI_TAMBAH_KP2027 = [
+  'Matlamat Pembangunan Mampan (SDGs) & Kelestarian Alam',
+  'Pendidikan Kewangan',
+  'Pendidikan Keselamatan Jalan Raya (PKJR)',
+  'Sains, Teknologi, Kejuruteraan & Matematik (STEM)',
+  'Etika, Adab & Integriti Saintifik',
+  'Teknologi Maklumat & Fasih Digital',
+];
+
+export const SENARAI_TAHAP_PENGUASAAN_KP2027_BM = [
+  'TP1 (TAHU) - Murid boleh menyatakan sesuatu perkara dengan beradab berasaskan pengetahuan dan kemahiran.',
+  'TP2 (FAHAM) - Murid boleh menerangkan sesuatu perkara dengan beradab berasaskan pengetahuan dan kemahiran.',
+  'TP3 (BUAT) - Murid boleh membuat sesuatu perkara dengan beradab berasaskan pengetahuan dan kemahiran.',
+  'TP4 (AMAL) - Murid boleh mengamalkan perlakuan dengan beradab berasaskan pengetahuan dan kemahiran dalam kehidupannya secara kreatif dan inovatif.',
+];
+
+export const SENARAI_TAHAP_PENGUASAAN_KP2027_DLP = [
+  'TP1 (KNOW) - Pupils can state scientific facts respectfully based on knowledge and skills.',
+  'TP2 (UNDERSTAND) - Pupils can explain scientific concepts respectfully based on knowledge and skills.',
+  'TP3 (DO) - Pupils can carry out investigations/tasks respectfully based on knowledge and skills.',
+  'TP4 (PRACTICE) - Pupils can apply scientific practices respectfully, creatively and innovatively in daily life.',
+];

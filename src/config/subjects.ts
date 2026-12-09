@@ -1,4 +1,4 @@
-export type SubjectKey = 'kimia' | 'biologi' | 'fizik' | 'sains' | 'matematik' | 'matematik-tambahan';
+export type SubjectKey = 'kimia' | 'biologi' | 'fizik' | 'sains' | 'sains-f1' | 'matematik' | 'matematik-tambahan';
 
 export interface SubjectConfig {
   key: SubjectKey;
@@ -8,12 +8,12 @@ export interface SubjectConfig {
   formsLabel: string; // T4–T5
   badge: string; // Kimia T4–T5
   tagline: string;
-  themeColor: 'emerald' | 'pink' | 'cyan' | 'teal' | 'indigo' | 'amber' | 'charcoal';
+  themeColor: 'emerald' | 'pink' | 'cyan' | 'teal' | 'indigo' | 'amber' | 'charcoal' | 'violet';
   accentClass: string;
   heroGradient: string;
   btnClass: string;
   isReady: boolean;
-  dskpId: 'kimia' | 'biologi' | 'fizik' | 'sains' | 'matematik' | 'matematik-tambahan';
+  dskpId: 'kimia' | 'biologi' | 'fizik' | 'sains' | 'sains-f1' | 'matematik' | 'matematik-tambahan';
 }
 
 export const SUBJECTS: Record<SubjectKey, SubjectConfig> = {
@@ -77,6 +77,21 @@ export const SUBJECTS: Record<SubjectKey, SubjectConfig> = {
     isReady: true,
     dskpId: 'sains',
   },
+  'sains-f1': {
+    key: 'sains-f1',
+    codePrefix: 'SAINSF1',
+    name: 'Sains KP2027 (T1)',
+    shortName: 'Sains T1',
+    formsLabel: 'Tingkatan 1 (KP2027)',
+    badge: 'Sains T1 · KP2027',
+    tagline: 'Penyedia RPH Sains Tingkatan 1 Kurikulum Persekolahan 2027 (KP2027) — Kompetensi, Karakter & TP1–TP4',
+    themeColor: 'violet',
+    accentClass: 'violet',
+    heroGradient: 'from-violet-700 via-purple-700 to-fuchsia-700',
+    btnClass: 'apple-btn-violet',
+    isReady: true,
+    dskpId: 'sains-f1',
+  },
   matematik: {
     key: 'matematik',
     codePrefix: 'MATH',
@@ -116,6 +131,7 @@ export function getSubjectConfig(pathOrKey?: string): SubjectConfig {
   if (clean === 'biology' || clean === 'bio') return SUBJECTS.biologi;
   if (clean === 'physics') return SUBJECTS.fizik;
   if (clean === 'science') return SUBJECTS.sains;
+  if (clean === 'sains-f1' || clean === 'sains-kp2027' || clean === 'sains-t1' || clean === 'sains-tingkatan-1' || clean === 'science-f1' || clean === 'kp2027') return SUBJECTS['sains-f1'];
   if (clean === 'chemistry') return SUBJECTS.kimia;
 
   if (clean in SUBJECTS) {

@@ -612,7 +612,8 @@ export const AdminDashboardModal: React.FC<AdminDashboardModalProps> = ({
                     >
                       <option value="kimia">Kimia (KIMIA-)</option>
                       <option value="biologi">Biologi (BIO-)</option>
-                      <option value="sains">Sains (SAINS-)</option>
+                      <option value="sains">Sains T2–T5 (SAINS-)</option>
+                      <option value="sains-f1">Sains T1 KP2027 (SAINSF1-)</option>
                       <option value="fizik">Fizik (FIZIK-)</option>
                       <option value="matematik">Maths (MATH-)</option>
                       <option value="matematik-tambahan">AddMaths (ADDMATH-)</option>

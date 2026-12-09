@@ -1039,6 +1039,52 @@
   --tw-gradient-to: #818cf8 var(--tw-gradient-to-position) !important;
 }
 
+/* Violet Theme for Sains Tingkatan 1 KP2027 Module */
+.theme-violet .liquid-glass-mesh,
+.theme-violet.liquid-glass-mesh {
+  background: 
+    radial-gradient(at 5% 10%, rgba(124, 58, 237, 0.09) 0px, transparent 45%),
+    radial-gradient(at 95% 5%, rgba(168, 85, 247, 0.12) 0px, transparent 45%),
+    radial-gradient(at 80% 60%, rgba(139, 92, 246, 0.08) 0px, transparent 48%),
+    radial-gradient(at 15% 80%, rgba(245, 243, 255, 0.3) 0px, transparent 45%),
+    radial-gradient(at 50% 35%, rgba(109, 40, 217, 0.05) 0px, transparent 50%),
+    #f8fafc;
+}
+.theme-violet .apple-btn-emerald {
+  background: linear-gradient(135deg, #7c3aed 0%, #6d28d9 50%, #5b21b6 100%) !important;
+  color: #ffffff !important;
+  box-shadow: 0 4px 14px -2px rgba(124, 58, 237, 0.35), inset 0 1px 1px 0 rgba(255, 255, 255, 0.45) !important;
+}
+.theme-violet .apple-btn-emerald:hover {
+  background: linear-gradient(135deg, #6d28d9 0%, #5b21b6 50%, #4c1d95 100%) !important;
+}
+.theme-violet .bg-emerald-50, .theme-violet .bg-teal-50 { background-color: #f5f3ff !important; }
+.theme-violet .bg-emerald-100, .theme-violet .bg-teal-100 { background-color: #ede9fe !important; }
+.theme-violet .bg-emerald-200, .theme-violet .bg-teal-200 { background-color: #ddd6fe !important; }
+.theme-violet .bg-emerald-500, .theme-violet .bg-teal-500 { background-color: #8b5cf6 !important; }
+.theme-violet .bg-emerald-600, .theme-violet .bg-teal-600 { background-color: #7c3aed !important; }
+.theme-violet .bg-emerald-700, .theme-violet .bg-teal-700 { background-color: #6d28d9 !important; }
+.theme-violet .bg-emerald-800, .theme-violet .bg-teal-800 { background-color: #5b21b6 !important; }
+.theme-violet .text-emerald-600, .theme-violet .text-teal-600 { color: #7c3aed !important; }
+.theme-violet .text-emerald-700, .theme-violet .text-teal-700 { color: #6d28d9 !important; }
+.theme-violet .text-emerald-800, .theme-violet .text-teal-800 { color: #5b21b6 !important; }
+.theme-violet .text-emerald-900, .theme-violet .text-teal-900 { color: #4c1d95 !important; }
+.theme-violet .text-emerald-950 { color: #2e1065 !important; }
+.theme-violet .border-emerald-200, .theme-violet .border-teal-200 { border-color: #ddd6fe !important; }
+.theme-violet .border-emerald-300, .theme-violet .border-teal-300 { border-color: #c4b5fd !important; }
+.theme-violet .border-emerald-500, .theme-violet .border-teal-500 { border-color: #8b5cf6 !important; }
+.theme-violet .border-emerald-600, .theme-violet .border-teal-600 { border-color: #7c3aed !important; }
+.theme-violet .fill-emerald-600 { fill: #7c3aed !important; }
+.theme-violet .from-emerald-600, .theme-violet .from-emerald-700, .theme-violet .from-teal-700, .theme-violet .from-teal-800, .theme-violet .from-emerald-800 {
+  --tw-gradient-from: #5b21b6 var(--tw-gradient-from-position) !important;
+}
+.theme-violet .via-teal-700, .theme-violet .via-emerald-700, .theme-violet .via-teal-500 {
+  --tw-gradient-via: #6d28d9 var(--tw-gradient-via-position) !important;
+}
+.theme-violet .to-emerald-600, .theme-violet .to-teal-800, .theme-violet .to-cyan-800, .theme-violet .to-emerald-900 {
+  --tw-gradient-to: #7c3aed var(--tw-gradient-to-position) !important;
+}
+
 .glass-panel {
   background: rgba(255, 255, 255, 0.78);
   backdrop-filter: blur(24px);
@@ -1150,6 +1196,25 @@
   transform: translateY(-0.5px);
 }
 .apple-btn-indigo:active {
+  transform: scale(0.98);
+}
+
+.apple-btn-violet {
+  background: linear-gradient(135deg, #7c3aed 0%, #8b5cf6 50%, #a855f7 100%);
+  color: #ffffff;
+  box-shadow:
+    0 4px 14px -2px rgba(124, 58, 237, 0.45),
+    inset 0 1px 1px 0 rgba(255, 255, 255, 0.4);
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.apple-btn-violet:hover {
+  background: linear-gradient(135deg, #6d28d9 0%, #7c3aed 50%, #9333ea 100%);
+  box-shadow:
+    0 8px 22px -2px rgba(124, 58, 237, 0.55),
+    inset 0 1px 1px 0 rgba(255, 255, 255, 0.55);
+  transform: translateY(-0.5px);
+}
+.apple-btn-violet:active {
   transform: scale(0.98);
 }
 

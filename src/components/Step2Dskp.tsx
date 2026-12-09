@@ -349,7 +349,14 @@ export const Step2Dskp: React.FC<Step2DskpProps> = ({
             {/* Subjek Switcher */}
             {onSubjekChange && (
               <div className="flex items-center gap-1 bg-black/25 p-1 rounded-xl backdrop-blur-xs">
-                {portalSubject === 'sains' ? (
+                {portalSubject === 'sains-f1' ? (
+                  <span
+                    className="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-violet-300 text-slate-950 flex items-center gap-1 select-none"
+                  >
+                    <Atom className="w-3 h-3" />
+                    <span>Sains T1 (KP2027)</span>
+                  </span>
+                ) : portalSubject === 'sains' ? (
                   <span
                     className="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-sky-300 text-slate-950 flex items-center gap-1 select-none"
                   >
@@ -714,7 +721,9 @@ export const Step2Dskp: React.FC<Step2DskpProps> = ({
                   1
                 </span>
                 <span>
-                  {isDlp
+                  {portalSubject === 'sains-f1'
+                    ? (isDlp ? `Select Learning Area (${activeTingkatan} • KP2027)` : `Pilih Bidang Pembelajaran (${activeTingkatan} • KP2027)`)
+                    : isDlp
                     ? `Select Chapter / Programme (${activeTingkatan})`
                     : `Pilih Bab / Topik / Program Khas (${activeTingkatan})`}
                 </span>
@@ -771,7 +780,9 @@ export const Step2Dskp: React.FC<Step2DskpProps> = ({
                     2
                   </span>
                   <span>
-                    {isDlp
+                    {portalSubject === 'sains-f1'
+                      ? (isDlp ? 'Select Learning Sub-field (KP2027)' : 'Pilih Subbidang Pembelajaran (KP2027)')
+                      : isDlp
                       ? 'Select Content Standard (SK) / Activity Slot'
                       : 'Pilih Standard Kandungan (SK) / Slot Aktiviti'}
                   </span>
@@ -821,6 +832,32 @@ export const Step2Dskp: React.FC<Step2DskpProps> = ({
                 </select>
                 <ChevronDown className="w-4 h-4 text-slate-500 absolute right-3.5 top-3.5 pointer-events-none" />
               </div>
+
+              {/* KP2027 Kandungan Pembelajaran & Kompetensi Info Box */}
+              {(portalSubject === 'sains-f1' || currentBab.isKp2027) && currentSk && (
+                <div className="mt-2.5 p-3.5 rounded-xl bg-violet-50/80 border border-violet-200 text-xs space-y-2">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <span className="font-extrabold text-violet-950 uppercase tracking-wide text-[11px]">
+                      Kurikulum Persekolahan 2027 (KP2027) — Kandungan &amp; Kompetensi
+                    </span>
+                    <div className="flex flex-wrap gap-1.5">
+                      {(currentSk.kompetensi || []).map((komp) => (
+                        <span
+                          key={komp}
+                          className="px-2 py-0.5 rounded-full bg-violet-600 text-white text-[10px] font-bold"
+                        >
+                          {komp}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                  {currentSk.kandunganPembelajaran && (
+                    <p className="text-violet-900 leading-relaxed text-[11px]">
+                      {currentSk.kandunganPembelajaran}
+                    </p>
+                  )}
+                </div>
+              )}
             </div>
           )}
 

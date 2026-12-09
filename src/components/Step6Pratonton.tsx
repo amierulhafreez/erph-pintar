@@ -99,6 +99,10 @@ export const Step6Pratonton: React.FC<Step6PratontonProps> = ({
   const isTurquoise = portalSubject === 'sains';
   const isIndigo = portalSubject === 'matematik';
   const isCharcoal = portalSubject === 'matematik-tambahan';
+  const isKp2027 =
+    portalSubject === 'sains-f1' ||
+    displayRph.subjek === 'Sains KP2027' ||
+    !!displayRph.isKp2027;
   const extraClasses = rph.info.kelasTambahan || [];
   const hasMultipleClasses = extraClasses.length > 0;
 
@@ -131,7 +135,7 @@ export const Step6Pratonton: React.FC<Step6PratontonProps> = ({
     displayRph.babId?.startsWith('S_');
 
   // Dynamic Subject Resolution
-  const currentSubject = displayRph.subjek || displayRph.info?.subjek || (isSains ? 'Sains' : portalSubject === 'biologi' ? 'Biologi' : portalSubject === 'fizik' ? 'Fizik' : portalSubject === 'matematik' ? 'Matematik' : portalSubject === 'matematik-tambahan' ? 'Matematik Tambahan' : 'Kimia');
+  const currentSubject = displayRph.subjek || displayRph.info?.subjek || (isKp2027 ? 'Sains KP2027' : isSains ? 'Sains' : portalSubject === 'biologi' ? 'Biologi' : portalSubject === 'fizik' ? 'Fizik' : portalSubject === 'matematik' ? 'Matematik' : portalSubject === 'matematik-tambahan' ? 'Matematik Tambahan' : 'Kimia');
   const isCurrentSains = currentSubject === 'Sains';
   const isCurrentMath = currentSubject === 'Matematik';
   const isCurrentAddMath = currentSubject === 'Matematik Tambahan';
@@ -1084,7 +1088,9 @@ export const Step6Pratonton: React.FC<Step6PratontonProps> = ({
                 </tr>
                 <tr>
                   <td className="bg-slate-100 font-bold border border-slate-300 p-2">
-                    {isDlp
+                    {isKp2027
+                      ? (isDlp ? 'Learning Sub-field (KP2027)' : 'Subbidang Pembelajaran')
+                      : isDlp
                       ? 'Content Standard (SK)'
                       : 'Standard Kandungan (SK)'}
                   </td>
@@ -1092,6 +1098,28 @@ export const Step6Pratonton: React.FC<Step6PratontonProps> = ({
                     {displayRph.skKod} {displayRph.skTajuk}
                   </td>
                 </tr>
+                {isKp2027 && (
+                  <>
+                    <tr>
+                      <td className="bg-violet-50 font-bold border border-slate-300 p-2 text-violet-950">
+                        Kompetensi KP2027
+                      </td>
+                      <td className="border border-slate-300 p-2 text-violet-950">
+                        {(displayRph.kompetensiKp2027 || []).join(', ') || 'Komunikasi, Kemahiran Berfikir'}
+                      </td>
+                    </tr>
+                    <tr>
+                      <td className="bg-violet-50 font-bold border border-slate-300 p-2 text-violet-950">
+                        Pembentukan Karakter &amp; Nilai Tambah
+                      </td>
+                      <td className="border border-slate-300 p-2 text-violet-950">
+                        <strong>Karakter:</strong> {(displayRph.karakterKp2027 || []).join('; ') || '-'}
+                        <br />
+                        <strong>Elemen Nilai Tambah:</strong> {(displayRph.elemenNilaiTambah || []).join(', ') || '-'}
+                      </td>
+                    </tr>
+                  </>
+                )}
                 <tr>
                   <td className="bg-slate-100 font-bold border border-slate-300 p-2">
                     {isDlp

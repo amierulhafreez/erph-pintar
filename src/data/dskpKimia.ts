@@ -8,6 +8,8 @@ import {
   DSKP_FIZIK_DLP_FULL,
   DSKP_SAINS,
   DSKP_SAINS_DLP_FULL,
+  DSKP_SAINS_F1,
+  DSKP_SAINS_F1_DLP_FULL,
   DSKP_MATEMATIK,
   DSKP_MATEMATIK_DLP_FULL,
   DSKP_ADDMATH,
@@ -23,6 +25,8 @@ export {
   DSKP_FIZIK_DLP_FULL,
   DSKP_SAINS,
   DSKP_SAINS_DLP_FULL,
+  DSKP_SAINS_F1,
+  DSKP_SAINS_F1_DLP_FULL,
   DSKP_MATEMATIK,
   DSKP_MATEMATIK_DLP_FULL,
   DSKP_ADDMATH,
@@ -45,6 +49,9 @@ export function getDskpByBahasa(
   if (subjek === 'Matematik Tambahan') {
     return bahasa === 'DLP' ? DSKP_ADDMATH_DLP_FULL : DSKP_ADDMATH;
   }
+  if (subjek === 'Sains KP2027') {
+    return bahasa === 'DLP' ? DSKP_SAINS_F1_DLP_FULL : DSKP_SAINS_F1;
+  }
   if (subjek === 'Sains') {
     return bahasa === 'DLP' ? DSKP_SAINS_DLP_FULL : DSKP_SAINS;
   }
@@ -54,6 +61,9 @@ export function getDskpByBahasa(
 export function getTingkatanListBySubjek(
   subjek: SubjekRPH = 'Kimia'
 ): Tingkatan[] {
+  if (subjek === 'Sains KP2027') {
+    return ['Tingkatan 1'];
+  }
   if (subjek === 'Sains' || subjek === 'Matematik') {
     return ['Tingkatan 2', 'Tingkatan 3', 'Tingkatan 4', 'Tingkatan 5'];
   }

@@ -131,6 +131,8 @@ export const AccessGate: React.FC<AccessGateProps> = ({
         return 'selection:bg-indigo-500 theme-indigo';
       case 'charcoal':
         return 'selection:bg-slate-700 theme-charcoal';
+      case 'violet':
+        return 'selection:bg-violet-600 theme-violet';
       default:
         return 'selection:bg-emerald-500';
     }
@@ -159,6 +161,8 @@ export const AccessGate: React.FC<AccessGateProps> = ({
         return 'text-indigo-700';
       case 'charcoal':
         return 'text-slate-700';
+      case 'violet':
+        return 'text-violet-700';
       default:
         return 'text-emerald-700';
     }
@@ -177,6 +181,8 @@ export const AccessGate: React.FC<AccessGateProps> = ({
         return 'bg-indigo-50 border-indigo-200 text-indigo-800 hover:bg-indigo-100';
       case 'charcoal':
         return 'bg-slate-100 border-slate-300 text-slate-800 hover:bg-slate-200';
+      case 'violet':
+        return 'bg-violet-50 border-violet-200 text-violet-800 hover:bg-violet-100';
       default:
         return 'bg-emerald-50 border-emerald-200 text-emerald-800 hover:bg-emerald-100';
     }
@@ -195,6 +201,8 @@ export const AccessGate: React.FC<AccessGateProps> = ({
         return 'bg-gradient-to-br from-slate-950 via-indigo-950 to-blue-950 border-indigo-800/40';
       case 'charcoal':
         return 'bg-gradient-to-br from-slate-950 via-slate-900 to-zinc-900 border-slate-700/50';
+      case 'violet':
+        return 'bg-gradient-to-br from-slate-950 via-violet-950 to-purple-950 border-violet-800/40';
       default:
         return 'bg-gradient-to-br from-slate-900 via-emerald-950 to-teal-900 border-emerald-800/40';
     }
@@ -248,6 +256,8 @@ export const AccessGate: React.FC<AccessGateProps> = ({
         return 'bg-indigo-400/15 border-indigo-400/30 text-indigo-300';
       case 'charcoal':
         return 'bg-slate-400/15 border-slate-400/30 text-slate-300';
+      case 'violet':
+        return 'bg-violet-400/15 border-violet-400/30 text-violet-300';
       default:
         return 'bg-emerald-400/15 border-emerald-400/30 text-emerald-300';
     }
@@ -266,6 +276,8 @@ export const AccessGate: React.FC<AccessGateProps> = ({
         return 'text-indigo-300';
       case 'charcoal':
         return 'text-slate-300';
+      case 'violet':
+        return 'text-violet-300';
       default:
         return 'text-emerald-300';
     }
@@ -287,6 +299,11 @@ export const AccessGate: React.FC<AccessGateProps> = ({
         return {
           title: 'Mod Pantas 30s & Eksperimen Sains',
           desc: 'Jana RPH lengkap dalam 30 saat bersama modul eksperimen sains, peta i-Think & simulasi sains.',
+        };
+      case 'sains-f1':
+        return {
+          title: 'Kurikulum Persekolahan 2027 (KP2027)',
+          desc: 'Dilengkapi 7 Kompetensi KP2027, Pembentukan Karakter, Elemen Nilai Tambah & Tahap Penguasaan TP1–TP4 (Tahu, Faham, Buat, Amal).',
         };
       case 'matematik':
         return {
@@ -319,6 +336,8 @@ export const AccessGate: React.FC<AccessGateProps> = ({
         return 'bg-indigo-600 hover:bg-indigo-700 shadow-indigo-600/25';
       case 'charcoal':
         return 'bg-slate-800 hover:bg-slate-900 shadow-slate-900/25';
+      case 'violet':
+        return 'bg-violet-600 hover:bg-violet-700 shadow-violet-600/25';
       default:
         return 'bg-emerald-600 hover:bg-emerald-700 shadow-emerald-600/20';
     }
@@ -337,6 +356,8 @@ export const AccessGate: React.FC<AccessGateProps> = ({
         return 'focus:ring-indigo-500/20 focus:border-indigo-600';
       case 'charcoal':
         return 'focus:ring-slate-500/20 focus:border-slate-700';
+      case 'violet':
+        return 'focus:ring-violet-500/20 focus:border-violet-600';
       default:
         return 'focus:ring-emerald-500/20 focus:border-emerald-600';
     }
@@ -355,6 +376,8 @@ export const AccessGate: React.FC<AccessGateProps> = ({
         return 'bg-indigo-100 text-indigo-800';
       case 'charcoal':
         return 'bg-slate-200 text-slate-800';
+      case 'violet':
+        return 'bg-violet-100 text-violet-800';
       default:
         return 'bg-emerald-100 text-emerald-800';
     }
@@ -373,6 +396,8 @@ export const AccessGate: React.FC<AccessGateProps> = ({
         return 'text-indigo-700';
       case 'charcoal':
         return 'text-slate-800';
+      case 'violet':
+        return 'text-violet-700';
       default:
         return 'text-emerald-700';
     }
@@ -391,6 +416,8 @@ export const AccessGate: React.FC<AccessGateProps> = ({
         return 'bg-indigo-50 hover:bg-indigo-100 border-indigo-300 text-indigo-900';
       case 'charcoal':
         return 'bg-slate-100 hover:bg-slate-200 border-slate-300 text-slate-900';
+      case 'violet':
+        return 'bg-violet-50 hover:bg-violet-100 border-violet-300 text-violet-900';
       default:
         return 'bg-emerald-50 hover:bg-emerald-100 border-emerald-300 text-emerald-900';
     }

@@ -22,6 +22,10 @@ import { DSKP_F4 as DSKP_FIZIK_F4 } from './dskp/fizik/tingkatan4';
 import { DSKP_F5 as DSKP_FIZIK_F5 } from './dskp/fizik/tingkatan5';
 import { DSKP_FIZIK_DLP } from './dskp/fizik/englishDskp';
 
+// Sains KP2027 (Tingkatan 1) DSKP
+import { DSKP_SAINS_F1_KP2027 } from './dskp/sainsF1Kp2027';
+import { DSKP_SAINS_F1_KP2027_DLP } from './dskp/sainsF1Kp2027Dlp';
+
 // Sains DSKP
 import { DSKP_SAINS_F2, DSKP_SAINS_F3 } from './dskp/kimia/sainsTingkatan2_3';
 import { DSKP_SAINS_F4, DSKP_SAINS_F5 } from './dskp/kimia/sainsTingkatan4_5';
@@ -88,6 +92,15 @@ export const DSKP_FIZIK_DLP_FULL: BabKimia[] = [
   ...DSKP_FIZIK_DLP,
 ];
 
+// Sains KP2027 (Tingkatan 1) sets
+export const DSKP_SAINS_F1: BabKimia[] = [
+  ...DSKP_SAINS_F1_KP2027,
+];
+
+export const DSKP_SAINS_F1_DLP_FULL: BabKimia[] = [
+  ...DSKP_SAINS_F1_KP2027_DLP,
+];
+
 // Sains sets
 export const DSKP_SAINS: BabKimia[] = [
   ...SPECIAL_PROGRAMMES_SAINS_BM,
@@ -151,6 +164,9 @@ export function getDskpBySubjectAndBahasa(
   ) {
     return bahasa === 'DLP' ? DSKP_ADDMATH_DLP_FULL : DSKP_ADDMATH;
   }
+  if (subjectKey === 'sains-f1' || subjekVariant === 'Sains KP2027') {
+    return bahasa === 'DLP' ? DSKP_SAINS_F1_DLP_FULL : DSKP_SAINS_F1;
+  }
   if (subjectKey === 'sains' || subjekVariant === 'Sains') {
     return bahasa === 'DLP' ? DSKP_SAINS_DLP_FULL : DSKP_SAINS;
   }
@@ -161,6 +177,9 @@ export function getTingkatanListForSubject(
   subjectKey: SubjectKey,
   subjekVariant?: SubjekRPH
 ): Tingkatan[] {
+  if (subjectKey === 'sains-f1' || subjekVariant === 'Sains KP2027') {
+    return ['Tingkatan 1'];
+  }
   if (
     subjectKey === 'sains' ||
     subjekVariant === 'Sains' ||

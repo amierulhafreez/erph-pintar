@@ -301,4 +301,42 @@ export const OFFICIAL_REFERENCES: Record<string, SubjectOfficialReference> = {
       },
     ],
   },
+
+  'sains-f1': {
+    key: 'sains-f1',
+    name: 'Sains KP2027 (Tingkatan 1)',
+    shortName: 'Sains T1 KP2027',
+    themeColor: 'violet',
+    badgeClass: 'bg-violet-50 text-violet-700 border-violet-200',
+    pillClass: 'bg-violet-600 text-white border-violet-600',
+    accentText: 'text-violet-700',
+    borderClass: 'border-violet-200',
+    bpkUrl: 'http://bpk.moe.gov.my/',
+    dskpList: [
+      {
+        tingkatan: 'Tingkatan 1 (KP2027)',
+        kod: 'Dokumen Kurikulum Sains KP2027',
+        dokumen: 'Kurikulum Persekolahan 2027: Dokumen Kurikulum Sains Tingkatan 1 (Terbitan 2025)',
+        penerbit: 'Bahagian Pembangunan Kurikulum (BPK), KPM',
+        url: 'http://bpk.moe.gov.my/',
+        fokus: '5 Tema & 10 Bidang Pembelajaran (Pengenalan Sains, Sel, Pembiakan, Biodiversiti, Jirim, Air & Larutan, Udara, Cahaya, Bunyi, Proses & Sumber Bumi) dengan 7 Kompetensi, Pembentukan Karakter & TP1–TP4.',
+      },
+    ],
+    bukuTeksList: [
+      {
+        tingkatan: 'Tingkatan 1 (BM)',
+        tajuk: 'Buku Teks Sains Tingkatan 1 (Kurikulum Persekolahan 2027)',
+        penerbit: 'Kementerian Pendidikan Malaysia (KP2027)',
+        url: 'http://bpk.moe.gov.my/',
+        tahun: 'KP2027',
+      },
+      {
+        tingkatan: 'Form 1 (DLP English)',
+        tajuk: 'Science Form 1 Textbook (Kurikulum Persekolahan 2027)',
+        penerbit: 'Ministry of Education Malaysia (KP2027)',
+        url: 'http://bpk.moe.gov.my/',
+        tahun: 'KP2027',
+      },
+    ],
+  },
 };

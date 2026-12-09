@@ -667,6 +667,8 @@ export const Step1Info: React.FC<Step1InfoProps> = ({
                     ? 'Biologi SPM atau Sains KSSM'
                     : portalSubject === 'fizik'
                     ? 'Fizik SPM atau Sains KSSM'
+                    : portalSubject === 'sains-f1'
+                    ? 'Sains Tingkatan 1 (Kurikulum Persekolahan 2027)'
                     : portalSubject === 'sains'
                     ? 'Sains KSSM (Tingkatan 2 – 5)'
                     : portalSubject === 'matematik'
@@ -677,8 +679,16 @@ export const Step1Info: React.FC<Step1InfoProps> = ({
                 </p>
               </div>
             </div>
-            <div className={`grid ${portalSubject === 'sains' || portalSubject === 'matematik' || portalSubject === 'matematik-tambahan' ? 'grid-cols-1' : 'grid-cols-2'} gap-2`}>
-              {portalSubject === 'sains' ? (
+            <div className={`grid ${portalSubject === 'sains' || portalSubject === 'sains-f1' || portalSubject === 'matematik' || portalSubject === 'matematik-tambahan' ? 'grid-cols-1' : 'grid-cols-2'} gap-2`}>
+              {portalSubject === 'sains-f1' ? (
+                <button
+                  type="button"
+                  className="min-h-[42px] px-2.5 py-2 rounded-xl text-xs font-bold border transition flex items-center justify-center gap-1.5 apple-btn-violet text-white shadow-xs cursor-default"
+                >
+                  <Atom className="w-3.5 h-3.5 shrink-0" />
+                  <span className="truncate">Sains KP2027 (Tingkatan 1)</span>
+                </button>
+              ) : portalSubject === 'sains' ? (
                 <button
                   type="button"
                   className="min-h-[42px] px-2.5 py-2 rounded-xl text-xs font-bold border transition flex items-center justify-center gap-1.5 apple-btn-icy text-white shadow-xs cursor-default"

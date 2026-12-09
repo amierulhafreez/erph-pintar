@@ -197,10 +197,14 @@ export function ciptaRPHBaruDefault(initialSubject: SubjekRPH = 'Kimia'): RPHDat
         ? 'Cikgu Biologi'
         : initialSubject === 'Fizik'
         ? 'Cikgu Fizik'
+        : initialSubject === 'Sains KP2027'
+        ? 'Cikgu Sains KP2027'
         : initialSubject === 'Sains'
         ? 'Cikgu Sains'
         : 'Cikgu Kimia'
       : profil.namaGuru;
+
+  const isKp2027 = initialSubject === 'Sains KP2027';
 
   return {
     id: 'rph_' + Date.now(),
@@ -210,13 +214,32 @@ export function ciptaRPHBaruDefault(initialSubject: SubjekRPH = 'Kimia'): RPHDat
     subjek: initialSubject,
     bahasa: 'BM',
     isCompact: false,
+    isKp2027,
+    kompetensiKp2027: isKp2027
+      ? [
+          '2. Komunikasi (Interpersonal, Intrapersonal & Kolaborasi)',
+          '1. Perkembangan Diri (Kesedaran & Pengurusan Kendiri / Kerohanian / Sosial)',
+        ]
+      : undefined,
+    karakterKp2027: isKp2027
+      ? [
+          'Berdaya Tahan (Growth mindset, tabah & tekun dalam penyiasatan saintifik)',
+          'Penyayang (Empati, prihatin & menghargai hidupan serta alam sekitar)',
+        ]
+      : undefined,
+    elemenNilaiTambah: isKp2027
+      ? [
+          'Sains, Teknologi, Kejuruteraan & Matematik (STEM)',
+          'Etika, Adab & Integriti Saintifik',
+        ]
+      : undefined,
     modelPdpc: 'Standard KPM',
     info: {
       namaGuru: defaultGuruName,
       namaSekolah: profil.namaSekolah,
       subjek: initialSubject,
-      tingkatan: initialSubject === 'Sains' ? 'Tingkatan 2' : 'Tingkatan 4',
-      kelas: initialSubject === 'Sains' ? '2 Sains 1' : '4 Sains 1',
+      tingkatan: isKp2027 ? 'Tingkatan 1' : initialSubject === 'Sains' ? 'Tingkatan 2' : 'Tingkatan 4',
+      kelas: isKp2027 ? '1 Sains 1' : initialSubject === 'Sains' ? '2 Sains 1' : '4 Sains 1',
       tarikh: dateStr,
       hari: dayName,
       masaMula: '08:00',
@@ -227,13 +250,13 @@ export function ciptaRPHBaruDefault(initialSubject: SubjekRPH = 'Kimia'): RPHDat
       mingguAkademik: 1,
       kelasTambahan: [],
     },
-    babId: initialSubject === 'Biologi' ? 'F4_B2' : initialSubject === 'Fizik' ? 'F4_B2' : initialSubject === 'Sains' ? 'S_F2_B1' : 'F4_B2',
-    babTajuk: initialSubject === 'Biologi' ? 'Bab 2: Biologi Sel dan Organisasi Sel' : initialSubject === 'Fizik' ? 'Bab 2: Daya dan Gerakan I' : initialSubject === 'Sains' ? 'Bab 1: Biodiversiti' : 'Bab 2: Jirim dan Struktur Atom',
-    tema: initialSubject === 'Biologi' ? 'Asas Biologi' : initialSubject === 'Fizik' ? 'Mekanik Newton' : initialSubject === 'Sains' ? 'Penyenggaraan dan Kesinambungan Hidup' : 'Asas Kimia',
-    skKod: initialSubject === 'Sains' ? '1.1' : '2.1',
-    skTajuk: initialSubject === 'Biologi' ? 'Struktur dan Fungsi Sel' : initialSubject === 'Fizik' ? 'Gerakan Linear' : initialSubject === 'Sains' ? 'Kepelbagaian Organisma' : 'Konsep Jirim',
-    spKod: [initialSubject === 'Sains' ? '1.1.1' : '2.1.1'],
-    spTajuk: [initialSubject === 'Biologi' ? 'Menyediakan slaid sel haiwan dan sel tumbuhan.' : initialSubject === 'Fizik' ? 'Menghuraikan dan berkomunikasi tentang gerakan linear.' : initialSubject === 'Sains' ? 'Menghuraikan dan berkomunikasi mengenai biodiversiti.' : 'Memerihalkan jirim.'],
+    babId: isKp2027 ? 'KP27_F1_B1' : initialSubject === 'Biologi' ? 'F4_B2' : initialSubject === 'Fizik' ? 'F4_B2' : initialSubject === 'Sains' ? 'S_F2_B1' : 'F4_B2',
+    babTajuk: isKp2027 ? '1.0 Pengenalan Sains' : initialSubject === 'Biologi' ? 'Bab 2: Biologi Sel dan Organisasi Sel' : initialSubject === 'Fizik' ? 'Bab 2: Daya dan Gerakan I' : initialSubject === 'Sains' ? 'Bab 1: Biodiversiti' : 'Bab 2: Jirim dan Struktur Atom',
+    tema: isKp2027 ? 'Kemahiran Saintifik' : initialSubject === 'Biologi' ? 'Asas Biologi' : initialSubject === 'Fizik' ? 'Mekanik Newton' : initialSubject === 'Sains' ? 'Penyenggaraan dan Kesinambungan Hidup' : 'Asas Kimia',
+    skKod: isKp2027 ? '1.1' : initialSubject === 'Sains' ? '1.1' : '2.1',
+    skTajuk: isKp2027 ? 'Sains dan Kehidupan' : initialSubject === 'Biologi' ? 'Struktur dan Fungsi Sel' : initialSubject === 'Fizik' ? 'Gerakan Linear' : initialSubject === 'Sains' ? 'Kepelbagaian Organisma' : 'Konsep Jirim',
+    spKod: [isKp2027 ? '1.1.1' : initialSubject === 'Sains' ? '1.1.1' : '2.1.1'],
+    spTajuk: [isKp2027 ? 'Menjelaskan maksud sains.' : initialSubject === 'Biologi' ? 'Menyediakan slaid sel haiwan dan sel tumbuhan.' : initialSubject === 'Fizik' ? 'Menghuraikan dan berkomunikasi tentang gerakan linear.' : initialSubject === 'Sains' ? 'Menghuraikan dan berkomunikasi mengenai biodiversiti.' : 'Memerihalkan jirim.'],
     isEksperimen: false,
     objektif: [
       'Di akhir sesi PdPc, murid dapat: Mentakrifkan nombor proton dan nombor nukleon dengan tepat.',
@@ -337,8 +360,9 @@ export function binaRPHDariMultiSp(
   const activeSubjek: SubjekRPH =
     subjekOverride ||
     infoAsas?.subjek ||
-    (bab.id.startsWith('S_') ? 'Sains' : 'Kimia');
-  const isSains = activeSubjek === 'Sains';
+    (bab.isKp2027 || bab.id.startsWith('KP27_') ? 'Sains KP2027' : bab.id.startsWith('S_') ? 'Sains' : 'Kimia');
+  const isKp2027 = activeSubjek === 'Sains KP2027' || !!bab.isKp2027;
+  const isSains = activeSubjek === 'Sains' || isKp2027;
   const listSp = spArray.length > 0 ? spArray : [sk.spList[0]];
   const firstSp = listSp[0];
 
@@ -409,6 +433,24 @@ export function binaRPHDariMultiSp(
     subjek: activeSubjek,
     bahasa,
     isCompact,
+    isKp2027,
+    kompetensiKp2027: isKp2027
+      ? (sk.kompetensi && sk.kompetensi.length > 0
+          ? sk.kompetensi
+          : ['Komunikasi', 'Kemahiran Berfikir'])
+      : undefined,
+    karakterKp2027: isKp2027
+      ? [
+          'Berdaya Tahan (Growth mindset, tabah & tekun dalam penyiasatan saintifik)',
+          'Penyayang (Empati, prihatin & menghargai hidupan serta alam sekitar)',
+        ]
+      : undefined,
+    elemenNilaiTambah: isKp2027
+      ? [
+          'Sains, Teknologi, Kejuruteraan & Matematik (STEM)',
+          'Matlamat Pembangunan Mampan (SDGs) & Kelestarian Alam',
+        ]
+      : undefined,
     modelPdpc: modelPdpc || 'Standard KPM',
     info: {
       namaGuru: infoAsas?.namaGuru || profil.namaGuru,
@@ -521,7 +563,17 @@ export function binaRPHDariMultiSp(
       : hasExperiment
       ? ['Pemerhatian (Rubrik Sikap Saintifik & Amali)', 'Penulisan (Laporan Amali / Eksperimen)']
       : ['Pemerhatian (Rubrik Sikap Saintifik & Amali)', 'Lembaran Kerja / Latihan Bertulis'],
-    tahapPenguasaan: isDlp
+    tahapPenguasaan: isKp2027
+      ? isDlp
+        ? [
+            'TP2 (UNDERSTAND) - Pupils can explain scientific concepts respectfully based on knowledge and skills.',
+            'TP3 (DO) - Pupils can carry out investigations/tasks respectfully based on knowledge and skills.',
+          ]
+        : [
+            'TP2 (FAHAM) - Murid boleh menerangkan sesuatu perkara dengan beradab berasaskan pengetahuan dan kemahiran.',
+            'TP3 (BUAT) - Murid boleh membuat sesuatu perkara dengan beradab berasaskan pengetahuan dan kemahiran.',
+          ]
+      : isDlp
       ? [
           isSains
             ? 'PL2 - Understand and explain Science concepts and phenomena'
@@ -1637,15 +1689,15 @@ export function binaHtmlSpreadsheetSatuRPH(rph: RPHData): string {
       </tr>
 
       <!-- Section: Kurikulum DSKP -->
-      <tr style="background-color:#10b981;color:#ffffff;font-weight:bold;">
-        <td colspan="4">2. KURIKULUM & STANDARD PEMBELAJARAN (DSKP)</td>
+      <tr style="background-color:${rph.isKp2027 ? '#7c3aed' : '#10b981'};color:#ffffff;font-weight:bold;">
+        <td colspan="4">${rph.isKp2027 ? '2. KURIKULUM PERSEKOLAHAN 2027 (KP2027) — BIDANG &amp; STANDARD PEMBELAJARAN' : '2. KURIKULUM &amp; STANDARD PEMBELAJARAN (DSKP)'}</td>
       </tr>
       <tr>
-        <td style="font-weight:bold;background-color:#f8fafc;">Tema & Bab</td>
+        <td style="font-weight:bold;background-color:#f8fafc;">${rph.isKp2027 ? 'Tema &amp; Bidang Pembelajaran' : 'Tema &amp; Bab'}</td>
         <td colspan="3"><strong>${rph.babTajuk}</strong> (${rph.tema})</td>
       </tr>
       <tr>
-        <td style="font-weight:bold;background-color:#f8fafc;">Standard Kandungan (SK)</td>
+        <td style="font-weight:bold;background-color:#f8fafc;">${rph.isKp2027 ? 'Subbidang Pembelajaran' : 'Standard Kandungan (SK)'}</td>
         <td colspan="3"><strong>${rph.skKod}</strong>: ${rph.skTajuk}</td>
       </tr>
       <tr>
@@ -1655,6 +1707,15 @@ export function binaHtmlSpreadsheetSatuRPH(rph: RPHData): string {
           ${rph.isEksperimen ? `<br/><span style="color:#b91c1c;font-weight:bold;">* Eksperimen Wajib: ${rph.namaEksperimen || ''}</span>` : ''}
         </td>
       </tr>
+      ${rph.isKp2027 ? `
+      <tr>
+        <td style="font-weight:bold;background-color:#f5f3ff;color:#5b21b6;">Kompetensi KP2027</td>
+        <td colspan="3">${(rph.kompetensiKp2027 || []).join(', ') || '-'}</td>
+      </tr>
+      <tr>
+        <td style="font-weight:bold;background-color:#f5f3ff;color:#5b21b6;">Pembentukan Karakter &amp; Nilai Tambah</td>
+        <td colspan="3"><strong>Karakter:</strong> ${(rph.karakterKp2027 || []).join('; ') || '-'}<br/><strong>Elemen Nilai Tambah:</strong> ${(rph.elemenNilaiTambah || []).join(', ') || '-'}</td>
+      </tr>` : ''}
 
       <!-- Section: Objektif & Kriteria -->
       <tr style="background-color:#10b981;color:#ffffff;font-weight:bold;">

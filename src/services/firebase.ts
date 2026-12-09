@@ -232,6 +232,7 @@ export function inferSubjectFromCode(
   if (c.startsWith('MATH')) return 'matematik';
   if (c.startsWith('BIO')) return 'biologi';
   if (c.startsWith('FIZIK')) return 'fizik';
+  if (c.startsWith('SAINSF1') || c.startsWith('KP2027')) return 'sains-f1';
   if (c.startsWith('SAINS')) return 'sains';
   if (c.startsWith('KIMIA')) return 'kimia';
 
@@ -240,6 +241,7 @@ export function inferSubjectFromCode(
   if (n.includes('MATEMATIK') || n.includes('MATH')) return 'matematik';
   if (n.includes('BIOLOGI') || n.includes('BIO')) return 'biologi';
   if (n.includes('FIZIK')) return 'fizik';
+  if (n.includes('SAINSF1') || n.includes('SAINS-F1') || n.includes('KP2027')) return 'sains-f1';
   if (n.includes('SAINS')) return 'sains';
   if (n.includes('KIMIA')) return 'kimia';
 
@@ -314,7 +316,7 @@ export function isolateErphStorage() {
 isolateErphStorage();
 
 export function clearAllLocalLicenses() {
-  const subjects = ['kimia', 'biologi', 'fizik', 'sains', 'matematik', 'matematik-tambahan', 'all'];
+  const subjects = ['kimia', 'biologi', 'fizik', 'sains', 'sains-f1', 'matematik', 'matematik-tambahan', 'all'];
   try {
     for (const s of subjects) {
       localStorage.removeItem(getLocalLicenseKey(s));
@@ -896,6 +898,7 @@ export async function janaKodAksesAdmin(
   const targetSubj = subject.toLowerCase();
   const prefix = targetSubj === 'biologi' ? 'BIO' :
                  targetSubj === 'fizik' ? 'FIZIK' :
+                 targetSubj === 'sains-f1' ? 'SAINSF1' :
                  targetSubj === 'sains' ? 'SAINS' :
                  targetSubj === 'matematik' ? 'MATH' :
                  targetSubj === 'matematik-tambahan' ? 'ADDMATH' : 'KIMIA';

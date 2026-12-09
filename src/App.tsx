@@ -76,7 +76,10 @@ export default function App() {
   const { subjectParam } = useParams<{ subjectParam?: string }>();
   const subjectConfig = getSubjectConfig(subjectParam);
   const activeSubjectKey = subjectConfig.key;
-  const currentSubjName = subjectConfig.shortName as SubjekRPH;
+  const currentSubjName: SubjekRPH =
+    activeSubjectKey === 'sains-f1'
+      ? 'Sains KP2027'
+      : (subjectConfig.shortName as SubjekRPH);
 
   const [currentStep, setCurrentStep] = useState<number>(1);
   const [rph, setRph] = useState<RPHData>(() => ciptaRPHBaruDefault(currentSubjName));
@@ -134,6 +137,8 @@ export default function App() {
       handleSubjekChange('Kimia');
     } else if (activeSubjectKey === 'sains' && rph.subjek !== 'Sains') {
       handleSubjekChange('Sains');
+    } else if (activeSubjectKey === 'sains-f1' && rph.subjek !== 'Sains KP2027') {
+      handleSubjekChange('Sains KP2027');
     } else if (activeSubjectKey === 'matematik' && rph.subjek !== 'Matematik') {
       handleSubjekChange('Matematik');
     } else if (activeSubjectKey === 'matematik-tambahan' && rph.subjek !== 'Matematik Tambahan') {
@@ -306,7 +311,9 @@ export default function App() {
   };
 
   const activeSubjek: SubjekRPH =
-    activeSubjectKey === 'sains'
+    activeSubjectKey === 'sains-f1'
+      ? 'Sains KP2027'
+      : activeSubjectKey === 'sains'
       ? 'Sains'
       : activeSubjectKey === 'matematik-tambahan'
       ? 'Matematik Tambahan'
@@ -322,7 +329,10 @@ export default function App() {
 
   // Switch between subjects and load default chapter for current form
   const handleSubjekChange = (newSubjek: SubjekRPH) => {
-    // If inside Sains, Matematik, or AddMaths module, user cannot switch to another subject
+    // If inside Sains, Sains KP2027, Matematik, or AddMaths module, user cannot switch to another subject
+    if (activeSubjectKey === 'sains-f1' && newSubjek !== 'Sains KP2027') {
+      return;
+    }
     if (activeSubjectKey === 'sains' && newSubjek !== 'Sains') {
       return;
     }
@@ -335,7 +345,7 @@ export default function App() {
     const validForms = getTingkatanListBySubjek(newSubjek);
     const nextTingkatan = validForms.includes(rph.info.tingkatan)
       ? rph.info.tingkatan
-      : 'Tingkatan 4';
+      : validForms[0];
     const targetDskp = getDskpByBahasa(rph.bahasa || 'BM', newSubjek);
     const matchingBab =
       targetDskp.find((b) => b.tingkatan === nextTingkatan && !b.isProgramKhas) ||
@@ -567,6 +577,7 @@ export default function App() {
   const isPink = activeSubjectKey === 'biologi';
   const isAmber = activeSubjectKey === 'fizik';
   const isTurquoise = activeSubjectKey === 'sains';
+  const isViolet = activeSubjectKey === 'sains-f1';
   const isIndigo = activeSubjectKey === 'matematik';
   const isCharcoal = activeSubjectKey === 'matematik-tambahan';
   const themeClass = isPink
@@ -575,6 +586,8 @@ export default function App() {
     ? 'theme-amber'
     : isTurquoise
     ? 'theme-turquoise'
+    : isViolet
+    ? 'theme-violet'
     : isIndigo
     ? 'theme-indigo'
     : isCharcoal
@@ -582,7 +595,7 @@ export default function App() {
     : '';
 
   return (
-    <div className={`relative min-h-screen liquid-glass-mesh text-slate-800 flex flex-col font-sans ${isPink ? 'selection:bg-pink-400' : isAmber ? 'selection:bg-amber-400' : isTurquoise ? 'selection:bg-sky-400' : isIndigo ? 'selection:bg-indigo-600' : isCharcoal ? 'selection:bg-slate-700' : 'selection:bg-emerald-500'} selection:text-white ${themeClass}`}>
+    <div className={`relative min-h-screen liquid-glass-mesh text-slate-800 flex flex-col font-sans ${isPink ? 'selection:bg-pink-400' : isAmber ? 'selection:bg-amber-400' : isTurquoise ? 'selection:bg-sky-400' : isViolet ? 'selection:bg-violet-600' : isIndigo ? 'selection:bg-indigo-600' : isCharcoal ? 'selection:bg-slate-700' : 'selection:bg-emerald-500'} selection:text-white ${themeClass}`}>
       {/* Subtle non-cluttered background molecular & biological watermark with luminous liquid orbs */}
       <BackgroundHexPattern theme={subjectConfig.themeColor} />
 
@@ -645,7 +658,7 @@ export default function App() {
               <span>Akaun:</span>
             </span>
             <span className="font-semibold">
-              {currentUser?.displayName || rph.info.namaGuru || (isPink ? 'Guru Biologi' : activeSubjectKey === 'fizik' ? 'Guru Fizik' : activeSubjectKey === 'sains' ? 'Guru Sains' : activeSubjectKey === 'matematik' ? 'Guru Matematik' : activeSubjectKey === 'matematik-tambahan' ? 'Guru Matematik Tambahan' : 'Guru Kimia')}
+              {currentUser?.displayName || rph.info.namaGuru || (isPink ? 'Guru Biologi' : activeSubjectKey === 'fizik' ? 'Guru Fizik' : activeSubjectKey === 'sains-f1' ? 'Guru Sains KP2027' : activeSubjectKey === 'sains' ? 'Guru Sains' : activeSubjectKey === 'matematik' ? 'Guru Matematik' : activeSubjectKey === 'matematik-tambahan' ? 'Guru Matematik Tambahan' : 'Guru Kimia')}
             </span>
             {currentUser?.email && (
               <span className="text-slate-400">({currentUser.email})</span>

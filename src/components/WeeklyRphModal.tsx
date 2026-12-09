@@ -112,6 +112,8 @@ export const WeeklyRphModal: React.FC<WeeklyRphModalProps> = ({
         return 'Fizik';
       case 'sains':
         return 'Sains';
+      case 'sains-f1':
+        return 'Sains KP2027';
       case 'matematik':
         return 'Matematik';
       case 'matematik-tambahan':
@@ -154,6 +156,16 @@ export const WeeklyRphModal: React.FC<WeeklyRphModalProps> = ({
           activeTab: 'bg-[#ab5e19] text-white border-[#ab5e19]',
           cardBorder: 'border-amber-200/80',
           ringFocus: 'focus:ring-amber-500',
+        };
+      case 'sains-f1':
+        return {
+          headerBg: 'bg-gradient-to-r from-violet-800 via-purple-800 to-slate-900',
+          accentText: 'text-violet-700',
+          badgeBg: 'bg-violet-100 text-violet-900 border-violet-200',
+          btnClass: 'apple-btn-violet',
+          activeTab: 'bg-violet-600 text-white border-violet-600',
+          cardBorder: 'border-violet-200/80',
+          ringFocus: 'focus:ring-violet-500',
         };
       case 'sains':
         return {
@@ -422,7 +434,7 @@ export const WeeklyRphModal: React.FC<WeeklyRphModalProps> = ({
 
   const handleAddSlot = () => {
     const lastSlot = slots[slots.length - 1];
-    const slotSubjek: SubjekRPH = (portalSubject === 'matematik' || portalSubject === 'matematik-tambahan' || portalSubject === 'sains')
+    const slotSubjek: SubjekRPH = (portalSubject === 'matematik' || portalSubject === 'matematik-tambahan' || portalSubject === 'sains' || portalSubject === 'sains-f1')
       ? activePortalSubj
       : (lastSlot ? lastSlot.subjek : subjek);
     const defaultTing: Tingkatan = (slotSubjek === 'Sains' || slotSubjek === 'Matematik') ? 'Tingkatan 2' : 'Tingkatan 4';
@@ -464,7 +476,7 @@ export const WeeklyRphModal: React.FC<WeeklyRphModalProps> = ({
     const builtList: RPHData[] = [];
 
     slots.forEach((slot) => {
-      const slotSubjek: SubjekRPH = (portalSubject === 'matematik' || portalSubject === 'matematik-tambahan' || portalSubject === 'sains')
+      const slotSubjek: SubjekRPH = (portalSubject === 'matematik' || portalSubject === 'matematik-tambahan' || portalSubject === 'sains' || portalSubject === 'sains-f1')
         ? activePortalSubj
         : (slot.subjek || subjek);
       const slotDskp = getDskpByBahasa(bahasa, slotSubjek);
@@ -604,8 +616,15 @@ export const WeeklyRphModal: React.FC<WeeklyRphModalProps> = ({
               <label className="block font-bold text-slate-700 mb-1">
                 Tukar Semua Subjek
               </label>
-              <div className={`grid ${portalSubject === 'sains' || portalSubject === 'matematik' || portalSubject === 'matematik-tambahan' ? 'grid-cols-1' : 'grid-cols-2'} gap-1.5`}>
-                {portalSubject === 'sains' ? (
+              <div className={`grid ${portalSubject === 'sains' || portalSubject === 'sains-f1' || portalSubject === 'matematik' || portalSubject === 'matematik-tambahan' ? 'grid-cols-1' : 'grid-cols-2'} gap-1.5`}>
+                {portalSubject === 'sains-f1' ? (
+                  <button
+                    type="button"
+                    className={`py-2 rounded-lg font-bold border transition ${theme.activeTab} cursor-default`}
+                  >
+                    Sains T1 (KP2027)
+                  </button>
+                ) : portalSubject === 'sains' ? (
                   <button
                     type="button"
                     className={`py-2 rounded-lg font-bold border transition ${theme.activeTab} cursor-default`}
@@ -775,7 +794,7 @@ export const WeeklyRphModal: React.FC<WeeklyRphModalProps> = ({
 
             <div className="space-y-3">
               {slots.map((slot, index) => {
-                const slotSubjek: SubjekRPH = (portalSubject === 'matematik' || portalSubject === 'matematik-tambahan' || portalSubject === 'sains')
+                const slotSubjek: SubjekRPH = (portalSubject === 'matematik' || portalSubject === 'matematik-tambahan' || portalSubject === 'sains' || portalSubject === 'sains-f1')
                   ? activePortalSubj
                   : (slot.subjek || subjek);
                 const slotTingkatanOptions = getTingkatanListBySubjek(slotSubjek);
@@ -954,7 +973,7 @@ export const WeeklyRphModal: React.FC<WeeklyRphModalProps> = ({
                         </label>
                         <select
                           value={slotSubjek}
-                          disabled={portalSubject === 'sains' || portalSubject === 'matematik' || portalSubject === 'matematik-tambahan'}
+                          disabled={portalSubject === 'sains' || portalSubject === 'sains-f1' || portalSubject === 'matematik' || portalSubject === 'matematik-tambahan'}
                           onChange={(e) => {
                             const nextSubjek = e.target.value as SubjekRPH;
                             const nextTingOptions = getTingkatanListBySubjek(nextSubjek);
@@ -991,7 +1010,9 @@ export const WeeklyRphModal: React.FC<WeeklyRphModalProps> = ({
                               : 'border-emerald-300 bg-emerald-50 text-emerald-900 focus:ring-2 focus:ring-emerald-500'
                           }`}
                         >
-                          {portalSubject === 'sains' ? (
+                          {portalSubject === 'sains-f1' ? (
+                            <option value="Sains KP2027">Sains T1 (KP2027)</option>
+                          ) : portalSubject === 'sains' ? (
                             <option value="Sains">Sains</option>
                           ) : portalSubject === 'matematik' ? (
                             <option value="Matematik">Matematik</option>
@@ -1279,7 +1300,7 @@ export const WeeklyRphModal: React.FC<WeeklyRphModalProps> = ({
         {activeLessonPickerSlotIndex !== null && slots[activeLessonPickerSlotIndex] && (() => {
           const slotIdx = activeLessonPickerSlotIndex;
           const slot = slots[slotIdx];
-          const slotSubjek: SubjekRPH = (portalSubject === 'matematik' || portalSubject === 'matematik-tambahan' || portalSubject === 'sains')
+          const slotSubjek: SubjekRPH = (portalSubject === 'matematik' || portalSubject === 'matematik-tambahan' || portalSubject === 'sains' || portalSubject === 'sains-f1')
             ? activePortalSubj
             : (slot.subjek || subjek);
           const slotDskp = getDskpByBahasa(bahasa, slotSubjek);
@@ -1357,7 +1378,7 @@ export const WeeklyRphModal: React.FC<WeeklyRphModalProps> = ({
                       </label>
                       <select
                         value={slotSubjek}
-                        disabled={portalSubject === 'sains' || portalSubject === 'matematik' || portalSubject === 'matematik-tambahan'}
+                        disabled={portalSubject === 'sains' || portalSubject === 'sains-f1' || portalSubject === 'matematik' || portalSubject === 'matematik-tambahan'}
                         onChange={(e) => {
                           const nextSubjek = e.target.value as SubjekRPH;
                           const nextTingOptions = getTingkatanListBySubjek(nextSubjek);
@@ -1382,7 +1403,9 @@ export const WeeklyRphModal: React.FC<WeeklyRphModalProps> = ({
                         }}
                         className="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white font-bold text-slate-800"
                       >
-                        {portalSubject === 'sains' ? (
+                        {portalSubject === 'sains-f1' ? (
+                          <option value="Sains KP2027">Sains T1 (KP2027)</option>
+                        ) : portalSubject === 'sains' ? (
                           <option value="Sains">Sains</option>
                         ) : portalSubject === 'matematik' ? (
                           <option value="Matematik">Matematik</option>

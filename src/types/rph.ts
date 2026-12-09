@@ -1,4 +1,4 @@
-export type SubjekRPH = 'Kimia' | 'Biologi' | 'Fizik' | 'Sains' | 'Matematik' | 'Matematik Tambahan';
+export type SubjekRPH = 'Kimia' | 'Biologi' | 'Fizik' | 'Sains' | 'Sains KP2027' | 'Matematik' | 'Matematik Tambahan';
 export type Tingkatan =
   | 'Tingkatan 1'
   | 'Tingkatan 2'
@@ -60,6 +60,8 @@ export interface StandardPembelajaran {
 export interface StandardKandungan {
   kod: string; // e.g. "1.1"
   tajuk: string;
+  kandunganPembelajaran?: string; // KP2027: Penerangan Kandungan Pembelajaran
+  kompetensi?: string[]; // KP2027: Kompetensi khusus subbidang
   spList: StandardPembelajaran[];
 }
 
@@ -71,6 +73,8 @@ export interface BabKimia {
   tajuk: string;
   peneranganRingkas: string;
   isProgramKhas?: boolean;
+  isKp2027?: boolean;
+  standardPrestasiKp2027?: { tp: string; tafsiran: string }[];
   skList: StandardKandungan[];
 }
 
@@ -114,6 +118,10 @@ export interface RPHData {
   subjek?: SubjekRPH;
   bahasa?: BahasaRPH;
   isCompact?: boolean;
+  isKp2027?: boolean;
+  kompetensiKp2027?: string[];
+  karakterKp2027?: string[];
+  elemenNilaiTambah?: string[];
   modelPdpc: ModelPdpc;
   info: MaklumatAsasRPH;
   babId: string;
