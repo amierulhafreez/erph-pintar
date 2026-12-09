@@ -976,7 +976,7 @@ export function binaHtmlSatuRPH(rph: RPHData): string {
           </h1>
           <h2 style="font-size:8.5pt;font-weight:bold;text-transform:uppercase;margin:2px 0 0 0;color:#334155;">
             ${
-              rph.isKp2027
+              (rph.isKp2027 || rph.subjek === 'Sains KP2027' || rph.info?.subjek === 'Sains KP2027' || rph.babId?.startsWith('KP27_'))
                 ? isDlp
                   ? `DAILY LESSON PLAN (RPH) - SCIENCE FORM 1 (KP2027) (1-PAGE COMPACT)`
                   : `RANCANGAN PENGAJARAN HARIAN (RPH) SAINS TINGKATAN 1 (KP2027) (PADAT 1 MUKA SURAT)`
@@ -1182,7 +1182,7 @@ export function binaHtmlSatuRPH(rph: RPHData): string {
     <div class="rph-sheet">
       <h1>${rph.info.namaSekolah || 'SEKOLAH MENENGAH KEBANGSAAN'}</h1>
       <h2>${
-        rph.isKp2027
+        (rph.isKp2027 || rph.subjek === 'Sains KP2027' || rph.info?.subjek === 'Sains KP2027' || rph.babId?.startsWith('KP27_'))
           ? isDlp
             ? `DAILY LESSON PLAN (RPH) - SCIENCE FORM 1 (KP2027) (${rph.modelPdpc})`
             : `RANCANGAN PENGAJARAN HARIAN (RPH) - SAINS TINGKATAN 1 (KP2027) (${rph.modelPdpc})`

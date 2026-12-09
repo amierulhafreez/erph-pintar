@@ -102,6 +102,8 @@ export const Step6Pratonton: React.FC<Step6PratontonProps> = ({
   const isKp2027 =
     portalSubject === 'sains-f1' ||
     displayRph.subjek === 'Sains KP2027' ||
+    displayRph.info?.subjek === 'Sains KP2027' ||
+    displayRph.babId?.startsWith('KP27_') ||
     !!displayRph.isKp2027;
   const extraClasses = rph.info.kelasTambahan || [];
   const hasMultipleClasses = extraClasses.length > 0;
