@@ -170,6 +170,13 @@ export function dapatkanTajukSubjek(
       tajukJadual: isDlp ? 'PHYSICS KSSM (DLP)' : 'FIZIK KSSM',
     };
   }
+  if (s === 'sains kp2027' || s === 'sains-f1') {
+    return {
+      tajukPendek: isDlp ? 'SCIENCE FORM 1 (KP2027)' : 'SAINS TINGKATAN 1 (KP2027)',
+      tajukPenuh: isDlp ? 'SCIENCE FORM 1 (KP2027)' : 'SAINS TINGKATAN 1 (KP2027)',
+      tajukJadual: isDlp ? 'SCIENCE FORM 1 (KP2027)' : 'SAINS TINGKATAN 1 (KP2027)',
+    };
+  }
   if (s === 'sains' || s === 'science') {
     return {
       tajukPendek: isDlp ? 'SCIENCE' : 'SAINS',

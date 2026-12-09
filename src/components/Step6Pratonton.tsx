@@ -140,11 +140,11 @@ export const Step6Pratonton: React.FC<Step6PratontonProps> = ({
   const isCurrentMath = currentSubject === 'Matematik';
   const isCurrentAddMath = currentSubject === 'Matematik Tambahan';
 
-  const subjectUpperBm = currentSubject.toUpperCase();
-  const subjectUpperEn = currentSubject === 'Biologi' ? 'BIOLOGY' : currentSubject === 'Kimia' ? 'CHEMISTRY' : currentSubject === 'Fizik' ? 'PHYSICS' : currentSubject === 'Sains' ? 'SCIENCE' : currentSubject === 'Matematik' ? 'MATHEMATICS' : currentSubject === 'Matematik Tambahan' ? 'ADDITIONAL MATHEMATICS' : currentSubject.toUpperCase();
+  const subjectUpperBm = isKp2027 ? 'SAINS TINGKATAN 1 (KP2027)' : currentSubject.toUpperCase();
+  const subjectUpperEn = isKp2027 ? 'SCIENCE FORM 1 (KP2027)' : currentSubject === 'Biologi' ? 'BIOLOGY' : currentSubject === 'Kimia' ? 'CHEMISTRY' : currentSubject === 'Fizik' ? 'PHYSICS' : currentSubject === 'Sains' ? 'SCIENCE' : currentSubject === 'Matematik' ? 'MATHEMATICS' : currentSubject === 'Matematik Tambahan' ? 'ADDITIONAL MATHEMATICS' : currentSubject.toUpperCase();
 
-  const subjectTitleBm = isCurrentSains ? 'Sains KSSM' : isCurrentMath ? 'Matematik KSSM' : isCurrentAddMath ? 'Matematik Tambahan SPM' : `${currentSubject} SPM`;
-  const subjectTitleEn = isCurrentSains ? 'Science KSSM' : isCurrentMath ? 'Mathematics KSSM' : isCurrentAddMath ? 'Additional Mathematics SPM' : `${currentSubject === 'Biologi' ? 'Biology' : currentSubject === 'Kimia' ? 'Chemistry' : currentSubject === 'Fizik' ? 'Physics' : currentSubject} SPM`;
+  const subjectTitleBm = isKp2027 ? 'Sains Tingkatan 1 (KP2027)' : isCurrentSains ? 'Sains KSSM' : isCurrentMath ? 'Matematik KSSM' : isCurrentAddMath ? 'Matematik Tambahan SPM' : `${currentSubject} SPM`;
+  const subjectTitleEn = isKp2027 ? 'Science Form 1 (KP2027)' : isCurrentSains ? 'Science KSSM' : isCurrentMath ? 'Mathematics KSSM' : isCurrentAddMath ? 'Additional Mathematics SPM' : `${currentSubject === 'Biologi' ? 'Biology' : currentSubject === 'Kimia' ? 'Chemistry' : currentSubject === 'Fizik' ? 'Physics' : currentSubject} SPM`;
 
   const ea = displayRph.elemenAktif || {};
   const showPak21 = ea.pak21 !== false && displayRph.pak21Kaedah.length > 0;
@@ -473,6 +473,8 @@ export const Step6Pratonton: React.FC<Step6PratontonProps> = ({
           ? 'bg-gradient-to-r from-[#8c490a]/90 via-[#9e540e]/90 to-slate-900/90 shadow-amber-950/15'
           : isTurquoise
           ? 'bg-gradient-to-r from-sky-800/90 via-cyan-800/90 to-slate-900/90 shadow-sky-950/15'
+          : isKp2027
+          ? 'bg-gradient-to-r from-violet-800/95 via-purple-800/95 to-indigo-900/95 shadow-violet-950/15'
           : isIndigo
           ? 'bg-gradient-to-r from-[#312e81]/90 via-[#3730a3]/90 to-slate-900/90 shadow-indigo-950/15'
           : isCharcoal
@@ -934,9 +936,22 @@ export const Step6Pratonton: React.FC<Step6PratontonProps> = ({
                     )}
                     {showPentaksiran && (
                       <div>
-                        <strong>PBD:</strong>{' '}
+                        <strong>{isKp2027 ? 'PBD (TP1–TP4):' : 'PBD:'}</strong>{' '}
                         {displayRph.pentaksiranPbd.join(', ')}
                       </div>
+                    )}
+                    {isKp2027 && (
+                      <>
+                        <div>
+                          <strong>Kompetensi KP2027:</strong>{' '}
+                          {(displayRph.kompetensiKp2027 || []).join(', ') || '-'}
+                        </div>
+                        <div>
+                          <strong>Karakter &amp; Nilai Tambah:</strong>{' '}
+                          {(displayRph.karakterKp2027 || []).map((k) => k.split(' (')[0]).join(', ')} |{' '}
+                          {(displayRph.elemenNilaiTambah || []).join(', ')}
+                        </div>
+                      </>
                     )}
                   </td>
                 </tr>
@@ -987,13 +1002,18 @@ export const Step6Pratonton: React.FC<Step6PratontonProps> = ({
               {displayRph.info.namaSekolah || 'SEKOLAH MENENGAH KEBANGSAAN'}
             </h1>
             <h2 className="text-sm sm:text-base font-bold text-slate-700 uppercase tracking-tight">
-              {isDlp
+              {isKp2027
+                ? isDlp
+                  ? `Daily Lesson Plan (RPH) - ${subjectTitleEn}`
+                  : `Rancangan Pengajaran Harian (RPH) - ${subjectTitleBm}`
+                : isDlp
                 ? `Daily Lesson Plan (RPH) KSSM - ${subjectTitleEn} (DLP)`
                 : `Rancangan Pengajaran Harian (RPH) KSSM - ${subjectTitleBm}`}
             </h2>
             <p className="text-[11px] text-slate-500">
-              Kurikulum Standard Sekolah Menengah (KSSM) • Format Rasmi
-              Kementerian Pendidikan Malaysia
+              {isKp2027
+                ? 'Kurikulum Persekolahan 2027 (KP2027) • Format Rasmi Kementerian Pendidikan Malaysia'
+                : 'Kurikulum Standard Sekolah Menengah (KSSM) • Format Rasmi Kementerian Pendidikan Malaysia'}
             </p>
           </div>
 
@@ -1005,8 +1025,8 @@ export const Step6Pratonton: React.FC<Step6PratontonProps> = ({
                   <td className="bg-slate-100 font-bold border border-slate-300 p-2 w-1/4">
                     {isDlp ? 'Subject' : 'Mata Pelajaran'}
                   </td>
-                  <td className={`border border-slate-300 p-2 w-1/4 font-semibold ${isPink ? 'text-pink-900' : isAmber ? 'text-amber-900' : 'text-emerald-900'}`}>
-                    {isDlp ? `${subjectUpperEn} KSSM (DLP)` : `${subjectUpperBm} KSSM`}
+                  <td className={`border border-slate-300 p-2 w-1/4 font-semibold ${isPink ? 'text-pink-900' : isAmber ? 'text-amber-900' : isKp2027 ? 'text-violet-900' : 'text-emerald-900'}`}>
+                    {isKp2027 ? (isDlp ? subjectUpperEn : subjectUpperBm) : isDlp ? `${subjectUpperEn} KSSM (DLP)` : `${subjectUpperBm} KSSM`}
                   </td>
                   <td className="bg-slate-100 font-bold border border-slate-300 p-2 w-1/4">
                     {isDlp ? 'Week / Day' : 'Minggu / Hari'}
@@ -1066,7 +1086,11 @@ export const Step6Pratonton: React.FC<Step6PratontonProps> = ({
               <thead>
                 <tr className="bg-slate-800 text-white font-bold text-left">
                   <th colSpan={2} className="p-2 uppercase tracking-wide">
-                    {isDlp
+                    {isKp2027
+                      ? isDlp
+                        ? 'Curriculum Focus & Learning Standards (DK KP2027)'
+                        : 'Fokus Kurikulum & Standard Pembelajaran (DK KP2027)'
+                      : isDlp
                       ? 'Curriculum Focus & Learning Standards (DSKP)'
                       : 'Fokus Kurikulum & Standard Pembelajaran (DSKP)'}
                   </th>
@@ -1075,7 +1099,13 @@ export const Step6Pratonton: React.FC<Step6PratontonProps> = ({
               <tbody>
                 <tr>
                   <td className="bg-slate-100 font-bold border border-slate-300 p-2 w-1/4">
-                    {isDlp ? 'Theme & Chapter' : 'Tema & Bab'}
+                    {isKp2027
+                      ? isDlp
+                        ? 'Theme & Learning Area'
+                        : 'Tema & Bidang Pembelajaran'
+                      : isDlp
+                      ? 'Theme & Chapter'
+                      : 'Tema & Bab'}
                   </td>
                   <td className="border border-slate-300 p-2">
                     <span className="font-bold text-emerald-800">
@@ -1138,7 +1168,11 @@ export const Step6Pratonton: React.FC<Step6PratontonProps> = ({
                       <div className="mt-2 p-1.5 rounded-md bg-red-50 text-red-700 font-bold flex items-center gap-1.5">
                         <FlaskConical className="w-3.5 h-3.5" />
                         <span>
-                          {isDlp ? 'COMPULSORY EXPERIMENT' : 'AMALI WAJIB SPM'}:{' '}
+                          {isDlp
+                            ? 'COMPULSORY EXPERIMENT'
+                            : isKp2027
+                            ? 'EKSPERIMEN WAJIB KP2027'
+                            : 'AMALI WAJIB SPM'}:{' '}
                           {displayRph.namaEksperimen}
                         </span>
                       </div>
@@ -1395,6 +1429,34 @@ export const Step6Pratonton: React.FC<Step6PratontonProps> = ({
                   </tr>
                 </thead>
                 <tbody>
+                  {isKp2027 && (
+                    <>
+                      <tr>
+                        <td className="bg-violet-50 font-bold border border-slate-300 p-2 w-1/4 text-violet-950">
+                          7 Kompetensi Utama KP2027
+                        </td>
+                        <td className="border border-slate-300 p-2 bg-violet-50/30 text-violet-950 font-semibold">
+                          {(displayRph.kompetensiKp2027 || []).join(', ') || 'Komunikasi, Kemahiran Berfikir'}
+                        </td>
+                      </tr>
+                      <tr>
+                        <td className="bg-violet-50 font-bold border border-slate-300 p-2 w-1/4 text-violet-950">
+                          Pembentukan Karakter (4 Teras KP2027)
+                        </td>
+                        <td className="border border-slate-300 p-2 bg-violet-50/30 text-violet-950">
+                          {(displayRph.karakterKp2027 || []).join('; ') || 'Berdaya Tahan, Penyayang'}
+                        </td>
+                      </tr>
+                      <tr>
+                        <td className="bg-violet-50 font-bold border border-slate-300 p-2 w-1/4 text-violet-950">
+                          Elemen Nilai Tambah (PKJR / Kewangan / SDGs)
+                        </td>
+                        <td className="border border-slate-300 p-2 bg-violet-50/30 text-violet-950">
+                          {(displayRph.elemenNilaiTambah || []).join(', ') || 'STEM, Kelestarian Alam (SDGs)'}
+                        </td>
+                      </tr>
+                    </>
+                  )}
                   {showPak21 && (
                     <tr>
                       <td className="bg-slate-100 font-bold border border-slate-300 p-2 w-1/4">
@@ -1467,7 +1529,11 @@ export const Step6Pratonton: React.FC<Step6PratontonProps> = ({
                   {showPentaksiran && (
                     <tr>
                       <td className="bg-slate-100 font-bold border border-slate-300 p-2 w-1/4">
-                        {isDlp
+                        {isKp2027
+                          ? isDlp
+                            ? 'Classroom Assessment (PBD KP2027 TP1–TP4)'
+                            : 'Pentaksiran Bilik Darjah (PBD KP2027 • TP1–TP4)'
+                          : isDlp
                           ? 'Classroom Assessment (PBD)'
                           : 'Pentaksiran Bilik Darjah (PBD)'}
                       </td>

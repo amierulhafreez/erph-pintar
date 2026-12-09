@@ -437,6 +437,7 @@ export const Step1Info: React.FC<Step1InfoProps> = ({
   const isPink = portalSubject === 'biologi';
   const isAmber = portalSubject === 'fizik';
   const isTurquoise = portalSubject === 'sains';
+  const isViolet = portalSubject === 'sains-f1';
   const isIndigo = portalSubject === 'matematik';
   const isCharcoal = portalSubject === 'matematik-tambahan';
 
@@ -450,6 +451,8 @@ export const Step1Info: React.FC<Step1InfoProps> = ({
           ? 'bg-gradient-to-r from-[#ab5e19] via-[#ba6d23] to-[#994f11]'
           : isTurquoise
           ? 'bg-gradient-to-r from-sky-700 via-cyan-700 to-blue-800'
+          : isViolet
+          ? 'bg-gradient-to-r from-violet-700 via-purple-700 to-indigo-800'
           : isIndigo
           ? 'bg-gradient-to-r from-[#312e81] via-[#3730a3] to-[#4338ca]'
           : isCharcoal
@@ -476,7 +479,9 @@ export const Step1Info: React.FC<Step1InfoProps> = ({
             <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md text-xs font-semibold bg-white/20 backdrop-blur-xs mb-2">
               <span>
                 Langkah 1 daripada 6 • Maklumat PdPC{' '}
-                {subjek === 'Sains'
+                {subjek === 'Sains KP2027'
+                  ? 'Sains Tingkatan 1 (KP2027)'
+                  : subjek === 'Sains'
                   ? 'Sains KSSM (T2–T5)'
                   : subjek === 'Matematik'
                   ? 'Matematik KSSM (T2–T5)'
@@ -490,8 +495,10 @@ export const Step1Info: React.FC<Step1InfoProps> = ({
             <h2 className="text-xl md:text-2xl font-bold tracking-tight">
               Maklumat Asas Kelas, Mata Pelajaran, Bahasa DLP &amp; Jadual Waktu
             </h2>
-            <p className={`text-sm ${isPink ? 'text-pink-100' : isAmber ? 'text-amber-100' : isTurquoise ? 'text-teal-100' : 'text-emerald-100'} mt-1`}>
-              {isTurquoise
+            <p className={`text-sm ${isPink ? 'text-pink-100' : isAmber ? 'text-amber-100' : isTurquoise ? 'text-teal-100' : isViolet ? 'text-violet-100' : 'text-emerald-100'} mt-1`}>
+              {isViolet
+                ? 'Tetapkan maklumat kelas Sains Tingkatan 1 (KP2027), mod bahasa (BM / DLP English), muat naik jadual waktu, atau jana RPH seminggu terus.'
+                : isTurquoise
                 ? 'Tetapkan maklumat kelas Sains, mod bahasa (BM / DLP English), muat naik jadual waktu kelas, atau jana RPH untuk seminggu terus.'
                 : `Tetapkan mata pelajaran (${isPink ? 'Biologi' : isAmber ? 'Fizik' : subjek} / Sains), mod bahasa (BM / DLP English), muat naik jadual waktu kelas, atau jana RPH untuk beberapa kelas & seminggu terus.`}
             </p>
@@ -554,11 +561,13 @@ export const Step1Info: React.FC<Step1InfoProps> = ({
                     ? 'bg-teal-100 text-teal-800 border-teal-200'
                     : 'bg-emerald-100 text-emerald-800 border-emerald-200'
                 } border hidden sm:inline-block`}>
-                  {isPink ? 'Sains & Biologi' : isAmber ? 'Sains & Fizik' : isTurquoise ? 'Sains KSSM' : 'Sains & Kimia'}
+                  {isPink ? 'Sains & Biologi' : isAmber ? 'Sains & Fizik' : isViolet ? 'Sains T1 (KP2027)' : isTurquoise ? 'Sains KSSM' : 'Sains & Kimia'}
                 </span>
               </h3>
               <p className="text-[11px] sm:text-xs text-slate-600">
-                Pilih mata pelajaran, tetapkan bahasa, dan terus ke Langkah 2 untuk memilih silibus DSKP.
+                {isViolet
+                  ? 'Pilih bahasa (BM / DLP), tetapkan kelas Tingkatan 1, dan terus ke Langkah 2 untuk memilih Dokumen Kurikulum (DK) KP2027.'
+                  : 'Pilih mata pelajaran, tetapkan bahasa, dan terus ke Langkah 2 untuk memilih silibus DSKP.'}
               </p>
             </div>
           </div>

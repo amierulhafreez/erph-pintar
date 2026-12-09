@@ -137,6 +137,8 @@ export const Step3Objektif: React.FC<Step3ObjektifProps> = ({
           ? 'bg-gradient-to-r from-[#ab5e19] via-[#ba6d23] to-[#994f11]'
           : isTurquoise
           ? 'bg-gradient-to-r from-sky-700 via-cyan-700 to-blue-800'
+          : portalSubject === 'sains-f1'
+          ? 'bg-gradient-to-r from-violet-700 via-purple-700 to-indigo-800'
           : isIndigo
           ? 'bg-gradient-to-r from-[#312e81] via-[#3730a3] to-[#4338ca]'
           : isCharcoal

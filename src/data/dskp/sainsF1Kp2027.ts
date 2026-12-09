@@ -324,7 +324,7 @@ export const DSKP_SAINS_F1_KP2027: BabKimia[] = [
           },
           {
             "kod": "1.2.3",
-            "tajuk": "Mengenal pasti dan menyatakan fungsi radas. Ciri lukisan radas dan rajah saintifik yang mesti dipatuhi:",
+            "tajuk": "Mengenal pasti dan menyatakan fungsi radas.",
             "objektifCadangan": [
               "Murid dapat mengenal pasti dan menyatakan fungsi radas. Ciri lukisan radas dan rajah saintifik yang mesti dipatuhi: dengan tepat berdasarkan bukti dan konsep Sains KP2027.",
               "Murid dapat mengamalkan kompetensi Komunikasi & Tanggungjawab secara beradab semasa aktiviti penyiasatan Makmal Sains dan Langkah Keselamatan."
@@ -851,7 +851,7 @@ export const DSKP_SAINS_F1_KP2027: BabKimia[] = [
         "spList": [
           {
             "kod": "1.4.1",
-            "tajuk": "Menganggar sebelum membuat pengukuran sebenar. Membuat anggaran:",
+            "tajuk": "Menganggar sebelum membuat pengukuran sebenar.",
             "objektifCadangan": [
               "Murid dapat menganggar sebelum membuat pengukuran sebenar. Membuat anggaran: dengan tepat berdasarkan bukti dan konsep Sains KP2027.",
               "Murid dapat mengamalkan kompetensi Pembelajaran Sepanjang Hayat secara beradab semasa aktiviti penyiasatan Penggunaan Alat Pengukur dan Ralat."
@@ -1378,7 +1378,7 @@ export const DSKP_SAINS_F1_KP2027: BabKimia[] = [
           },
           {
             "kod": "2.1.5",
-            "tajuk": "Menyatakan kepentingan pembahagian sel. Pembahagian sel berlaku kepada benda hidup untuk:",
+            "tajuk": "Menyatakan kepentingan pembahagian sel.",
             "objektifCadangan": [
               "Murid dapat menyatakan kepentingan pembahagian sel. Pembahagian sel berlaku kepada benda hidup untuk: dengan tepat berdasarkan bukti dan konsep Sains KP2027.",
               "Murid dapat mengamalkan kompetensi Komunikasi & Literasi Pelbagai secara beradab semasa aktiviti penyiasatan Sel dan Pembahagian Sel."
@@ -3019,7 +3019,7 @@ export const DSKP_SAINS_F1_KP2027: BabKimia[] = [
           },
           {
             "kod": "6.1.4",
-            "tajuk": "Menerangkan proses yang berlaku dalam kitar air. Proses kitar air:",
+            "tajuk": "Menerangkan proses yang berlaku dalam kitar air.",
             "objektifCadangan": [
               "Murid dapat menerangkan proses yang berlaku dalam kitar air. Proses kitar air: dengan tepat berdasarkan bukti dan konsep Sains KP2027.",
               "Murid dapat mengamalkan kompetensi Kemahiran Berfikir secara beradab semasa aktiviti penyiasatan Sifat Fizik Air."
@@ -3369,7 +3369,7 @@ export const DSKP_SAINS_F1_KP2027: BabKimia[] = [
           },
           {
             "kod": "6.3.2",
-            "tajuk": "Mengenal pasti punca pencemaran air. Punca pencemaran:",
+            "tajuk": "Mengenal pasti punca pencemaran air.",
             "objektifCadangan": [
               "Murid dapat mengenal pasti punca pencemaran air. Punca pencemaran: dengan tepat berdasarkan bukti dan konsep Sains KP2027.",
               "Murid dapat mengamalkan kompetensi Literasi Pelbagai secara beradab semasa aktiviti penyiasatan Pencemaran Air."
@@ -3408,7 +3408,7 @@ export const DSKP_SAINS_F1_KP2027: BabKimia[] = [
           },
           {
             "kod": "6.3.3",
-            "tajuk": "Menerangkan kesan pencemaran air. Kesan pencemaran air terhadap:",
+            "tajuk": "Menerangkan kesan pencemaran air.",
             "objektifCadangan": [
               "Murid dapat menerangkan kesan pencemaran air. Kesan pencemaran air terhadap: dengan tepat berdasarkan bukti dan konsep Sains KP2027.",
               "Murid dapat mengamalkan kompetensi Literasi Pelbagai secara beradab semasa aktiviti penyiasatan Pencemaran Air."
@@ -3447,7 +3447,7 @@ export const DSKP_SAINS_F1_KP2027: BabKimia[] = [
           },
           {
             "kod": "6.3.4",
-            "tajuk": "Mencadangkan langkah mengatasi pencemaran air. Konsep 5R diperkenalkan:",
+            "tajuk": "Mencadangkan langkah mengatasi pencemaran air.",
             "objektifCadangan": [
               "Murid dapat mencadangkan langkah mengatasi pencemaran air. Konsep 5R diperkenalkan: dengan tepat berdasarkan bukti dan konsep Sains KP2027.",
               "Murid dapat mengamalkan kompetensi Literasi Pelbagai secara beradab semasa aktiviti penyiasatan Pencemaran Air."
@@ -3860,7 +3860,7 @@ export const DSKP_SAINS_F1_KP2027: BabKimia[] = [
           },
           {
             "kod": "7.2.2",
-            "tajuk": "Menyatakan contoh dan punca bahan pencemar udara. Punca bahan pencemar udara:",
+            "tajuk": "Menyatakan contoh dan punca bahan pencemar udara.",
             "objektifCadangan": [
               "Murid dapat menyatakan contoh dan punca bahan pencemar udara. Punca bahan pencemar udara: dengan tepat berdasarkan bukti dan konsep Sains KP2027.",
               "Murid dapat mengamalkan kompetensi Komunikasi & Tanggungjawab secara beradab semasa aktiviti penyiasatan Pencemaran Udara."
@@ -4016,7 +4016,7 @@ export const DSKP_SAINS_F1_KP2027: BabKimia[] = [
         "spList": [
           {
             "kod": "8.1.1",
-            "tajuk": "Mengenal pasti sifat asas cahaya melalui aktiviti harian. Sifat asas cahaya:",
+            "tajuk": "Mengenal pasti sifat asas cahaya melalui aktiviti harian.",
             "objektifCadangan": [
               "Murid dapat mengenal pasti sifat asas cahaya melalui aktiviti harian. Sifat asas cahaya: dengan tepat berdasarkan bukti dan konsep Sains KP2027.",
               "Murid dapat mengamalkan kompetensi Komunikasi secara beradab semasa aktiviti penyiasatan Ciri Cahaya."
@@ -4504,7 +4504,7 @@ export const DSKP_SAINS_F1_KP2027: BabKimia[] = [
         "spList": [
           {
             "kod": "8.5.1",
-            "tajuk": "Menjelas dengan contoh penyebaran cahaya. Contoh fenomena penyebaran cahaya termasuk:",
+            "tajuk": "Menjelas dengan contoh penyebaran cahaya.",
             "objektifCadangan": [
               "Murid dapat menjelas dengan contoh penyebaran cahaya. Contoh fenomena penyebaran cahaya termasuk: dengan tepat berdasarkan bukti dan konsep Sains KP2027.",
               "Murid dapat mengamalkan kompetensi Komunikasi secara beradab semasa aktiviti penyiasatan Penyebaran Cahaya."
@@ -5210,7 +5210,7 @@ export const DSKP_SAINS_F1_KP2027: BabKimia[] = [
           },
           {
             "kod": "9.3.3",
-            "tajuk": "Menerangkan cara mengurangkan kesan gema. Cara mengurangkan kesan gema:",
+            "tajuk": "Menerangkan cara mengurangkan kesan gema.",
             "objektifCadangan": [
               "Murid dapat menerangkan cara mengurangkan kesan gema. Cara mengurangkan kesan gema: dengan tepat berdasarkan bukti dan konsep Sains KP2027.",
               "Murid dapat mengamalkan kompetensi Komunikasi secara beradab semasa aktiviti penyiasatan Pantulan Gelombang Bunyi."
@@ -5366,7 +5366,7 @@ export const DSKP_SAINS_F1_KP2027: BabKimia[] = [
           },
           {
             "kod": "10.1.3",
-            "tajuk": "Menerangkan pembentukan bahan api fosil. Pembentukan bahan api fosil daripada:",
+            "tajuk": "Menerangkan pembentukan bahan api fosil.",
             "objektifCadangan": [
               "Murid dapat menerangkan pembentukan bahan api fosil. Pembentukan bahan api fosil daripada: dengan tepat berdasarkan bukti dan konsep Sains KP2027.",
               "Murid dapat mengamalkan kompetensi Literasi Pelbagai secara beradab semasa aktiviti penyiasatan Batuan, Fosil, dan Usia Bumi."
@@ -5405,7 +5405,7 @@ export const DSKP_SAINS_F1_KP2027: BabKimia[] = [
           },
           {
             "kod": "10.1.4",
-            "tajuk": "Menyatakan kegunaan rekod fosil. Rekod fosil digunakan untuk menganggar :",
+            "tajuk": "Menyatakan kegunaan rekod fosil.",
             "objektifCadangan": [
               "Murid dapat menyatakan kegunaan rekod fosil. Rekod fosil digunakan untuk menganggar : dengan tepat berdasarkan bukti dan konsep Sains KP2027.",
               "Murid dapat mengamalkan kompetensi Literasi Pelbagai secara beradab semasa aktiviti penyiasatan Batuan, Fosil, dan Usia Bumi."
@@ -5620,7 +5620,7 @@ export const DSKP_SAINS_F1_KP2027: BabKimia[] = [
         "spList": [
           {
             "kod": "10.3.1",
-            "tajuk": "Menyenaraikan contoh geobencana. Contoh geobencana :",
+            "tajuk": "Menyenaraikan contoh geobencana.",
             "objektifCadangan": [
               "Murid dapat menyenaraikan contoh geobencana. Contoh geobencana : dengan tepat berdasarkan bukti dan konsep Sains KP2027.",
               "Murid dapat mengamalkan kompetensi Perkembangan Diri secara beradab semasa aktiviti penyiasatan Fenomena Geobencana."

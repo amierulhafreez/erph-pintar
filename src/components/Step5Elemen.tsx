@@ -286,6 +286,8 @@ export const Step5Elemen: React.FC<Step5ElemenProps> = ({
           ? 'bg-gradient-to-r from-[#ab5e19] via-[#ba6d23] to-[#994f11]'
           : isTurquoise
           ? 'bg-gradient-to-r from-sky-700 via-cyan-700 to-blue-800'
+          : isKp2027
+          ? 'bg-gradient-to-r from-violet-700 via-purple-700 to-indigo-800'
           : isIndigo
           ? 'bg-gradient-to-r from-[#312e81] via-[#3730a3] to-[#4338ca]'
           : isCharcoal
@@ -302,12 +304,124 @@ export const Step5Elemen: React.FC<Step5ElemenProps> = ({
             ? 'Supporting Elements, Teaching Aids, Assessment & Reflection'
             : 'Elemen Sokongan, BBM, Pentaksiran & Refleksi'}
         </h2>
-        <p className={`text-sm ${isPink ? 'text-pink-100' : isAmber ? 'text-amber-100' : isTurquoise ? 'text-teal-100' : 'text-blue-100'} mt-1`}>
+        <p className={`text-sm ${isPink ? 'text-pink-100' : isAmber ? 'text-amber-100' : isTurquoise ? 'text-teal-100' : isKp2027 ? 'text-violet-100' : 'text-blue-100'} mt-1`}>
           {isDlp
             ? 'Tick the items you want to use, or toggle "Included in RPH" on any section to enable/disable it in the generated RPH.'
             : 'Tandakan (tick) kotak pada setiap item yang ingin digunakan, atau aktifkan/nyahaktifkan bahagian untuk dimasukkan ke dalam RPH yang dijana.'}
         </p>
       </div>
+
+      {/* KEUTAMAAN KP2027: Kompetensi, Pembentukan Karakter & Elemen Nilai Tambah di ATAS SEKALI */}
+      {isKp2027 && (
+        <div className="bg-white rounded-2xl border-2 border-violet-300/80 p-5 sm:p-6 shadow-sm space-y-4">
+          <div className="flex items-center justify-between flex-wrap gap-2 border-b border-violet-100 pb-3">
+            <div>
+              <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-violet-600 text-white text-[10px] font-extrabold uppercase tracking-wider mb-1">
+                Keutamaan Kurikulum Persekolahan 2027 (KP2027)
+              </span>
+              <h3 className="text-sm sm:text-base font-extrabold text-violet-950">
+                7 Kompetensi Utama, Pembentukan Karakter &amp; Elemen Nilai Tambah
+              </h3>
+            </div>
+          </div>
+
+          <div className="p-3.5 rounded-xl bg-violet-50 border border-violet-200 text-xs space-y-2">
+            <div className="font-extrabold text-violet-950 uppercase tracking-wide flex items-center gap-1.5">
+              <Award className="w-4 h-4 text-violet-600" />
+              <span>7 Kompetensi Utama KP2027</span>
+            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
+              {SENARAI_KOMPETENSI_KP2027.map((item) => {
+                const activeList = rph.kompetensiKp2027 || [];
+                const isSel = activeList.some((x) =>
+                  item.toLowerCase().includes(x.toLowerCase()) || x === item
+                );
+                return (
+                  <button
+                    type="button"
+                    key={item}
+                    onClick={() => toggleArrayItem('kompetensiKp2027', item)}
+                    className={`p-2 text-left rounded-lg text-[11px] font-semibold border transition flex items-start gap-2 cursor-pointer ${
+                      isSel
+                        ? 'bg-violet-600 text-white border-violet-600 shadow-xs'
+                        : 'bg-white border-violet-200 text-violet-900 hover:bg-violet-100/50'
+                    }`}
+                  >
+                    {isSel ? (
+                      <CheckSquare className="w-3.5 h-3.5 shrink-0 mt-0.5" />
+                    ) : (
+                      <Square className="w-3.5 h-3.5 text-violet-400 shrink-0 mt-0.5" />
+                    )}
+                    <span>{item}</span>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          <div className="p-3.5 rounded-xl bg-purple-50 border border-purple-200 text-xs space-y-2">
+            <div className="font-extrabold text-purple-950 uppercase tracking-wide flex items-center gap-1.5">
+              <BookmarkCheck className="w-4 h-4 text-purple-600" />
+              <span>Program Pembentukan Karakter (4 Teras KP2027)</span>
+            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
+              {SENARAI_KARAKTER_KP2027.map((item) => {
+                const isSel = (rph.karakterKp2027 || []).includes(item);
+                return (
+                  <button
+                    type="button"
+                    key={item}
+                    onClick={() => toggleArrayItem('karakterKp2027', item)}
+                    className={`p-2 text-left rounded-lg text-[11px] font-semibold border transition flex items-start gap-2 cursor-pointer ${
+                      isSel
+                        ? 'bg-purple-600 text-white border-purple-600 shadow-xs'
+                        : 'bg-white border-purple-200 text-purple-900 hover:bg-purple-100/50'
+                    }`}
+                  >
+                    {isSel ? (
+                      <CheckSquare className="w-3.5 h-3.5 shrink-0 mt-0.5" />
+                    ) : (
+                      <Square className="w-3.5 h-3.5 text-purple-400 shrink-0 mt-0.5" />
+                    )}
+                    <span>{item}</span>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          <div className="p-3.5 rounded-xl bg-fuchsia-50 border border-fuchsia-200 text-xs space-y-2">
+            <div className="font-extrabold text-fuchsia-950 uppercase tracking-wide flex items-center gap-1.5">
+              <Layers className="w-4 h-4 text-fuchsia-600" />
+              <span>Elemen Nilai Tambah KP2027 (PKJR, Kewangan, SDGs)</span>
+            </div>
+            <div className="flex flex-wrap gap-1.5">
+              {SENARAI_ELEMEN_NILAI_TAMBAH_KP2027.map((item) => {
+                const isSel = (rph.elemenNilaiTambah || []).includes(item);
+                return (
+                  <button
+                    type="button"
+                    key={item}
+                    onClick={() => toggleArrayItem('elemenNilaiTambah', item)}
+                    className={`px-2.5 py-1.5 rounded-lg text-[11px] font-semibold border transition flex items-center gap-1.5 cursor-pointer ${
+                      isSel
+                        ? 'bg-fuchsia-600 text-white border-fuchsia-600 shadow-xs'
+                        : 'bg-white border-fuchsia-200 text-fuchsia-900 hover:bg-fuchsia-100/50'
+                    }`}
+                  >
+                    {isSel ? (
+                      <CheckSquare className="w-3.5 h-3.5 shrink-0" />
+                    ) : (
+                      <Square className="w-3.5 h-3.5 text-fuchsia-400 shrink-0" />
+                    )}
+                    <span>{item}</span>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        </div>
+      )}
 
       {/* 1. Kaedah PAK-21 */}
       <div
@@ -696,107 +810,6 @@ export const Step5Elemen: React.FC<Step5ElemenProps> = ({
             );
           })}
         </div>
-
-        {/* KP2027 Kompetensi, Pembentukan Karakter & Elemen Nilai Tambah */}
-        {isKp2027 && (
-          <div className="mt-5 pt-5 border-t border-violet-200/80 space-y-4">
-            <div className="p-3.5 rounded-xl bg-violet-50 border border-violet-200 text-xs space-y-2">
-              <div className="font-extrabold text-violet-950 uppercase tracking-wide flex items-center gap-1.5">
-                <Award className="w-4 h-4 text-violet-600" />
-                <span>7 Kompetensi Utama KP2027</span>
-              </div>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
-                {SENARAI_KOMPETENSI_KP2027.map((item) => {
-                  const activeList = rph.kompetensiKp2027 || [];
-                  const isSel = activeList.some((x) =>
-                    item.toLowerCase().includes(x.toLowerCase()) || x === item
-                  );
-                  return (
-                    <button
-                      type="button"
-                      key={item}
-                      onClick={() => toggleArrayItem('kompetensiKp2027', item)}
-                      className={`p-2 text-left rounded-lg text-[11px] font-semibold border transition flex items-start gap-2 ${
-                        isSel
-                          ? 'bg-violet-600 text-white border-violet-600 shadow-xs'
-                          : 'bg-white border-violet-200 text-violet-900 hover:bg-violet-100/50'
-                      }`}
-                    >
-                      {isSel ? (
-                        <CheckSquare className="w-3.5 h-3.5 shrink-0 mt-0.5" />
-                      ) : (
-                        <Square className="w-3.5 h-3.5 text-violet-400 shrink-0 mt-0.5" />
-                      )}
-                      <span>{item}</span>
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
-
-            <div className="p-3.5 rounded-xl bg-purple-50 border border-purple-200 text-xs space-y-2">
-              <div className="font-extrabold text-purple-950 uppercase tracking-wide flex items-center gap-1.5">
-                <BookmarkCheck className="w-4 h-4 text-purple-600" />
-                <span>Program Pembentukan Karakter (4 Teras KP2027)</span>
-              </div>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
-                {SENARAI_KARAKTER_KP2027.map((item) => {
-                  const isSel = (rph.karakterKp2027 || []).includes(item);
-                  return (
-                    <button
-                      type="button"
-                      key={item}
-                      onClick={() => toggleArrayItem('karakterKp2027', item)}
-                      className={`p-2 text-left rounded-lg text-[11px] font-semibold border transition flex items-start gap-2 ${
-                        isSel
-                          ? 'bg-purple-600 text-white border-purple-600 shadow-xs'
-                          : 'bg-white border-purple-200 text-purple-900 hover:bg-purple-100/50'
-                      }`}
-                    >
-                      {isSel ? (
-                        <CheckSquare className="w-3.5 h-3.5 shrink-0 mt-0.5" />
-                      ) : (
-                        <Square className="w-3.5 h-3.5 text-purple-400 shrink-0 mt-0.5" />
-                      )}
-                      <span>{item}</span>
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
-
-            <div className="p-3.5 rounded-xl bg-fuchsia-50 border border-fuchsia-200 text-xs space-y-2">
-              <div className="font-extrabold text-fuchsia-950 uppercase tracking-wide flex items-center gap-1.5">
-                <Layers className="w-4 h-4 text-fuchsia-600" />
-                <span>Elemen Nilai Tambah KP2027 (PKJR, Kewangan, SDGs)</span>
-              </div>
-              <div className="flex flex-wrap gap-1.5">
-                {SENARAI_ELEMEN_NILAI_TAMBAH_KP2027.map((item) => {
-                  const isSel = (rph.elemenNilaiTambah || []).includes(item);
-                  return (
-                    <button
-                      type="button"
-                      key={item}
-                      onClick={() => toggleArrayItem('elemenNilaiTambah', item)}
-                      className={`px-2.5 py-1.5 rounded-lg text-[11px] font-semibold border transition flex items-center gap-1.5 ${
-                        isSel
-                          ? 'bg-fuchsia-600 text-white border-fuchsia-600 shadow-xs'
-                          : 'bg-white border-fuchsia-200 text-fuchsia-900 hover:bg-fuchsia-100/50'
-                      }`}
-                    >
-                      {isSel ? (
-                        <CheckSquare className="w-3.5 h-3.5 shrink-0" />
-                      ) : (
-                        <Square className="w-3.5 h-3.5 text-fuchsia-400 shrink-0" />
-                      )}
-                      <span>{item}</span>
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
-          </div>
-        )}
       </div>
 
       {/* 6. Refleksi & Impak PdPC */}

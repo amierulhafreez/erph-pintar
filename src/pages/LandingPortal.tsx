@@ -352,112 +352,134 @@ export const LandingPortal: React.FC<LandingPortalProps> = ({ openFeedbackOnLoad
           </div>
         </div>
 
-        {/* Apple Liquid Glass Bento Cards Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-7">
-          {Object.values(SUBJECTS).map((sub: SubjectConfig) => {
-            const isReady = sub.isReady;
-            const borderStyle = getBorderColor(sub.themeColor);
-            const badgeStyle = getBadgeStyle(sub.themeColor);
-            const buttonClass = getButtonClass(sub.themeColor);
-            const accentClass = getAccentIconClass(sub.themeColor);
-            const iconBg = getSubjectIconBg(sub.key);
-            const ambientOrb = getAmbientOrb(sub.themeColor);
+        {/* Apple Liquid Glass Bento Cards Grid: 4 + 3 Layout */}
+        <div className="space-y-6 sm:space-y-7">
+          {(() => {
+            const allSubjects = Object.values(SUBJECTS);
+            const topRow = allSubjects.slice(0, 4);
+            const bottomRow = allSubjects.slice(4);
+
+            const renderSubjectCard = (sub: SubjectConfig) => {
+              const isReady = sub.isReady;
+              const borderStyle = getBorderColor(sub.themeColor);
+              const badgeStyle = getBadgeStyle(sub.themeColor);
+              const buttonClass = getButtonClass(sub.themeColor);
+              const accentClass = getAccentIconClass(sub.themeColor);
+              const iconBg = getSubjectIconBg(sub.key);
+              const ambientOrb = getAmbientOrb(sub.themeColor);
+              const isKp2027Card = sub.key === 'sains-f1';
+
+              return (
+                <div
+                  key={sub.key}
+                  className={`relative group rounded-[28px] p-6 sm:p-7 transition-all duration-300 flex flex-col justify-between overflow-hidden ${
+                    isReady
+                      ? `bg-white/75 backdrop-blur-2xl border border-white/90 shadow-[0_12px_40px_-8px_rgba(15,23,42,0.06),inset_0_1px_2px_rgba(255,255,255,0.95)] hover:-translate-y-2 hover:bg-white/90 ${borderStyle}`
+                      : 'bg-white/45 backdrop-blur-xl border border-white/50 opacity-70 shadow-xs'
+                  }`}
+                >
+                  {/* Top specular reflection edge highlight */}
+                  <div className="absolute inset-x-0 top-0 h-[1.5px] bg-gradient-to-r from-transparent via-white to-transparent opacity-90 pointer-events-none" />
+
+                  {/* Ambient glowing color orb inside card */}
+                  {isReady && (
+                    <div
+                      className={`absolute -top-12 -right-12 w-44 h-44 rounded-full bg-gradient-to-br ${ambientOrb} to-transparent blur-2xl pointer-events-none opacity-60 group-hover:opacity-100 transition-opacity duration-300`}
+                    />
+                  )}
+
+                  <div className="relative z-10 space-y-5">
+                    {/* Card Header: Icon & Forms Badge */}
+                    <div className="flex items-center justify-between gap-2">
+                      <div
+                        className={`w-13 h-13 rounded-2xl flex items-center justify-center transition-transform duration-300 group-hover:scale-105 shadow-[inset_0_1px_1px_rgba(255,255,255,0.8)] ${iconBg}`}
+                      >
+                        {getSubjectIcon(sub.key)}
+                      </div>
+                      <span
+                        className={`text-[11px] font-bold px-2.5 py-1 rounded-full border shadow-2xs backdrop-blur-md whitespace-nowrap ${badgeStyle}`}
+                      >
+                        {sub.formsLabel}
+                      </span>
+                    </div>
+
+                    {/* Title & Tagline */}
+                    <div>
+                      <h3 className="text-xl font-black text-slate-900 tracking-[-0.03em] flex items-center flex-wrap gap-2">
+                        <span>{sub.name}</span>
+                        {isKp2027Card && (
+                          <span className="text-[10px] font-extrabold px-2.5 py-0.5 rounded-full bg-violet-600 text-white shadow-2xs">
+                            BAHARU • KP2027
+                          </span>
+                        )}
+                        {!isReady && (
+                          <span className="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-amber-500/15 text-amber-900 border border-amber-500/25">
+                            Akan Datang
+                          </span>
+                        )}
+                      </h3>
+                      <p className="text-xs text-slate-500 font-medium mt-1.5 leading-relaxed">
+                        {sub.tagline}
+                      </p>
+                    </div>
+
+                    {/* Highlights checklist */}
+                    <div className="pt-3 border-t border-slate-900/5 space-y-2 text-xs font-medium text-slate-600">
+                      <div className="flex items-center gap-2">
+                        <div className="w-4 h-4 rounded-full bg-white/90 shadow-2xs flex items-center justify-center shrink-0">
+                          <CheckCircle2 className={`w-3.5 h-3.5 ${accentClass}`} />
+                        </div>
+                        <span>
+                          {isKp2027Card
+                            ? 'DK Rasmi (Dokumen Kurikulum BM & DLP)'
+                            : 'DSKP Rasmi (BM & DLP English)'}
+                        </span>
+                      </div>
+                      <div className="flex items-center gap-2">
+                        <div className="w-4 h-4 rounded-full bg-white/90 shadow-2xs flex items-center justify-center shrink-0">
+                          <FileCheck className={`w-3.5 h-3.5 ${accentClass}`} />
+                        </div>
+                        <span>Format Cetakan Standard &amp; Padat 1 Muka Surat</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Card Button */}
+                  <div className="relative z-10 pt-7">
+                    {isReady ? (
+                      <Link
+                        to={`/${sub.key}`}
+                        className={`w-full py-3 px-5 rounded-2xl font-bold text-sm flex items-center justify-center gap-2 transition-all ${buttonClass}`}
+                      >
+                        <span>Buka Modul {sub.shortName}</span>
+                        <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" />
+                      </Link>
+                    ) : (
+                      <button
+                        type="button"
+                        disabled
+                        className="w-full py-3 px-5 rounded-2xl font-bold text-xs sm:text-sm text-slate-400 bg-slate-100/80 border border-slate-200/80 cursor-not-allowed flex items-center justify-center gap-1.5 shadow-2xs"
+                      >
+                        <Clock className="w-3.5 h-3.5" />
+                        <span>Dalam Pembangunan</span>
+                      </button>
+                    )}
+                  </div>
+                </div>
+              );
+            };
 
             return (
-              <div
-                key={sub.key}
-                className={`relative group rounded-[28px] p-7 transition-all duration-300 flex flex-col justify-between overflow-hidden ${
-                  isReady
-                    ? `bg-white/75 backdrop-blur-2xl border border-white/90 shadow-[0_12px_40px_-8px_rgba(15,23,42,0.06),inset_0_1px_2px_rgba(255,255,255,0.95)] hover:-translate-y-2 hover:bg-white/90 ${borderStyle}`
-                    : 'bg-white/45 backdrop-blur-xl border border-white/50 opacity-70 shadow-xs'
-                }`}
-              >
-                {/* Top specular reflection edge highlight */}
-                <div className="absolute inset-x-0 top-0 h-[1.5px] bg-gradient-to-r from-transparent via-white to-transparent opacity-90 pointer-events-none" />
-
-                {/* Ambient glowing color orb inside card */}
-                {isReady && (
-                  <div
-                    className={`absolute -top-12 -right-12 w-44 h-44 rounded-full bg-gradient-to-br ${ambientOrb} to-transparent blur-2xl pointer-events-none opacity-60 group-hover:opacity-100 transition-opacity duration-300`}
-                  />
-                )}
-
-                <div className="relative z-10 space-y-5">
-                  {/* Card Header: Icon & Forms Badge */}
-                  <div className="flex items-center justify-between">
-                    <div
-                      className={`w-14 h-14 rounded-2xl flex items-center justify-center transition-transform duration-300 group-hover:scale-105 shadow-[inset_0_1px_1px_rgba(255,255,255,0.8)] ${iconBg}`}
-                    >
-                      {getSubjectIcon(sub.key)}
-                    </div>
-                    <span
-                      className={`text-xs font-bold px-3 py-1 rounded-full border shadow-2xs backdrop-blur-md ${badgeStyle}`}
-                    >
-                      {sub.formsLabel}
-                    </span>
-                  </div>
-
-                  {/* Title & Tagline */}
-                  <div>
-                    <h3 className="text-2xl font-black text-slate-900 tracking-[-0.03em] flex items-center flex-wrap gap-2">
-                      <span>{sub.name}</span>
-                      {sub.key === 'sains-f1' && (
-                        <span className="text-[10px] font-extrabold px-2.5 py-0.5 rounded-full bg-violet-600 text-white shadow-2xs">
-                          BAHARU • KP2027
-                        </span>
-                      )}
-                      {!isReady && (
-                        <span className="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-amber-500/15 text-amber-900 border border-amber-500/25">
-                          Akan Datang
-                        </span>
-                      )}
-                    </h3>
-                    <p className="text-xs text-slate-500 font-medium mt-1.5 leading-relaxed">
-                      {sub.tagline}
-                    </p>
-                  </div>
-
-                  {/* Highlights checklist */}
-                  <div className="pt-3 border-t border-slate-900/5 space-y-2 text-xs font-medium text-slate-600">
-                    <div className="flex items-center gap-2">
-                      <div className="w-4 h-4 rounded-full bg-white/90 shadow-2xs flex items-center justify-center shrink-0">
-                        <CheckCircle2 className={`w-3.5 h-3.5 ${accentClass}`} />
-                      </div>
-                      <span>DSKP Rasmi (BM &amp; DLP English)</span>
-                    </div>
-                    <div className="flex items-center gap-2">
-                      <div className="w-4 h-4 rounded-full bg-white/90 shadow-2xs flex items-center justify-center shrink-0">
-                        <FileCheck className={`w-3.5 h-3.5 ${accentClass}`} />
-                      </div>
-                      <span>Format Cetakan Standard &amp; Padat 1 Muka Surat</span>
-                    </div>
-                  </div>
+              <>
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6">
+                  {topRow.map(renderSubjectCard)}
                 </div>
-
-                {/* Card Button */}
-                <div className="relative z-10 pt-7">
-                  {isReady ? (
-                    <Link
-                      to={`/${sub.key}`}
-                      className={`w-full py-3 px-5 rounded-2xl font-bold text-sm flex items-center justify-center gap-2 transition-all ${buttonClass}`}
-                    >
-                      <span>Buka Modul {sub.shortName}</span>
-                      <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" />
-                    </Link>
-                  ) : (
-                    <button
-                      type="button"
-                      disabled
-                      className="w-full py-3 px-5 rounded-2xl font-bold text-xs sm:text-sm text-slate-400 bg-slate-100/80 border border-slate-200/80 cursor-not-allowed flex items-center justify-center gap-1.5 shadow-2xs"
-                    >
-                      <Clock className="w-3.5 h-3.5" />
-                      <span>Dalam Pembangunan</span>
-                    </button>
-                  )}
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6 max-w-5xl mx-auto">
+                  {bottomRow.map(renderSubjectCard)}
                 </div>
-              </div>
+              </>
             );
-          })}
+          })()}
         </div>
 
         {/* Apple Pro Bento Showcase Section */}

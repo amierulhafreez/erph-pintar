@@ -880,7 +880,7 @@ export default function App() {
               <span>WhatsApp @amierulhafreez</span>
             </a>
             <span>·</span>
-            <span>{subjectConfig.formsLabel} SPM</span>
+            <span>{activeSubjectKey === 'sains-f1' ? subjectConfig.formsLabel : `${subjectConfig.formsLabel} SPM`}</span>
           </div>
         </div>
       </footer>

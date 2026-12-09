@@ -76,6 +76,7 @@ export const WizardHeader: React.FC<WizardHeaderProps> = ({
   const isPink = portalSubject === 'biologi';
   const isAmber = portalSubject === 'fizik';
   const isTurquoise = portalSubject === 'sains';
+  const isViolet = portalSubject === 'sains-f1';
   const isIndigo = portalSubject === 'matematik';
   const isCharcoal = portalSubject === 'matematik-tambahan';
 
@@ -94,7 +95,7 @@ export const WizardHeader: React.FC<WizardHeaderProps> = ({
               <div className="flex items-center flex-wrap gap-1.5 sm:gap-2">
                 <span className="font-black text-lg sm:text-xl lg:text-2xl text-slate-900 tracking-tight leading-tight">
                   {subjectTitle || `e-RPH ${subjek} KSSM Pintar`}{' '}
-                  <span className={`${isPink ? 'text-pink-700' : isAmber ? 'text-amber-700' : isTurquoise ? 'text-sky-700' : isIndigo ? 'text-indigo-700' : 'text-emerald-700'} font-bold text-xs sm:text-sm lg:text-base`}>
+                  <span className={`${isPink ? 'text-pink-700' : isAmber ? 'text-amber-700' : isTurquoise ? 'text-sky-700' : isViolet ? 'text-violet-700' : isIndigo ? 'text-indigo-700' : 'text-emerald-700'} font-bold text-xs sm:text-sm lg:text-base`}>
                     (by Cikgu Hafreez)
                   </span>
                 </span>
@@ -105,6 +106,8 @@ export const WizardHeader: React.FC<WizardHeaderProps> = ({
                     ? 'bg-amber-500/10 text-amber-900 border border-amber-500/20'
                     : isTurquoise
                     ? 'bg-sky-500/10 text-sky-900 border border-sky-500/20'
+                    : isViolet
+                    ? 'bg-violet-500/10 text-violet-900 border border-violet-500/20'
                     : isIndigo
                     ? 'bg-indigo-500/10 text-indigo-900 border border-indigo-500/20'
                     : 'bg-emerald-500/10 text-emerald-800 border border-emerald-500/20'
@@ -118,17 +121,21 @@ export const WizardHeader: React.FC<WizardHeaderProps> = ({
                     ? 'bg-orange-500/10 text-orange-900 border border-orange-500/20'
                     : isTurquoise
                     ? 'bg-sky-500/10 text-sky-900 border border-sky-500/20'
+                    : isViolet
+                    ? 'bg-purple-500/10 text-purple-900 border border-purple-500/20'
                     : isIndigo
                     ? 'bg-indigo-500/10 text-indigo-900 border border-indigo-500/20'
                     : isCharcoal
                     ? 'bg-slate-700/10 text-slate-900 border border-slate-700/20'
                     : 'bg-teal-500/10 text-teal-800 border border-teal-500/20'
                 } backdrop-blur-xs`}>
-                  {subjek === 'Sains' ? 'Sains T2–T5' : subjek === 'Matematik' ? 'Matematik T2–T5' : subjek === 'Matematik Tambahan' ? 'AddMaths T4–T5' : `${subjek} T4–T5`}
+                  {subjek === 'Sains KP2027' ? 'Tingkatan 1 (KP2027)' : subjek === 'Sains' ? 'Sains T2–T5' : subjek === 'Matematik' ? 'Matematik T2–T5' : subjek === 'Matematik Tambahan' ? 'AddMaths T4–T5' : `${subjek} T4–T5`}
                 </span>
               </div>
               <p className="text-[11px] text-slate-500 hidden sm:block truncate">
-                Penyedia RPH {subjek} Terpantas Mengikut DSKP Rasmi, Pedagogi HIKMAH
+                {subjek === 'Sains KP2027'
+                  ? 'Penyedia RPH Sains Tingkatan 1 Terpantas Mengikut Dokumen Kurikulum (DK) KP2027'
+                  : `Penyedia RPH ${subjek} Terpantas Mengikut DSKP Rasmi, Pedagogi HIKMAH`}
               </p>
             </div>
           </div>
