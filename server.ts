@@ -4,7 +4,7 @@ import dotenv from 'dotenv';
 import path from 'path';
 import fs from 'fs';
 import { fileURLToPath } from 'url';
-import { getTopicSpecificSpmRsmBank } from './src/data/spmRsmReference.ts';
+import { getTopicSpecificSpmRsmBank } from './src/data/spmRsmReference';
 
 dotenv.config();
 

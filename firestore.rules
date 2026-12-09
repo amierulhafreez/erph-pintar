@@ -246,5 +246,13 @@ service cloud.firestore {
     match /visitor_stats/{docId} {
       allow read, write: if true;
     }
+
+    match /feedback/{fbId} {
+      allow create: if request.resource.data.keys().hasAll(['nama', 'sekolah', 'subjek', 'mesej', 'createdAt']) &&
+        request.resource.data.nama is string && request.resource.data.nama.size() <= 150 &&
+        request.resource.data.sekolah is string && request.resource.data.sekolah.size() <= 200 &&
+        request.resource.data.mesej is string && request.resource.data.mesej.size() <= 3000;
+      allow read, update, delete: if isAdmin();
+    }
   }
 }
