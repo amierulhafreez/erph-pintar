@@ -759,9 +759,10 @@ export async function tebusKodAksesUnik(
       codeSubject !== activePortalSubjek &&
       !isSainsSharedMatch
     ) {
+      const portalSlug = codeSubject === 'sains-f1' ? 'Sains-KP2027' : codeSubject;
       return {
         success: false,
-        message: `Kod akses ini adalah khusus untuk modul ${codeSubject.toUpperCase()}. Sila tebus di portal /${codeSubject}.`,
+        message: `Kod akses ini adalah khusus untuk modul ${codeSubject.toUpperCase()}. Sila tebus di portal /${portalSlug}.`,
       };
     }
 

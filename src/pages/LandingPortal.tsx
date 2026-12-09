@@ -448,7 +448,7 @@ export const LandingPortal: React.FC<LandingPortalProps> = ({ openFeedbackOnLoad
                   <div className="relative z-10 pt-7">
                     {isReady ? (
                       <Link
-                        to={`/${sub.key}`}
+                        to={isKp2027Card ? '/Sains-KP2027' : `/${sub.key}`}
                         className={`w-full py-3 px-5 rounded-2xl font-bold text-sm flex items-center justify-center gap-2 transition-all ${buttonClass}`}
                       >
                         <span>Buka Modul {sub.shortName}</span>
