@@ -732,7 +732,11 @@ export const Step6Pratonton: React.FC<Step6PratontonProps> = ({
               {displayRph.info.namaSekolah || 'SEKOLAH MENENGAH KEBANGSAAN'}
             </h1>
             <p className="text-xs font-bold text-slate-700 uppercase">
-              {isDlp
+              {isKp2027
+                ? isDlp
+                  ? `DAILY LESSON PLAN (RPH) - ${subjectUpperEn} (1-PAGE COMPACT)`
+                  : `RANCANGAN PENGAJARAN HARIAN (RPH) ${subjectUpperBm} (PADAT 1 MUKA SURAT)`
+                : isDlp
                 ? `DAILY LESSON PLAN (RPH) - KSSM ${subjectUpperEn} (1-PAGE COMPACT)`
                 : `RANCANGAN PENGAJARAN HARIAN (RPH) ${subjectUpperBm} KSSM (PADAT 1 MUKA SURAT)`}
             </p>
@@ -744,8 +748,8 @@ export const Step6Pratonton: React.FC<Step6PratontonProps> = ({
                 <td className="bg-slate-100 font-bold border border-slate-400 p-1.5 w-[16%]">
                   {isDlp ? 'Subject' : 'Mata Pelajaran'}
                 </td>
-                <td className={`border border-slate-400 p-1.5 w-[34%] font-bold ${isPink ? 'text-pink-900' : 'text-emerald-900'}`}>
-                  {isDlp ? `${subjectUpperEn} KSSM (DLP)` : `${subjectUpperBm} KSSM`}
+                <td className={`border border-slate-400 p-1.5 w-[34%] font-bold ${isPink ? 'text-pink-900' : isKp2027 ? 'text-violet-900' : 'text-emerald-900'}`}>
+                  {isKp2027 ? (isDlp ? subjectUpperEn : subjectUpperBm) : isDlp ? `${subjectUpperEn} KSSM (DLP)` : `${subjectUpperBm} KSSM`}
                 </td>
                 <td className="bg-slate-100 font-bold border border-slate-400 p-1.5 w-[16%]">
                   {isDlp ? 'Week / Date' : 'Minggu / Tarikh'}

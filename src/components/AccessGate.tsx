@@ -451,7 +451,9 @@ export const AccessGate: React.FC<AccessGateProps> = ({
           <div className="flex items-center gap-3">
             {getHeaderIcon()}
             <span className="font-black text-lg sm:text-xl lg:text-2xl text-slate-900 tracking-tight whitespace-nowrap">
-              e-RPH {subjectShort} KSSM Pintar{' '}
+              {currentSubjectKey === 'sains-f1'
+                ? 'e-RPH Sains T1 (KP2027) Pintar'
+                : `e-RPH ${subjectShort} KSSM Pintar`}{' '}
               <span className={`${getHeaderSubTextColor()} font-bold text-xs sm:text-sm lg:text-base`}>
                 (by Cikgu Hafreez)
               </span>
@@ -509,7 +511,9 @@ export const AccessGate: React.FC<AccessGateProps> = ({
               </div>
 
               <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight leading-snug text-white">
-                Sediakan RPH {subjectShort} KSSM &amp; DLP Lengkap Dalam Masa 30 Saat.
+                {currentSubjectKey === 'sains-f1'
+                  ? 'Sediakan RPH Sains Tingkatan 1 (KP2027) & DLP Lengkap Dalam Masa 30 Saat.'
+                  : `Sediakan RPH ${subjectShort} KSSM & DLP Lengkap Dalam Masa 30 Saat.`}
               </h1>
 
               <p className="text-sm text-slate-300 leading-relaxed max-w-xl">

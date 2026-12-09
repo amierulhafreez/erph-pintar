@@ -1281,7 +1281,7 @@ export const Step1Info: React.FC<Step1InfoProps> = ({
           {/* Tingkatan */}
           <div className="min-w-0">
             <label className="block text-xs font-semibold text-slate-700 mb-1">
-              Tingkatan ({subjek === 'Sains' ? 'Sains KSSM' : 'Kimia KSSM'})
+              Tingkatan ({subjek === 'Sains KP2027' ? 'Sains Tingkatan 1 • KP2027' : subjek === 'Sains' ? 'Sains KSSM' : 'Kimia KSSM'})
             </label>
             <select
               value={info.tingkatan}

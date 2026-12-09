@@ -627,7 +627,9 @@ export const QuickGeneratorModal: React.FC<QuickGeneratorModalProps> = ({
             <div className="flex items-center justify-between">
               <label className="text-xs font-bold text-slate-800 flex items-center gap-1.5">
                 <span className="w-5 h-5 rounded-full bg-slate-900 text-white flex items-center justify-center text-[10px] font-extrabold">1</span>
-                <span>Pilih Tingkatan ({subjek} KSSM {tingkatanOptions.length === 4 ? 'T2–T5' : 'T4–T5'})</span>
+                <span>
+                  Pilih Tingkatan ({subjek === 'Sains KP2027' ? 'Sains Tingkatan 1 • KP2027' : `${subjek} KSSM ${tingkatanOptions.length === 4 ? 'T2–T5' : 'T4–T5'}`})
+                </span>
               </label>
               <span className="text-[11px] text-slate-500">
                 Pilih tingkatan untuk silibus &amp; cadangan kelas

@@ -762,13 +762,14 @@ ${rph.penutup}`;
         : '',
     ].filter(Boolean);
 
+    const isKp2027 = rph.subjek === 'Sains KP2027' || !!rph.isKp2027;
     const isSains =
       rph.subjek === 'Sains' ||
       rph.info?.subjek === 'Sains' ||
       rph.babId?.startsWith('S_');
-    return `=== DAILY LESSON PLAN (RPH) KSSM ${isSains ? 'SCIENCE' : 'CHEMISTRY'} (DLP) ===
+    return `=== ${isKp2027 ? 'DAILY LESSON PLAN (RPH) SCIENCE FORM 1 (KP2027)' : `DAILY LESSON PLAN (RPH) KSSM ${isSains ? 'SCIENCE' : 'CHEMISTRY'} (DLP)`} ===
 PDPC MODEL: ${rph.modelPdpc}${rph.isCompact ? ' [COMPACT 1-PAGE]' : ''}
-SUBJECT: ${isSains ? 'SCIENCE KSSM (DLP)' : 'CHEMISTRY KSSM (DLP)'}
+SUBJECT: ${isKp2027 ? 'SCIENCE FORM 1 (KP2027)' : isSains ? 'SCIENCE KSSM (DLP)' : 'CHEMISTRY KSSM (DLP)'}
 FORM & CLASS: ${rph.info.tingkatan} - ${rph.info.kelas}
 DATE / DAY: ${rph.info.tarikh} (${rph.info.hari})
 TIME: ${rph.info.masaMula} - ${rph.info.masaTamat} (${rph.info.tempohMinit} Mins)
@@ -975,7 +976,11 @@ export function binaHtmlSatuRPH(rph: RPHData): string {
           </h1>
           <h2 style="font-size:8.5pt;font-weight:bold;text-transform:uppercase;margin:2px 0 0 0;color:#334155;">
             ${
-              isDlp
+              rph.isKp2027
+                ? isDlp
+                  ? `DAILY LESSON PLAN (RPH) - SCIENCE FORM 1 (KP2027) (1-PAGE COMPACT)`
+                  : `RANCANGAN PENGAJARAN HARIAN (RPH) SAINS TINGKATAN 1 (KP2027) (PADAT 1 MUKA SURAT)`
+                : isDlp
                 ? `DAILY LESSON PLAN (RPH) - KSSM ${dapatkanTajukSubjek(rph.subjek || rph.info?.subjek, true, true).tajukPendek} (1-PAGE COMPACT)`
                 : `RANCANGAN PENGAJARAN HARIAN (RPH) ${dapatkanTajukSubjek(rph.subjek || rph.info?.subjek, false, true).tajukPendek} KSSM (PADAT 1 MUKA SURAT)`
             }
@@ -1177,7 +1182,11 @@ export function binaHtmlSatuRPH(rph: RPHData): string {
     <div class="rph-sheet">
       <h1>${rph.info.namaSekolah || 'SEKOLAH MENENGAH KEBANGSAAN'}</h1>
       <h2>${
-        isDlp
+        rph.isKp2027
+          ? isDlp
+            ? `DAILY LESSON PLAN (RPH) - SCIENCE FORM 1 (KP2027) (${rph.modelPdpc})`
+            : `RANCANGAN PENGAJARAN HARIAN (RPH) - SAINS TINGKATAN 1 (KP2027) (${rph.modelPdpc})`
+          : isDlp
           ? `DAILY LESSON PLAN (RPH) KSSM - ${dapatkanTajukSubjek(rph.subjek || rph.info?.subjek, true, true).tajukPenuh} (${rph.modelPdpc})`
           : `RANCANGAN PENGAJARAN HARIAN (RPH) KSSM - ${dapatkanTajukSubjek(rph.subjek || rph.info?.subjek, false, true).tajukPenuh} (${rph.modelPdpc})`
       }</h2>
@@ -1661,12 +1670,12 @@ export function binaHtmlSpreadsheetSatuRPH(rph: RPHData): string {
   return `
     <table border="1" cellpadding="6" cellspacing="0" style="border-collapse:collapse;width:100%;font-family:Calibri,Arial,sans-serif;font-size:10pt;margin-bottom:20px;">
       <!-- Title -->
-      <tr style="background-color:#065f46;color:#ffffff;font-size:12pt;font-weight:bold;text-align:center;">
+      <tr style="background-color:${rph.isKp2027 ? '#5b21b6' : '#065f46'};color:#ffffff;font-size:12pt;font-weight:bold;text-align:center;">
         <td colspan="4" style="padding:10px;">
-          RANCANGAN PENGAJARAN HARIAN (e-RPH) ${dapatkanTajukSubjek(rph.subjek || rph.info?.subjek, false, false).tajukPendek} KSSM
+          ${rph.isKp2027 ? 'RANCANGAN PENGAJARAN HARIAN (e-RPH) SAINS TINGKATAN 1 (KP2027)' : `RANCANGAN PENGAJARAN HARIAN (e-RPH) ${dapatkanTajukSubjek(rph.subjek || rph.info?.subjek, false, false).tajukPendek} KSSM`}
         </td>
       </tr>
-      <tr style="background-color:#047857;color:#ffffff;font-size:9.5pt;font-weight:bold;text-align:center;">
+      <tr style="background-color:${rph.isKp2027 ? '#6d28d9' : '#047857'};color:#ffffff;font-size:9.5pt;font-weight:bold;text-align:center;">
         <td colspan="4" style="padding:6px;">
           ${rph.info.namaSekolah || 'SEKOLAH MENENGAH'} • MINGGU AKADEMIK ${rph.info.mingguAkademik}
         </td>
