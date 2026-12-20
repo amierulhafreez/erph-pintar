@@ -785,6 +785,7 @@ export async function tebusKodAksesUnik(
     if (codeData.status === 'unused') {
       const updatedCodeDoc: AccessCodeDoc = {
         code: codeData.code,
+        ...(codeData.subject ? { subject: codeData.subject } : {}),
         status: 'active',
         note: codeData.note,
         redeemedByUid: user.uid,

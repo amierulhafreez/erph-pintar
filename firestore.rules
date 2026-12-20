@@ -3,6 +3,67 @@ service cloud.firestore {
   match /databases/{database}/documents {
 
     // ===============================================================
+    // Assumed Data Model
+    // ===============================================================
+    //
+    // Collection: users
+    // Document ID: {userId} (Firebase Auth UID)
+    // Fields:
+    //   - uid: string (required, immutable, 1..128) - Owner UID
+    //   - email: string (required, immutable for non-admin, valid email, 3..254)
+    //   - displayName: string (required, 1..150)
+    //   - photoURL: string (optional, <= 1000)
+    //   - namaSekolah: string (optional, <= 200)
+    //   - role: string (required, 'teacher' | 'admin', immutable for non-admin)
+    //   - accessStatus: string (optional, 'pending' | 'active' | 'revoked', protected)
+    //   - accessCodeUsed: string (optional, <= 60, protected)
+    //   - licensedSubjects: map (optional, <= 10 entries, immutable for non-admin)
+    //   - loginCount: int (required, >= 0, non-decreasing for non-admin)
+    //   - rphGeneratedCount: int (required, >= 0, non-decreasing for non-admin)
+    //   - lastLoginAt: string (required, ISO date string)
+    //   - createdAt: string (required, immutable, ISO date string)
+    //
+    // Collection: access_codes
+    // Document ID: {codeId} (normalized uppercase code)
+    // Fields:
+    //   - code: string (required, immutable, 3..60)
+    //   - subject: string (optional, immutable for non-admin, <= 40)
+    //   - status: string (required, 'unused' | 'active' | 'revoked')
+    //   - note: string (required, immutable for non-admin, <= 300)
+    //   - redeemedByUid: string (optional, <= 128)
+    //   - redeemedByEmail: string (optional, <= 254)
+    //   - redeemedByName: string (optional, <= 150)
+    //   - createdAt: string (required, immutable, ISO date string)
+    //   - redeemedAt: string (optional, ISO date string <= 40)
+    //
+    // Collection: rphs
+    // Document ID: {uid}_{rphId}
+    // Fields:
+    //   - id, ownerId (immutable), ownerEmail, ownerName, namaSekolah,
+    //     tingkatan, kelas, babTajuk, skKod, spKodList, modelPdpc, tarikh,
+    //     rphJson (2..90000), createdAt (immutable), updatedAt
+    //
+    // Collection: usage_logs
+    // Document ID: auto-generated
+    // Fields:
+    //   - uid, email, displayName, namaSekolah (optional), action (enum),
+    //     details (<= 1000), createdAt
+    //
+    // Collection: visitor_stats
+    // Document ID: {docId} (e.g. 'landing_page')
+    // Access: Public read for landing page counter fallback; admin-only write.
+    //
+    // Collection: feedback
+    // Document ID: auto-generated
+    // Fields:
+    //   - nama (required, 1..150), sekolah (required, 1..200),
+    //     subjek (required, 1..100), kategori (optional, <= 100),
+    //     penarafan (optional, int 1..5), mesej (required, 1..3000),
+    //     emailAtauTelefon (optional, <= 200), createdAt (required, ISO date string)
+    //
+    // ===============================================================
+
+    // ===============================================================
     // Helper Functions
     // ===============================================================
     function isAuthenticated() {
@@ -36,6 +97,21 @@ service cloud.firestore {
         dateStr.size() >= 10 &&
         dateStr.size() <= 40 &&
         dateStr.matches("^\\d{4}-\\d{2}-\\d{2}.*$");
+    }
+
+    function areImmutableFieldsUnchanged(fields) {
+      return !request.resource.data.diff(resource.data).affectedKeys().hasAny(fields);
+    }
+
+    // Verifies that a single access code exists, is active, and was redeemed by the caller
+    function isRedeemedByCaller(codeStr) {
+      return codeStr is string &&
+        codeStr.size() >= 3 &&
+        codeStr.size() <= 60 &&
+        !codeStr.matches(".*[,/].*") &&
+        exists(/databases/$(database)/documents/access_codes/$(codeStr)) &&
+        get(/databases/$(database)/documents/access_codes/$(codeStr)).data.status == 'active' &&
+        get(/databases/$(database)/documents/access_codes/$(codeStr)).data.redeemedByUid == request.auth.uid;
     }
 
     // ===============================================================
@@ -75,6 +151,7 @@ service cloud.firestore {
         data.role in ['teacher', 'admin'] &&
         (!('accessStatus' in data) || data.accessStatus in ['pending', 'active', 'revoked']) &&
         (!('accessCodeUsed' in data) || (data.accessCodeUsed is string && data.accessCodeUsed.size() <= 60)) &&
+        (!('licensedSubjects' in data) || (data.licensedSubjects is map && data.licensedSubjects.size() <= 10)) &&
         data.loginCount is int && data.loginCount >= 0 &&
         data.rphGeneratedCount is int && data.rphGeneratedCount >= 0 &&
         isValidDateString(data.lastLoginAt) &&
@@ -100,6 +177,7 @@ service cloud.firestore {
           'redeemedAt'
         ]) &&
         data.code is string && data.code.size() >= 3 && data.code.size() <= 60 &&
+        (!('subject' in data) || (data.subject is string && data.subject.size() <= 40)) &&
         data.status in ['unused', 'active', 'revoked'] &&
         data.note is string && data.note.size() <= 300 &&
         (!('redeemedByUid' in data) || (data.redeemedByUid is string && data.redeemedByUid.size() <= 128)) &&
@@ -183,9 +261,93 @@ service cloud.firestore {
         isValidEmail(data.email) &&
         data.displayName is string && data.displayName.size() >= 1 && data.displayName.size() <= 150 &&
         (!('namaSekolah' in data) || (data.namaSekolah is string && data.namaSekolah.size() <= 200)) &&
-        data.action in ['LOGIN', 'AKTIFKAN_KOD', 'JANA_RPH', 'SIMPAN_RPH', 'MUAT_TURUN_WORD', 'GUNA_AI'] &&
+        data.action in [
+          'LOGIN',
+          'AKTIFKAN_KOD',
+          'JANA_RPH',
+          'SIMPAN_RPH',
+          'MUAT_TURUN_WORD',
+          'MUAT_TURUN_PDF',
+          'MUAT_TURUN_SPREADSHEET',
+          'GUNA_AI'
+        ] &&
         data.details is string && data.details.size() <= 1000 &&
         isValidDateString(data.createdAt);
+    }
+
+    function isValidFeedback(data) {
+      return data.keys().hasAll([
+          'nama',
+          'sekolah',
+          'subjek',
+          'mesej',
+          'createdAt'
+        ]) &&
+        data.keys().hasOnly([
+          'nama',
+          'sekolah',
+          'subjek',
+          'kategori',
+          'penarafan',
+          'mesej',
+          'emailAtauTelefon',
+          'createdAt'
+        ]) &&
+        data.nama is string && data.nama.size() >= 1 && data.nama.size() <= 150 &&
+        data.sekolah is string && data.sekolah.size() >= 1 && data.sekolah.size() <= 200 &&
+        data.subjek is string && data.subjek.size() >= 1 && data.subjek.size() <= 100 &&
+        (!('kategori' in data) || (data.kategori is string && data.kategori.size() <= 100)) &&
+        (!('penarafan' in data) || (data.penarafan is int && data.penarafan >= 1 && data.penarafan <= 5)) &&
+        data.mesej is string && data.mesej.size() >= 1 && data.mesej.size() <= 3000 &&
+        (!('emailAtauTelefon' in data) || (data.emailAtauTelefon is string && data.emailAtauTelefon.size() <= 200)) &&
+        isValidDateString(data.createdAt);
+    }
+
+    // Allows non-admin owners to update only safe profile/counter fields, OR legitimately activate
+    // their account using a verified access code already redeemed by their own UID.
+    function isValidOwnerUserUpdate() {
+      let changedKeys = request.resource.data.diff(resource.data).affectedKeys();
+      let countersNonDecreasing =
+        request.resource.data.rphGeneratedCount >= resource.data.rphGeneratedCount &&
+        request.resource.data.loginCount >= resource.data.loginCount;
+      let safeProfileUpdate = changedKeys.hasOnly([
+        'displayName',
+        'photoURL',
+        'namaSekolah',
+        'loginCount',
+        'rphGeneratedCount',
+        'lastLoginAt'
+      ]);
+      let validSelfCodeActivation =
+        changedKeys.hasOnly([
+          'displayName',
+          'photoURL',
+          'namaSekolah',
+          'loginCount',
+          'rphGeneratedCount',
+          'lastLoginAt',
+          'accessStatus',
+          'accessCodeUsed'
+        ]) &&
+        resource.data.get('accessStatus', 'pending') != 'revoked' &&
+        request.resource.data.accessStatus == 'active' &&
+        'accessCodeUsed' in request.resource.data &&
+        (
+          isRedeemedByCaller(request.resource.data.accessCodeUsed) ||
+          (
+            resource.data.get('accessStatus', 'pending') == 'active' &&
+            'accessCodeUsed' in resource.data &&
+            resource.data.accessCodeUsed is string &&
+            request.resource.data.accessCodeUsed.size() > resource.data.accessCodeUsed.size() + 1 &&
+            request.resource.data.accessCodeUsed[0:resource.data.accessCodeUsed.size() + 1] == resource.data.accessCodeUsed + ',' &&
+            isRedeemedByCaller(
+              request.resource.data.accessCodeUsed[resource.data.accessCodeUsed.size() + 1:request.resource.data.accessCodeUsed.size()]
+            )
+          )
+        );
+      return areImmutableFieldsUnchanged(['uid', 'email', 'role', 'createdAt', 'licensedSubjects']) &&
+        countersNonDecreasing &&
+        (safeProfileUpdate || validSelfCodeActivation);
     }
 
     // ===============================================================
@@ -196,29 +358,44 @@ service cloud.firestore {
       allow create: if isOwner(userId) &&
         isValidUserProfile(request.resource.data) &&
         request.resource.data.uid == userId &&
-        (request.resource.data.role == 'teacher' || isAdmin());
-      allow update: if (isOwner(userId) || isAdmin()) &&
-        isValidUserProfile(request.resource.data) &&
+        (
+          isAdmin() ||
+          (
+            request.resource.data.role == 'teacher' &&
+            !('licensedSubjects' in request.resource.data) &&
+            (
+              request.resource.data.get('accessStatus', 'pending') == 'pending' ||
+              (
+                request.resource.data.accessStatus == 'active' &&
+                'accessCodeUsed' in request.resource.data &&
+                isRedeemedByCaller(request.resource.data.accessCodeUsed)
+              )
+            )
+          )
+        );
+      allow update: if isValidUserProfile(request.resource.data) &&
         request.resource.data.uid == resource.data.uid &&
         request.resource.data.createdAt == resource.data.createdAt &&
-        (request.resource.data.role == resource.data.role || isAdmin());
+        (isAdmin() || (isOwner(userId) && isValidOwnerUserUpdate()));
       allow delete: if isAdmin();
     }
 
     match /access_codes/{codeId} {
-      // Allow single-document lookup by exact code string for authenticated Google users only, while strictly restricting list to Admin only.
+      // Allow single-document lookup by exact code string for authenticated users only; list is admin-only.
       allow get: if isAuthenticated();
       allow list: if isAdmin();
-      allow create, delete: if isAdmin() && (request.method == 'delete' || isValidAccessCode(request.resource.data));
+      allow create: if isAdmin() && isValidAccessCode(request.resource.data);
+      allow delete: if isAdmin();
       allow update: if isAuthenticated() && isValidAccessCode(request.resource.data) && (
         isAdmin() ||
         (
           resource.data.status == 'unused' &&
           request.resource.data.status == 'active' &&
-          request.resource.data.code == resource.data.code &&
-          request.resource.data.note == resource.data.note &&
-          request.resource.data.createdAt == resource.data.createdAt &&
-          request.resource.data.redeemedByUid == request.auth.uid
+          areImmutableFieldsUnchanged(['code', 'subject', 'note', 'createdAt']) &&
+          request.resource.data.redeemedByUid == request.auth.uid &&
+          (!('redeemedByEmail' in request.resource.data) ||
+            !('email' in request.auth.token) ||
+            request.resource.data.redeemedByEmail == request.auth.token.email)
         )
       );
     }
@@ -230,8 +407,7 @@ service cloud.firestore {
         isValidSavedRph(request.resource.data);
       allow update: if ((isAuthenticated() && resource.data.ownerId == request.auth.uid) || isAdmin()) &&
         isValidSavedRph(request.resource.data) &&
-        request.resource.data.ownerId == resource.data.ownerId &&
-        request.resource.data.createdAt == resource.data.createdAt;
+        areImmutableFieldsUnchanged(['id', 'ownerId', 'createdAt']);
       allow delete: if (isAuthenticated() && resource.data.ownerId == request.auth.uid) || isAdmin();
     }
 
@@ -244,15 +420,19 @@ service cloud.firestore {
     }
 
     match /visitor_stats/{docId} {
-      allow read, write: if true;
+      // Landing page counter read fallback is intentionally public; writes are admin-only to prevent spam/tampering.
+      allow read: if true;
+      allow write: if isAdmin();
     }
 
     match /feedback/{fbId} {
-      allow create: if request.resource.data.keys().hasAll(['nama', 'sekolah', 'subjek', 'mesej', 'createdAt']) &&
-        request.resource.data.nama is string && request.resource.data.nama.size() <= 150 &&
-        request.resource.data.sekolah is string && request.resource.data.sekolah.size() <= 200 &&
-        request.resource.data.mesej is string && request.resource.data.mesej.size() <= 3000;
+      allow create: if isValidFeedback(request.resource.data);
       allow read, update, delete: if isAdmin();
+    }
+
+    // Default deny for any unmatched path
+    match /{document=**} {
+      allow read, write: if false;
     }
   }
 }

@@ -14,8 +14,72 @@ const __dirname = path.dirname(__filename);
 const app = express();
 const PORT = process.env.PORT || 3000;
 
-// Increase body limit to 50MB to support high-res PNG, JPEG and PDF timetable uploads
-app.use(express.json({ limit: '50mb' }));
+// Basic security headers for all responses
+app.disable('x-powered-by');
+app.use((_req, res, next) => {
+  res.setHeader('X-Content-Type-Options', 'nosniff');
+  res.setHeader('X-Frame-Options', 'SAMEORIGIN');
+  res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
+  res.setHeader('Permissions-Policy', 'camera=(), microphone=(), geolocation=()');
+  next();
+});
+
+// Simple per-IP sliding-window rate limiter (zero extra dependencies)
+const rateBuckets = new Map<string, { count: number; resetAt: number }>();
+function createRateLimiter(maxRequests: number, windowMs: number, message: string) {
+  return (req: express.Request, res: express.Response, next: express.NextFunction) => {
+    const fwd = String(req.headers['x-forwarded-for'] || '').split(',')[0].trim();
+    const ip = fwd || req.socket?.remoteAddress || 'unknown';
+    const key = `${req.path}:${ip}`;
+    const now = Date.now();
+    const bucket = rateBuckets.get(key);
+
+    if (!bucket || now > bucket.resetAt) {
+      rateBuckets.set(key, { count: 1, resetAt: now + windowMs });
+      return next();
+    }
+    if (bucket.count >= maxRequests) {
+      const retryAfterSec = Math.ceil((bucket.resetAt - now) / 1000);
+      res.setHeader('Retry-After', String(retryAfterSec));
+      return res.status(429).json({ success: false, error: message, message });
+    }
+    bucket.count += 1;
+    return next();
+  };
+}
+
+// Periodically prune expired rate-limit entries
+setInterval(() => {
+  const now = Date.now();
+  for (const [k, v] of rateBuckets.entries()) {
+    if (now > v.resetAt) rateBuckets.delete(k);
+  }
+}, 5 * 60 * 1000).unref?.();
+
+function sanitizeInput(val: unknown, maxLen: number): string {
+  if (val === undefined || val === null) return '';
+  return String(val).replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g, '').trim().slice(0, maxLen);
+}
+
+const aiRateLimit = createRateLimiter(
+  20,
+  10 * 60 * 1000,
+  'Terlalu banyak permintaan AI dalam masa singkat. Sila cuba lagi sebentar lagi.'
+);
+const feedbackRateLimit = createRateLimiter(
+  5,
+  10 * 60 * 1000,
+  'Terlalu banyak maklum balas dihantar. Sila tunggu beberapa minit sebelum menghantar semula.'
+);
+const visitorRateLimit = createRateLimiter(
+  30,
+  60 * 1000,
+  'Terlalu banyak permintaan.'
+);
+
+// Route-scoped JSON body size limits
+app.use('/api/gemini/parse-timetable', express.json({ limit: '15mb' }));
+app.use(express.json({ limit: '1mb' }));
 
 function hasGeminiApiKey(): boolean {
   const key = (process.env.GEMINI_API_KEY || process.env.API_KEY || '').trim();
@@ -67,18 +131,17 @@ async function generateWithFallbackModels(
 }
 
 // 1. Endpoint to generate smart tailored RPH content (used in Step 3 & Step 4)
-app.post('/api/gemini/generate-full-rph', async (req, res) => {
-  const {
-    tingkatan,
-    bab,
-    sk,
-    sp,
-    aktivitiPilihan,
-    arasMurid,
-    jenisKelas,
-    modelPdpc,
-    bahasa,
-  } = req.body;
+app.post('/api/gemini/generate-full-rph', aiRateLimit, async (req, res) => {
+  const body = req.body || {};
+  const tingkatan = sanitizeInput(body.tingkatan, 40);
+  const bab = sanitizeInput(body.bab, 300);
+  const sk = sanitizeInput(body.sk, 300);
+  const sp = sanitizeInput(body.sp, 600);
+  const aktivitiPilihan = sanitizeInput(body.aktivitiPilihan, 300);
+  const arasMurid = sanitizeInput(body.arasMurid, 100);
+  const jenisKelas = sanitizeInput(body.jenisKelas, 100);
+  const modelPdpc = sanitizeInput(body.modelPdpc, 100);
+  const bahasa = sanitizeInput(body.bahasa, 20);
   const is5E = modelPdpc === '5E Pedagogi HIKMAH (MRSM)';
   const isDlp = bahasa === 'DLP';
 
@@ -224,17 +287,24 @@ Sila hasilkan respons dalam format JSON mengikut skema.`;
 });
 
 // 2. Endpoint to parse uploaded Teacher Timetable (PNG, JPEG, WebP, PDF)
-app.post('/api/gemini/parse-timetable', async (req, res) => {
+app.post('/api/gemini/parse-timetable', aiRateLimit, async (req, res) => {
   const {
     mimeType: rawMimeType,
     base64Data,
     fileName,
   } = req.body || {};
 
-  if (!base64Data) {
+  if (!base64Data || typeof base64Data !== 'string') {
     return res.status(400).json({
       success: false,
       error: 'Tiada fail jadual waktu diterima.',
+    });
+  }
+
+  if (base64Data.length > 14 * 1024 * 1024) {
+    return res.status(413).json({
+      success: false,
+      error: 'Saiz fail terlalu besar. Sila muat naik fail di bawah 10 MB.',
     });
   }
 
@@ -392,14 +462,27 @@ function initSpreadsheetFile(): string {
 
 function escapeCsv(val: any): string {
   if (val === undefined || val === null) return '""';
-  const str = String(val).replace(/"/g, '""').replace(/\r?\n/g, ' ');
+  let str = String(val).replace(/\r?\n/g, ' ');
+  // Neutralize CSV formula injection (Excel/Sheets)
+  if (/^[=+\-@\t\r]/.test(str)) {
+    str = "'" + str;
+  }
+  str = str.replace(/"/g, '""');
   return `"${str}"`;
 }
 
 // 1. Terima maklum balas baharu, simpan CSV tempatan & hantar ke Google Sheet + Telegram
-app.post('/api/feedback', async (req, res) => {
+app.post('/api/feedback', feedbackRateLimit, async (req, res) => {
   try {
-    const { nama, sekolah, subjek, kategori, penarafan, mesej, emailAtauTelefon } = req.body || {};
+    const body = req.body || {};
+    const nama = sanitizeInput(body.nama, 150);
+    const sekolah = sanitizeInput(body.sekolah, 200);
+    const subjek = sanitizeInput(body.subjek, 150);
+    const kategori = sanitizeInput(body.kategori, 100) || 'Cadangan Penambahbaikan';
+    const penarafanRaw = Number(body.penarafan);
+    const penarafan = Number.isFinite(penarafanRaw) ? Math.min(5, Math.max(1, Math.round(penarafanRaw))) : 5;
+    const mesej = sanitizeInput(body.mesej, 3000);
+    const emailAtauTelefon = sanitizeInput(body.emailAtauTelefon, 200);
 
     if (!nama || !sekolah || !subjek || !mesej) {
       return res.status(400).json({
@@ -486,7 +569,7 @@ app.post('/api/feedback', async (req, res) => {
     });
   } catch (err: any) {
     console.error('Error in /api/feedback:', err);
-    return res.status(500).json({ success: false, error: err.message });
+    return res.status(500).json({ success: false, error: 'Ralat pelayan semasa memproses maklum balas.' });
   }
 });
 
@@ -499,7 +582,8 @@ app.get('/api/feedback/export', (_req, res) => {
     const content = fs.readFileSync(targetFile);
     return res.send(content);
   } catch (err: any) {
-    return res.status(500).json({ success: false, error: err.message });
+    console.error('Error in /api/feedback/export:', err);
+    return res.status(500).json({ success: false, error: 'Gagal mengeksport maklum balas.' });
   }
 });
 
@@ -539,7 +623,8 @@ app.get('/api/feedback', (_req, res) => {
 
     return res.json({ success: true, count: records.length, records });
   } catch (err: any) {
-    return res.status(500).json({ success: false, error: err.message });
+    console.error('Error reading /api/feedback:', err);
+    return res.status(500).json({ success: false, error: 'Gagal membaca senarai maklum balas.' });
   }
 });
 
@@ -610,7 +695,7 @@ function writeVisitorData(store: VisitorStore) {
 }
 
 // 1. Rekod lawatan baharu apabila seseorang klik URL & mendarat di landing page
-app.post('/api/visitors/record', (req, res) => {
+app.post('/api/visitors/record', visitorRateLimit, (req, res) => {
   try {
     const store = readVisitorData();
     const today = getTodayStr();
@@ -621,9 +706,9 @@ app.post('/api/visitors/record', (req, res) => {
 
     const entry = {
       timestamp: new Date().toISOString(),
-      path: req.body?.path || '/',
-      userAgent: req.headers['user-agent'] || '',
-      referrer: req.headers['referer'] || req.body?.referrer || '',
+      path: sanitizeInput(req.body?.path, 200) || '/',
+      userAgent: sanitizeInput(req.headers['user-agent'], 300),
+      referrer: sanitizeInput(req.headers['referer'] || req.body?.referrer, 300),
     };
 
     if (!Array.isArray(store.history)) {
@@ -637,7 +722,8 @@ app.post('/api/visitors/record', (req, res) => {
     writeVisitorData(store);
     return res.json({ success: true, total: store.total, today: store.today });
   } catch (err: any) {
-    return res.status(500).json({ success: false, error: err.message });
+    console.error('Error in /api/visitors/record:', err);
+    return res.status(500).json({ success: false, error: 'Gagal merekod lawatan.' });
   }
 });
 
@@ -652,7 +738,8 @@ app.get('/api/visitors', (_req, res) => {
       historyCount: store.history?.length || 0,
     });
   } catch (err: any) {
-    return res.status(500).json({ success: false, error: err.message });
+    console.error('Error in /api/visitors:', err);
+    return res.status(500).json({ success: false, error: 'Gagal mendapatkan statistik pelawat.' });
   }
 });
 
