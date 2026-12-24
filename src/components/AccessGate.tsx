@@ -447,14 +447,14 @@ export const AccessGate: React.FC<AccessGateProps> = ({
 
       {/* Top Bar */}
       <header className="relative z-20 bg-white/95 backdrop-blur-md border-b border-slate-200">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 py-3.5 flex items-center justify-between gap-4">
-          <div className="flex items-center gap-3">
-            {getHeaderIcon()}
-            <span className="font-black text-lg sm:text-xl lg:text-2xl text-slate-900 tracking-tight whitespace-nowrap">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 py-3 sm:py-3.5 flex items-center justify-between gap-2 sm:gap-4">
+          <div className="flex items-center gap-2.5 sm:gap-3 min-w-0">
+            <div className="shrink-0">{getHeaderIcon()}</div>
+            <span className="font-black text-base sm:text-xl lg:text-2xl text-slate-900 tracking-tight truncate">
               {currentSubjectKey === 'sains-f1'
                 ? 'e-RPH Sains T1 (KP2027) Pintar'
                 : `e-RPH ${subjectShort} KSSM Pintar`}{' '}
-              <span className={`${getHeaderSubTextColor()} font-bold text-xs sm:text-sm lg:text-base`}>
+              <span className={`hidden sm:inline ${getHeaderSubTextColor()} font-bold text-xs sm:text-sm lg:text-base`}>
                 (by Cikgu Hafreez)
               </span>
             </span>
