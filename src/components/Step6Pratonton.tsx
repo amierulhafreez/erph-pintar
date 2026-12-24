@@ -99,12 +99,6 @@ export const Step6Pratonton: React.FC<Step6PratontonProps> = ({
   const isTurquoise = portalSubject === 'sains';
   const isIndigo = portalSubject === 'matematik';
   const isCharcoal = portalSubject === 'matematik-tambahan';
-  const isKp2027 =
-    portalSubject === 'sains-f1' ||
-    displayRph.subjek === 'Sains KP2027' ||
-    displayRph.info?.subjek === 'Sains KP2027' ||
-    displayRph.babId?.startsWith('KP27_') ||
-    !!displayRph.isKp2027;
   const extraClasses = rph.info.kelasTambahan || [];
   const hasMultipleClasses = extraClasses.length > 0;
 
@@ -131,6 +125,12 @@ export const Step6Pratonton: React.FC<Step6PratontonProps> = ({
     selectedClassIndex >= 0 && selectedClassIndex < allClassVariants.length
       ? allClassVariants[selectedClassIndex]
       : rph;
+  const isKp2027 =
+    portalSubject === 'sains-f1' ||
+    displayRph.subjek === 'Sains KP2027' ||
+    displayRph.info?.subjek === 'Sains KP2027' ||
+    displayRph.babId?.startsWith('KP27_') ||
+    !!displayRph.isKp2027;
   const isSains =
     displayRph.subjek === 'Sains' ||
     displayRph.info?.subjek === 'Sains' ||
@@ -189,6 +189,12 @@ export const Step6Pratonton: React.FC<Step6PratontonProps> = ({
     setDownloadNotice('Menyediakan fail PDF berkualiti tinggi...');
     try {
       const res = await muatTurunDokumenPdf(rphSheetRef.current, displayRph, isCompact);
+      if (res && !res.success) {
+        console.error('Ralat muat turun PDF:', res.error);
+        setDownloadNotice('Gagal menjana PDF secara automatik. Sila gunakan butang "Cetak / AirPrint" sebagai alternatif.');
+        setTimeout(() => setDownloadNotice(null), 6000);
+        return;
+      }
       if (res?.method === 'share') {
         setDownloadNotice('Menu perkongsian dibuka. Tekan "Save to Files" (Simpan ke Fail) untuk simpan ke peranti anda.');
       } else {
@@ -221,6 +227,12 @@ export const Step6Pratonton: React.FC<Step6PratontonProps> = ({
         );
       } else {
         res = await muatTurunDokumenWord(displayRph);
+      }
+      if (res && !res.success) {
+        console.error('Ralat muat turun Word:', res.error);
+        setDownloadNotice('Gagal memuat turun fail Word. Sila cuba lagi.');
+        setTimeout(() => setDownloadNotice(null), 5000);
+        return;
       }
       if (res?.method === 'share') {
         setDownloadNotice('Menu perkongsian dibuka. Tekan "Save to Files" atau buka dalam aplikasi Word.');
@@ -255,6 +267,12 @@ export const Step6Pratonton: React.FC<Step6PratontonProps> = ({
       } else {
         res = await muatTurunDokumenSpreadsheet(displayRph);
       }
+      if (res && !res.success) {
+        console.error('Ralat muat turun Spreadsheet:', res.error);
+        setDownloadNotice('Gagal memuat turun fail Spreadsheet. Sila cuba lagi.');
+        setTimeout(() => setDownloadNotice(null), 5000);
+        return;
+      }
       if (res?.method === 'share') {
         setDownloadNotice('Menu perkongsian dibuka. Tekan "Save to Files" atau buka dalam aplikasi Excel / Numbers.');
       } else {
@@ -277,7 +295,18 @@ export const Step6Pratonton: React.FC<Step6PratontonProps> = ({
 
   const handlePrint = () => {
     try {
-      window.print();
+      if (document.activeElement instanceof HTMLElement) {
+        document.activeElement.blur();
+      }
+      setDownloadNotice(null);
+      window.setTimeout(() => {
+        try {
+          window.print();
+        } catch (err) {
+          console.error('Print failed:', err);
+          handleDownloadPdf();
+        }
+      }, 60);
     } catch (e) {
       console.error('Print failed:', e);
       handleDownloadPdf();
@@ -466,7 +495,7 @@ export const Step6Pratonton: React.FC<Step6PratontonProps> = ({
   };
 
   return (
-    <div className="max-w-4xl mx-auto space-y-5">
+    <div className="max-w-4xl mx-auto space-y-5 print:max-w-none print:space-y-0">
       {/* Action Header bar (Hidden on print) */}
       <div className={`relative overflow-hidden print:hidden ${
         isPink
@@ -725,7 +754,7 @@ export const Step6Pratonton: React.FC<Step6PratontonProps> = ({
       {/* ================================================================== */}
       {/* DOCUMENT SHEET: COMPACT 1-PAGE MODE vs STANDARD MODE */}
       {/* ================================================================== */}
-      <div ref={rphSheetRef} id="rph-printable-sheet" className="bg-white rounded-2xl">
+      <div ref={rphSheetRef} id="rph-printable-sheet" className="bg-white rounded-2xl print:rounded-none">
       {isCompact ? (
         /* COMPACT 1-PAGE A4 RPH SHEET */
         <div className="bg-white border border-slate-300 rounded-2xl p-5 sm:p-6 shadow-lg text-slate-900 text-[11px] leading-snug font-sans space-y-2.5 print:border-none print:shadow-none print:p-0 print:text-[10px]">
@@ -1024,7 +1053,7 @@ export const Step6Pratonton: React.FC<Step6PratontonProps> = ({
           </div>
 
           {/* Table 1: Maklumat Asas */}
-          <div className="overflow-x-auto">
+          <div className="overflow-x-auto print:overflow-visible">
             <table className="w-full border-collapse border border-slate-300 text-xs">
               <tbody>
                 <tr>
@@ -1087,7 +1116,7 @@ export const Step6Pratonton: React.FC<Step6PratontonProps> = ({
           </div>
 
           {/* Table 2: Fokus Kurikulum DSKP */}
-          <div className="overflow-x-auto">
+          <div className="overflow-x-auto print:overflow-visible">
             <table className="w-full border-collapse border border-slate-300 text-xs">
               <thead>
                 <tr className="bg-slate-800 text-white font-bold text-left">
@@ -1224,7 +1253,7 @@ export const Step6Pratonton: React.FC<Step6PratontonProps> = ({
           </div>
 
           {/* Table 3: Aktiviti PdPC */}
-          <div className="overflow-x-auto">
+          <div className="overflow-x-auto print:overflow-visible">
             <table className="w-full table-fixed border-collapse border border-slate-300 text-xs">
               <colgroup>
                 <col className="w-[26%]" />
@@ -1423,7 +1452,7 @@ export const Step6Pratonton: React.FC<Step6PratontonProps> = ({
 
           {/* Table 4: Elemen Merentas Kurikulum & BBM */}
           {showAnyElemenTable && (
-            <div className="overflow-x-auto">
+            <div className="overflow-x-auto print:overflow-visible">
               <table className="w-full border-collapse border border-slate-300 text-xs">
                 <thead>
                   <tr className="bg-slate-800 text-white font-bold text-left">
@@ -1559,7 +1588,7 @@ export const Step6Pratonton: React.FC<Step6PratontonProps> = ({
 
           {/* Table 5: Refleksi */}
           {showRefleksi && (
-            <div className="overflow-x-auto">
+            <div className="overflow-x-auto print:overflow-visible">
               <table className="w-full border-collapse border border-slate-300 text-xs">
                 <thead>
                   <tr className="bg-slate-800 text-white font-bold text-left">

@@ -177,6 +177,20 @@ export function dapatkanTajukSubjek(
       tajukJadual: isDlp ? 'SCIENCE FORM 1 (KP2027)' : 'SAINS TINGKATAN 1 (KP2027)',
     };
   }
+  if (s === 'matematik tambahan' || s === 'additional mathematics' || s === 'addmath' || s === 'matematik-tambahan') {
+    return {
+      tajukPendek: isDlp ? 'ADDITIONAL MATHEMATICS' : 'MATEMATIK TAMBAHAN',
+      tajukPenuh: isDlp ? 'ADDITIONAL MATHEMATICS KSSM (DLP)' : (isHeader ? 'MATEMATIK TAMBAHAN SPM' : 'MATEMATIK TAMBAHAN KSSM'),
+      tajukJadual: isDlp ? 'ADDITIONAL MATHEMATICS KSSM (DLP)' : 'MATEMATIK TAMBAHAN KSSM',
+    };
+  }
+  if (s === 'matematik' || s === 'mathematics' || s === 'math') {
+    return {
+      tajukPendek: isDlp ? 'MATHEMATICS' : 'MATEMATIK',
+      tajukPenuh: isDlp ? 'MATHEMATICS KSSM (DLP)' : (isHeader ? 'MATEMATIK SPM' : 'MATEMATIK KSSM'),
+      tajukJadual: isDlp ? 'MATHEMATICS KSSM (DLP)' : 'MATEMATIK KSSM',
+    };
+  }
   if (s === 'sains' || s === 'science') {
     return {
       tajukPendek: isDlp ? 'SCIENCE' : 'SAINS',
@@ -189,6 +203,30 @@ export function dapatkanTajukSubjek(
     tajukPenuh: isDlp ? 'CHEMISTRY DLP' : (isHeader ? 'KIMIA SPM' : 'KIMIA KSSM'),
     tajukJadual: isDlp ? 'CHEMISTRY KSSM (DLP)' : 'KIMIA KSSM',
   };
+}
+
+function dapatkanLabelSubjekFail(rph: RPHData): string {
+  const s = String(rph.subjek || rph.info?.subjek || '').toLowerCase();
+  if (rph.isKp2027 || s === 'sains kp2027' || s === 'sains-f1' || rph.babId?.startsWith('KP27_')) {
+    return 'Sains_KP2027';
+  }
+  if (s === 'biologi' || s === 'biology' || rph.babId?.startsWith('B_')) return 'Biologi';
+  if (s === 'fizik' || s === 'physics' || rph.babId?.startsWith('F_')) return 'Fizik';
+  if (s === 'matematik tambahan' || s === 'additional mathematics' || s === 'matematik-tambahan' || rph.babId?.startsWith('MT_')) {
+    return 'Matematik_Tambahan';
+  }
+  if (s === 'matematik' || s === 'mathematics' || rph.babId?.startsWith('M_')) return 'Matematik';
+  if (s === 'sains' || s === 'science' || rph.babId?.startsWith('S_')) return 'Sains';
+  return 'Kimia';
+}
+
+function sanitasiSegmenFail(raw: string): string {
+  return String(raw || 'Kelas')
+    .trim()
+    .replace(/[/\\:*?"<>|]+/g, '_')
+    .replace(/\s+/g, '')
+    .replace(/_+/g, '_')
+    .replace(/^_|_$/g, '') || 'Kelas';
 }
 
 export function ciptaRPHBaruDefault(initialSubject: SubjekRPH = 'Kimia'): RPHData {
@@ -1417,11 +1455,9 @@ export async function muatTurunDokumenPdf(
     const { html2canvas, jsPDF } = await loadPdfEngine();
 
     const compactMode = isCompact ?? !!rph.isCompact;
-    const isSainsDoc =
-      rph.subjek === 'Sains' ||
-      rph.info?.subjek === 'Sains' ||
-      rph.babId?.startsWith('S_');
-    const fileName = `RPH_${isSainsDoc ? 'Sains' : 'Kimia'}_${compactMode ? 'Compact_' : ''}${rph.bahasa === 'DLP' ? 'DLP_' : ''}${rph.info.kelas.replace(/\s+/g, '')}_${rph.info.tarikh}.pdf`;
+    const subjekFail = dapatkanLabelSubjekFail(rph);
+    const kelasFail = sanitasiSegmenFail(rph.info.kelas);
+    const fileName = `RPH_${subjekFail}_${compactMode ? 'Compact_' : ''}${rph.bahasa === 'DLP' ? 'DLP_' : ''}${kelasFail}_${rph.info.tarikh}.pdf`;
 
     // Render target element using html2canvas-pro (native OKLCH support + fixed A4 width)
     const canvas = await html2canvas(element, {
@@ -1430,6 +1466,8 @@ export async function muatTurunDokumenPdf(
       logging: false,
       backgroundColor: '#ffffff',
       windowWidth: 1024,
+      scrollX: 0,
+      scrollY: 0,
       onclone: (clonedDoc: Document) => {
         const sheet = clonedDoc.getElementById('rph-printable-sheet');
         if (sheet) {
@@ -1439,11 +1477,25 @@ export async function muatTurunDokumenPdf(
           sheet.style.maxWidth = '794px';
           sheet.style.boxSizing = 'border-box';
           sheet.style.margin = '0 auto';
+          sheet.style.borderRadius = '0';
+          sheet.style.boxShadow = 'none';
+          const innerCard = sheet.firstElementChild as HTMLElement | null;
+          if (innerCard) {
+            innerCard.style.border = 'none';
+            innerCard.style.borderRadius = '0';
+            innerCard.style.boxShadow = 'none';
+            innerCard.style.padding = compactMode ? '14px 16px' : '20px 24px';
+          }
+          sheet.querySelectorAll('.overflow-x-auto').forEach((el) => {
+            const hEl = el as HTMLElement;
+            hEl.style.overflow = 'visible';
+            hEl.scrollLeft = 0;
+          });
         }
       },
     });
 
-    const imgData = canvas.toDataURL('image/jpeg', 0.98);
+    const imgData = canvas.toDataURL('image/jpeg', 0.96);
     const pdf = new jsPDF({
       orientation: 'portrait',
       unit: 'mm',
@@ -1459,19 +1511,28 @@ export async function muatTurunDokumenPdf(
 
     if (imgHeight <= printableHeight + 4) {
       // Single A4 page (fits Compact mode)
-      pdf.addImage(imgData, 'JPEG', margin, margin, printableWidth, imgHeight, undefined, 'FAST');
+      const finalHeight = Math.min(imgHeight, printableHeight);
+      const finalWidth = (canvas.width * finalHeight) / canvas.height;
+      const offsetX = margin + (printableWidth - finalWidth) / 2;
+      pdf.addImage(imgData, 'JPEG', offsetX, margin, finalWidth, finalHeight, undefined, 'FAST');
     } else {
-      // Multi-page A4 document
+      // Multi-page A4 document with clean white margin masks
       let heightLeft = imgHeight;
       let position = margin;
 
       pdf.addImage(imgData, 'JPEG', margin, position, printableWidth, imgHeight, undefined, 'FAST');
+      pdf.setFillColor(255, 255, 255);
+      pdf.rect(0, pageHeight - margin, pageWidth, margin, 'F');
       heightLeft -= printableHeight;
 
       while (heightLeft > 2) {
         position = heightLeft - imgHeight + margin;
         pdf.addPage();
         pdf.addImage(imgData, 'JPEG', margin, position, printableWidth, imgHeight, undefined, 'FAST');
+        // Mask top and bottom margins cleanly so previous/next slice pixels never bleed
+        pdf.setFillColor(255, 255, 255);
+        pdf.rect(0, 0, pageWidth, margin, 'F');
+        pdf.rect(0, pageHeight - margin, pageWidth, margin, 'F');
         heightLeft -= printableHeight;
       }
     }
@@ -1489,11 +1550,12 @@ export async function muatTurunDokumenWord(rph: RPHData) {
   const isCompact = !!rph.isCompact;
   const htmlBody = binaHtmlSatuRPH(rph);
 
+  const subjekFail = dapatkanLabelSubjekFail(rph);
   const content = `
     <html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'>
     <head>
       <meta charset='utf-8'>
-      <title>RPH Kimia - ${rph.babTajuk}</title>
+      <title>RPH ${subjekFail.replace(/_/g, ' ')} - ${rph.babTajuk}</title>
       <!--[if gte mso 9]>
       <xml>
         <w:WordDocument>
@@ -1569,11 +1631,8 @@ export async function muatTurunDokumenWord(rph: RPHData) {
   const blob = new Blob(['\ufeff', content], {
     type: 'application/msword',
   });
-  const isSainsDoc =
-    rph.subjek === 'Sains' ||
-    rph.info?.subjek === 'Sains' ||
-    rph.babId?.startsWith('S_');
-  const fileName = `RPH_${isSainsDoc ? 'Sains' : 'Kimia'}_${isCompact ? 'Compact_' : ''}${rph.bahasa === 'DLP' ? 'DLP_' : ''}${rph.info.kelas.replace(/\s+/g, '')}_${rph.info.tarikh}.doc`;
+  const kelasFail = sanitasiSegmenFail(rph.info.kelas);
+  const fileName = `RPH_${subjekFail}_${isCompact ? 'Compact_' : ''}${rph.bahasa === 'DLP' ? 'DLP_' : ''}${kelasFail}_${rph.info.tarikh}.doc`;
 
   return await muatTurunFail(blob, fileName, 'application/msword');
 }
@@ -1594,11 +1653,12 @@ export async function muatTurunRPHMingguanWord(rphList: RPHData[], labelMinggu =
     )
     .join('\n');
 
+  const subjekFailBatch = dapatkanLabelSubjekFail(rphList[0]);
   const content = `
     <html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'>
     <head>
       <meta charset='utf-8'>
-      <title>RPH Kimia ${labelMinggu}</title>
+      <title>RPH ${subjekFailBatch.replace(/_/g, ' ')} ${labelMinggu}</title>
       <!--[if gte mso 9]>
       <xml>
         <w:WordDocument>
@@ -1639,13 +1699,7 @@ export async function muatTurunRPHMingguanWord(rphList: RPHData[], labelMinggu =
   const blob = new Blob(['\ufeff', content], {
     type: 'application/msword',
   });
-  const isSainsBatch = rphList.some(
-    (r) =>
-      r.subjek === 'Sains' ||
-      r.info?.subjek === 'Sains' ||
-      r.babId?.startsWith('S_')
-  );
-  const fileName = `RPH_${isSainsBatch ? 'Sains' : 'Kimia'}_${labelMinggu.replace(/\s+/g, '_')}_Minggu_${rphList[0].info.mingguAkademik || '1'}.doc`;
+  const fileName = `RPH_${subjekFailBatch}_${sanitasiSegmenFail(labelMinggu)}_Minggu_${rphList[0].info.mingguAkademik || '1'}.doc`;
 
   return await muatTurunFail(blob, fileName, 'application/msword');
 }
@@ -1806,12 +1860,10 @@ export function binaHtmlSpreadsheetSatuRPH(rph: RPHData): string {
 }
 
 export async function muatTurunDokumenSpreadsheet(rph: RPHData) {
-  const isSains =
-    rph.subjek === 'Sains' ||
-    rph.info?.subjek === 'Sains' ||
-    rph.babId?.startsWith('S_');
+  const subjekFail = dapatkanLabelSubjekFail(rph);
   const isCompact = !!rph.isCompact;
-  const fileName = `RPH_${isSains ? 'Sains' : 'Kimia'}_${isCompact ? 'Compact_' : ''}${rph.bahasa === 'DLP' ? 'DLP_' : ''}${rph.info.kelas.replace(/\s+/g, '')}_${rph.info.tarikh}.xls`;
+  const kelasFail = sanitasiSegmenFail(rph.info.kelas);
+  const fileName = `RPH_${subjekFail}_${isCompact ? 'Compact_' : ''}${rph.bahasa === 'DLP' ? 'DLP_' : ''}${kelasFail}_${rph.info.tarikh}.xls`;
 
   const htmlTable = binaHtmlSpreadsheetSatuRPH(rph);
 
@@ -1849,13 +1901,8 @@ export async function muatTurunDokumenSpreadsheet(rph: RPHData) {
 
 export async function muatTurunRPHMingguanSpreadsheet(rphList: RPHData[], labelMinggu = 'Mingguan') {
   if (rphList.length === 0) return;
-  const isSainsBatch = rphList.some(
-    (r) =>
-      r.subjek === 'Sains' ||
-      r.info?.subjek === 'Sains' ||
-      r.babId?.startsWith('S_')
-  );
-  const fileName = `RPH_${isSainsBatch ? 'Sains' : 'Kimia'}_${labelMinggu.replace(/\s+/g, '_')}_Minggu_${rphList[0].info.mingguAkademik || '1'}.xls`;
+  const subjekFailBatch = dapatkanLabelSubjekFail(rphList[0]);
+  const fileName = `RPH_${subjekFailBatch}_${sanitasiSegmenFail(labelMinggu)}_Minggu_${rphList[0].info.mingguAkademik || '1'}.xls`;
 
   // 1. Summary Master Table (Jadual Ringkasan Mingguan)
   const summaryRows = rphList.map((r, i) => `

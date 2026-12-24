@@ -885,7 +885,8 @@ export default function App() {
         </div>
       </footer>
 
-      {/* Modals */}
+      {/* Modals (never show in print output) */}
+      <div className="print:hidden">
       <QuickGeneratorModal
         isOpen={isQuickGenOpen}
         onClose={() => setIsQuickGenOpen(false)}
@@ -943,7 +944,7 @@ export default function App() {
         isOpen={isFeedbackOpen}
         onClose={() => setIsFeedbackOpen(false)}
         defaultNama={currentUser?.displayName || rph.info.namaGuru}
-        defaultSekolah={rph.info.sekolah}
+        defaultSekolah={rph.info.namaSekolah}
         defaultSubjek={activeSubjek}
       />
 
@@ -958,6 +959,7 @@ export default function App() {
           }}
         />
       )}
+      </div>
     </div>
   );
 }
