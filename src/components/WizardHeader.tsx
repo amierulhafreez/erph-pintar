@@ -84,22 +84,22 @@ export const WizardHeader: React.FC<WizardHeaderProps> = ({
     <header className="bg-white/75 backdrop-blur-2xl border-b border-white/70 sticky top-0 z-40 shadow-[0_4px_20px_rgba(0,0,0,0.03)] ring-1 ring-black/5">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Top Navbar */}
-        <div className="py-2 flex flex-wrap items-center justify-between gap-2.5 border-b border-slate-200/60">
+        <div className="py-2 flex flex-wrap items-center justify-between gap-2 sm:gap-2.5 border-b border-slate-200/60">
           <div className="flex items-center space-x-2.5 sm:space-x-3 min-w-0">
             <img
               src="/assets/logo.png"
               alt="e-RPH Pintar"
-              className="w-10 h-10 sm:w-12 sm:h-12 rounded-xl object-cover shadow-md shadow-amber-950/20 ring-1.5 ring-amber-400/40 shrink-0 hover:scale-105 transition-transform"
+              className="w-9 h-9 sm:w-12 sm:h-12 rounded-xl object-cover shadow-md shadow-amber-950/20 ring-1.5 ring-amber-400/40 shrink-0 hover:scale-105 transition-transform"
             />
             <div className="min-w-0">
-              <div className="flex items-center flex-wrap gap-1.5 sm:gap-2">
-                <span className="font-black text-lg sm:text-xl lg:text-2xl text-slate-900 tracking-tight leading-tight">
+              <div className="flex items-center flex-wrap gap-1 sm:gap-2">
+                <span className="font-black text-base sm:text-xl lg:text-2xl text-slate-900 tracking-tight leading-tight">
                   {subjectTitle || `e-RPH ${subjek} KSSM Pintar`}{' '}
-                  <span className={`${isPink ? 'text-pink-700' : isAmber ? 'text-amber-700' : isTurquoise ? 'text-sky-700' : isViolet ? 'text-violet-700' : isIndigo ? 'text-indigo-700' : 'text-emerald-700'} font-bold text-xs sm:text-sm lg:text-base`}>
+                  <span className={`hidden sm:inline ${isPink ? 'text-pink-700' : isAmber ? 'text-amber-700' : isTurquoise ? 'text-sky-700' : isViolet ? 'text-violet-700' : isIndigo ? 'text-indigo-700' : 'text-emerald-700'} font-bold text-xs sm:text-sm lg:text-base`}>
                     (by Cikgu Hafreez)
                   </span>
                 </span>
-                <span className={`inline-flex items-center px-2 py-0.2 rounded-full text-[10px] font-bold ${
+                <span className={`hidden sm:inline-flex items-center px-2 py-0.2 rounded-full text-[10px] font-bold ${
                   isPink
                     ? 'bg-pink-500/10 text-pink-900 border border-pink-500/20'
                     : isAmber

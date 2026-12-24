@@ -226,33 +226,36 @@ export const LandingPortal: React.FC<LandingPortalProps> = ({ openFeedbackOnLoad
       <BackgroundHexPattern theme="portal" />
 
       {/* Top Navbar - Apple Frosted Glass */}
-      <header className="sticky top-0 z-40 bg-white/70 backdrop-blur-2xl border-b border-white/60 shadow-[0_4px_24px_-4px_rgba(15,23,42,0.03)] px-4 sm:px-8 py-3.5 transition-all">
-        <div className="max-w-7xl mx-auto flex items-center justify-between">
-          <div className="flex items-center gap-3">
+      <header className="sticky top-0 z-40 bg-white/80 backdrop-blur-2xl border-b border-white/60 shadow-[0_4px_24px_-4px_rgba(15,23,42,0.03)] px-3.5 sm:px-8 py-2.5 sm:py-3.5 transition-all">
+        <div className="max-w-7xl mx-auto flex items-center justify-between gap-2 sm:gap-4">
+          <div className="flex items-center gap-2.5 sm:gap-3 min-w-0">
             <img
               src="/assets/logo.png"
               alt="e-RPH Pintar"
-              className="w-11 h-11 sm:w-13 sm:h-13 rounded-2xl object-cover shadow-md shadow-amber-950/20 ring-1.5 ring-amber-400/40 shrink-0"
+              className="w-9 h-9 sm:w-12 sm:h-12 rounded-xl sm:rounded-2xl object-cover shadow-md shadow-amber-950/20 ring-1.5 ring-amber-400/40 shrink-0"
             />
-            <div>
+            <div className="min-w-0">
               <div className="flex items-center gap-2">
-                <h1 className="text-xl sm:text-2xl lg:text-3xl font-black tracking-[-0.03em] text-slate-900 leading-none">
+                <h1 className="text-lg sm:text-2xl lg:text-3xl font-black tracking-[-0.03em] text-slate-900 leading-none whitespace-nowrap">
                   e-RPH Pintar
                 </h1>
-                <span className="text-xs sm:text-sm px-2.5 py-0.5 rounded-full bg-slate-900/5 text-slate-700 font-bold border border-slate-900/10">
+                <span className="hidden md:inline-flex text-xs sm:text-sm px-2.5 py-0.5 rounded-full bg-slate-900/5 text-slate-700 font-bold border border-slate-900/10 whitespace-nowrap shrink-0">
                   by Cikgu Hafreez
                 </span>
               </div>
-              <p className="text-xs sm:text-sm text-slate-500 font-medium tracking-tight mt-0.5">
+              <p className="sm:hidden text-[11px] text-slate-500 font-semibold leading-tight mt-0.5 whitespace-nowrap">
+                by Cikgu Hafreez
+              </p>
+              <p className="hidden sm:block text-xs sm:text-sm text-slate-500 font-medium tracking-tight mt-0.5 truncate">
                 Portal Janaan RPH KSSM &amp; KP2027 Lengkap DSKP / DK, AI &amp; Pedagogi HIKMAH
               </p>
             </div>
           </div>
 
-          <div className="flex items-center gap-2.5">
+          <div className="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
             <Link
               to="/Sains-KP2027"
-              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-violet-600 hover:bg-violet-700 text-white text-xs font-extrabold shadow-sm transition hover:-translate-y-0.5"
+              className="hidden lg:inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-violet-600 hover:bg-violet-700 text-white text-xs font-extrabold shadow-sm transition hover:-translate-y-0.5 whitespace-nowrap shrink-0"
             >
               <Sparkles className="w-3.5 h-3.5 text-amber-300" />
               <span>Baharu: Modul Sains T1 (KP2027)</span>
@@ -261,7 +264,7 @@ export const LandingPortal: React.FC<LandingPortalProps> = ({ openFeedbackOnLoad
 
             {visitorStats && (
               <div
-                className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-slate-900/[0.04] hover:bg-slate-900/[0.07] border border-slate-900/10 text-xs font-bold text-slate-700 shadow-2xs transition-all"
+                className="hidden xl:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-slate-900/[0.04] hover:bg-slate-900/[0.07] border border-slate-900/10 text-xs font-bold text-slate-700 shadow-2xs transition-all whitespace-nowrap shrink-0"
                 title="Jumlah lawatan yang direkodkan ke portal e-RPH Pintar"
               >
                 <span className="flex h-2 w-2 relative">
@@ -276,14 +279,14 @@ export const LandingPortal: React.FC<LandingPortalProps> = ({ openFeedbackOnLoad
             <button
               type="button"
               onClick={() => setIsFeedbackOpen(true)}
-              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/85 hover:bg-white text-slate-700 hover:text-blue-600 border border-slate-200/80 shadow-xs text-xs font-bold transition cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-3 sm:px-3.5 py-1.5 rounded-full bg-white/90 hover:bg-white text-slate-700 hover:text-blue-600 border border-slate-200/80 shadow-xs text-[11px] sm:text-xs font-bold transition cursor-pointer whitespace-nowrap shrink-0"
               title="Borang Maklum Balas Pengguna e-RPH"
             >
-              <MessageSquareHeart className="w-3.5 h-3.5 text-rose-500" />
+              <MessageSquareHeart className="w-3.5 h-3.5 text-rose-500 shrink-0" />
               <span>Maklum Balas</span>
             </button>
 
-            <div className="hidden sm:inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/80 backdrop-blur-xl border border-white/90 shadow-[0_2px_8px_-2px_rgba(0,0,0,0.05),inset_0_1px_1px_rgba(255,255,255,0.9)] text-xs font-semibold text-slate-700">
+            <div className="hidden xl:inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/80 backdrop-blur-xl border border-white/90 shadow-[0_2px_8px_-2px_rgba(0,0,0,0.05),inset_0_1px_1px_rgba(255,255,255,0.9)] text-xs font-semibold text-slate-700 whitespace-nowrap shrink-0">
               <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
               <ShieldCheck className="w-3.5 h-3.5 text-emerald-600" />
               <span>Sistem Pengaktifan Berlesen</span>
@@ -293,40 +296,40 @@ export const LandingPortal: React.FC<LandingPortalProps> = ({ openFeedbackOnLoad
       </header>
 
       {/* Main Container */}
-      <main className="relative z-10 max-w-7xl mx-auto px-4 sm:px-8 py-10 sm:py-16 space-y-14 flex-1 w-full">
+      <main className="relative z-10 max-w-7xl mx-auto px-4 sm:px-8 py-6 sm:py-16 space-y-10 sm:space-y-14 flex-1 w-full">
         {/* Apple Keynote Hero Section */}
-        <div className="text-center max-w-3xl mx-auto space-y-5">
+        <div className="text-center max-w-3xl mx-auto space-y-4 sm:space-y-5">
           {/* Top Apple Pill Badge & Visitor Traffic */}
-          <div className="flex flex-wrap items-center justify-center gap-2.5">
-            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/85 backdrop-blur-xl border border-white/90 shadow-[0_4px_16px_-4px_rgba(15,23,42,0.06),inset_0_1px_1px_rgba(255,255,255,0.95)] text-slate-800 text-xs font-bold tracking-tight">
-              <span className="flex h-2 w-2 relative">
+          <div className="flex flex-wrap items-center justify-center gap-2">
+            <div className="inline-flex items-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-1.5 rounded-full bg-white/85 backdrop-blur-xl border border-white/90 shadow-[0_4px_16px_-4px_rgba(15,23,42,0.06),inset_0_1px_1px_rgba(255,255,255,0.95)] text-slate-800 text-[11px] sm:text-xs font-bold tracking-tight max-w-full">
+              <span className="flex h-2 w-2 relative shrink-0">
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
                 <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500" />
               </span>
-              <span className="text-slate-500 font-medium">e-RPH PINTAR 2.0</span>
+              <span className="text-slate-500 font-medium whitespace-nowrap">e-RPH PINTAR 2.0</span>
               <span className="text-slate-300">•</span>
-              <span className="bg-gradient-to-r from-emerald-600 to-teal-600 bg-clip-text text-transparent font-bold">
+              <span className="bg-gradient-to-r from-emerald-600 to-teal-600 bg-clip-text text-transparent font-bold truncate">
                 Ekosistem RPH Generasi Baharu
               </span>
             </div>
 
             <Link
               to="/Sains-KP2027"
-              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-violet-600 hover:bg-violet-700 text-white text-xs font-extrabold shadow-sm transition hover:-translate-y-0.5"
+              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-violet-600 hover:bg-violet-700 text-white text-[11px] sm:text-xs font-extrabold shadow-sm transition hover:-translate-y-0.5 whitespace-nowrap"
             >
-              <Sparkles className="w-3.5 h-3.5 text-amber-300" />
+              <Sparkles className="w-3.5 h-3.5 text-amber-300 shrink-0" />
               <span>Baharu: Modul Sains T1 (KP2027)</span>
-              <ArrowRight className="w-3.5 h-3.5" />
+              <ArrowRight className="w-3.5 h-3.5 shrink-0" />
             </Link>
 
             {visitorStats && (
-              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-900/[0.04] border border-slate-900/10 text-xs font-semibold text-slate-700 shadow-2xs backdrop-blur-md">
-                <Eye className="w-3.5 h-3.5 text-indigo-600" />
+              <div className="inline-flex items-center gap-1.5 sm:gap-2 px-3 sm:px-3.5 py-1.5 rounded-full bg-slate-900/[0.04] border border-slate-900/10 text-[11px] sm:text-xs font-semibold text-slate-700 shadow-2xs backdrop-blur-md whitespace-nowrap">
+                <Eye className="w-3.5 h-3.5 text-indigo-600 shrink-0" />
                 <span>
                   <strong className="text-slate-900 font-bold">{visitorStats.total.toLocaleString()}</strong> lawatan guru
                 </span>
                 {visitorStats.today > 0 && (
-                  <span className="text-[10px] px-1.5 py-0.2 rounded-md bg-emerald-100 text-emerald-800 font-extrabold">
+                  <span className="text-[10px] px-1.5 py-0.5 rounded-md bg-emerald-100 text-emerald-800 font-extrabold">
                     +{visitorStats.today} hari ini
                   </span>
                 )}
@@ -335,7 +338,7 @@ export const LandingPortal: React.FC<LandingPortalProps> = ({ openFeedbackOnLoad
           </div>
 
           {/* Headline */}
-          <h2 className="text-4xl sm:text-6xl font-black text-slate-900 tracking-[-0.04em] leading-[1.08]">
+          <h2 className="text-[1.95rem] sm:text-5xl lg:text-6xl font-black text-slate-900 tracking-[-0.03em] leading-[1.12] px-1 sm:px-0">
             Penyedia RPH Terpantas Untuk{' '}
             <span className="bg-gradient-to-r from-emerald-600 via-teal-500 to-pink-600 bg-clip-text text-transparent drop-shadow-xs">
               Guru STEM Malaysia
@@ -343,13 +346,13 @@ export const LandingPortal: React.FC<LandingPortalProps> = ({ openFeedbackOnLoad
           </h2>
 
           {/* Subtitle */}
-          <p className="text-base sm:text-lg text-slate-600 max-w-2xl mx-auto leading-relaxed tracking-[-0.01em] font-normal">
+          <p className="text-sm sm:text-lg text-slate-600 max-w-2xl mx-auto leading-relaxed tracking-[-0.01em] font-normal px-1 sm:px-0">
             Sediakan Rancangan Pengajaran Harian (RPH) mengikut sukatan DSKP KSSM &amp; Dokumen Kurikulum (DK) KP2027 rasmi,
             lengkap 7 Kompetensi &amp; Pembentukan Karakter, objektif SMART, aktiviti 5E Pedagogi HIKMAH serta muat turun PDF kemas 1 muka surat dalam masa 30 saat.
           </p>
 
           {/* Apple Quick Pill Highlights */}
-          <div className="pt-2 flex flex-wrap items-center justify-center gap-2.5 sm:gap-3 text-xs font-semibold text-slate-700">
+          <div className="pt-1 flex flex-wrap items-center justify-center gap-2 sm:gap-3 text-[11px] sm:text-xs font-semibold text-slate-700">
             <div className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/70 backdrop-blur-md border border-white/80 shadow-xs">
               <Zap className="w-3.5 h-3.5 text-amber-500" />
               <span>30 Saat Sedia</span>
@@ -393,7 +396,7 @@ export const LandingPortal: React.FC<LandingPortalProps> = ({ openFeedbackOnLoad
               return (
                 <div
                   key={sub.key}
-                  className={`relative group rounded-[28px] p-6 sm:p-7 transition-all duration-300 flex flex-col justify-between overflow-hidden ${
+                  className={`relative group rounded-[24px] sm:rounded-[28px] p-5 sm:p-7 transition-all duration-300 flex flex-col justify-between overflow-hidden ${
                     isReady
                       ? `bg-white/75 backdrop-blur-2xl border border-white/90 shadow-[0_12px_40px_-8px_rgba(15,23,42,0.06),inset_0_1px_2px_rgba(255,255,255,0.95)] hover:-translate-y-2 hover:bg-white/90 ${borderStyle}`
                       : 'bg-white/45 backdrop-blur-xl border border-white/50 opacity-70 shadow-xs'
@@ -504,7 +507,7 @@ export const LandingPortal: React.FC<LandingPortalProps> = ({ openFeedbackOnLoad
         </div>
 
         {/* Apple Pro Bento Showcase Section */}
-        <section className="relative rounded-[36px] bg-gradient-to-br from-slate-950 via-slate-900 to-slate-950 text-white p-8 sm:p-12 border border-white/15 backdrop-blur-2xl shadow-[0_25px_60px_-15px_rgba(15,23,42,0.4)] overflow-hidden">
+        <section className="relative rounded-[26px] sm:rounded-[36px] bg-gradient-to-br from-slate-950 via-slate-900 to-slate-950 text-white p-6 sm:p-12 border border-white/15 backdrop-blur-2xl shadow-[0_25px_60px_-15px_rgba(15,23,42,0.4)] overflow-hidden">
           {/* Ambient luminous light orbs inside dark section */}
           <div className="absolute -top-32 -right-32 w-96 h-96 bg-emerald-500/15 rounded-full blur-3xl pointer-events-none" />
           <div className="absolute -bottom-32 -left-32 w-96 h-96 bg-teal-500/15 rounded-full blur-3xl pointer-events-none" />
@@ -761,7 +764,7 @@ export const LandingPortal: React.FC<LandingPortalProps> = ({ openFeedbackOnLoad
         </section>
 
         {/* 2. Bahagian Hubungi Cikgu Hafreez - Telegram & WhatsApp */}
-        <section id="hubungi" className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#0e1e2d] via-[#102438] to-[#0a1520] p-7 sm:p-10 border border-cyan-900/40 shadow-xl text-white">
+        <section id="hubungi" className="relative overflow-hidden rounded-2xl sm:rounded-3xl bg-gradient-to-br from-[#0e1e2d] via-[#102438] to-[#0a1520] p-5 sm:p-10 border border-cyan-900/40 shadow-xl text-white">
           <div className="absolute -right-16 -top-16 w-80 h-80 bg-[#0088cc]/15 rounded-full blur-3xl pointer-events-none" />
           <div className="absolute -left-16 -bottom-16 w-80 h-80 bg-teal-500/10 rounded-full blur-3xl pointer-events-none" />
 
@@ -780,35 +783,35 @@ export const LandingPortal: React.FC<LandingPortalProps> = ({ openFeedbackOnLoad
                 Ada sebarang pertanyaan berkaitan silibus DSKP, kod akses akaun sekolah/daerah, atau maklum balas penambahbaikan modul e-RPH Pintar? Anda dialu-alukan untuk terus berhubung melalui Telegram atau WhatsApp rasmi.
               </p>
 
-              <div className="flex flex-wrap items-center gap-3 pt-2">
+              <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-2.5 sm:gap-3 pt-2">
                 <a
                   href="https://t.me/amierulhafreez"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2.5 px-6 py-3 rounded-2xl font-bold text-sm bg-gradient-to-r from-[#0088cc] to-[#00a2ed] hover:from-[#0077b5] hover:to-[#0091d5] text-white shadow-lg shadow-[#0088cc]/30 hover:scale-[1.02] active:scale-[0.98] transition-all cursor-pointer"
+                  className="inline-flex items-center justify-center gap-2.5 px-5 sm:px-6 py-3 rounded-2xl font-bold text-sm bg-gradient-to-r from-[#0088cc] to-[#00a2ed] hover:from-[#0077b5] hover:to-[#0091d5] text-white shadow-lg shadow-[#0088cc]/30 hover:scale-[1.02] active:scale-[0.98] transition-all cursor-pointer"
                 >
-                  <Send className="w-4 h-4" />
+                  <Send className="w-4 h-4 shrink-0" />
                   <span>Telegram @amierulhafreez</span>
-                  <ExternalLink className="w-3.5 h-3.5 text-white/70" />
+                  <ExternalLink className="w-3.5 h-3.5 text-white/70 shrink-0" />
                 </a>
 
                 <a
                   href="https://wa.me/amierulhafreez"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2.5 px-6 py-3 rounded-2xl font-bold text-sm bg-gradient-to-r from-[#25D366] to-[#128C7E] hover:from-[#22bf5b] hover:to-[#0f7a6e] text-white shadow-lg shadow-[#25D366]/30 border border-[#25D366]/40 hover:scale-[1.02] active:scale-[0.98] transition-all cursor-pointer"
+                  className="inline-flex items-center justify-center gap-2.5 px-5 sm:px-6 py-3 rounded-2xl font-bold text-sm bg-gradient-to-r from-[#25D366] to-[#128C7E] hover:from-[#22bf5b] hover:to-[#0f7a6e] text-white shadow-lg shadow-[#25D366]/30 border border-[#25D366]/40 hover:scale-[1.02] active:scale-[0.98] transition-all cursor-pointer"
                 >
-                  <MessageCircle className="w-4 h-4 fill-white/20" />
+                  <MessageCircle className="w-4 h-4 fill-white/20 shrink-0" />
                   <span>WhatsApp @amierulhafreez</span>
-                  <ExternalLink className="w-3.5 h-3.5 text-white/70" />
+                  <ExternalLink className="w-3.5 h-3.5 text-white/70 shrink-0" />
                 </a>
 
                 <button
                   type="button"
                   onClick={() => setIsFeedbackOpen(true)}
-                  className="inline-flex items-center gap-2.5 px-6 py-3 rounded-2xl font-bold text-sm bg-gradient-to-r from-blue-600 via-indigo-600 to-teal-600 hover:from-blue-500 hover:to-indigo-500 text-white shadow-lg shadow-indigo-600/30 border border-white/20 hover:scale-[1.02] active:scale-[0.98] transition-all cursor-pointer"
+                  className="inline-flex items-center justify-center gap-2.5 px-5 sm:px-6 py-3 rounded-2xl font-bold text-sm bg-gradient-to-r from-blue-600 via-indigo-600 to-teal-600 hover:from-blue-500 hover:to-indigo-500 text-white shadow-lg shadow-indigo-600/30 border border-white/20 hover:scale-[1.02] active:scale-[0.98] transition-all cursor-pointer"
                 >
-                  <MessageSquareHeart className="w-4 h-4 text-white" />
+                  <MessageSquareHeart className="w-4 h-4 text-white shrink-0" />
                   <span>Borang Maklum Balas</span>
                 </button>
               </div>
@@ -873,7 +876,7 @@ export const LandingPortal: React.FC<LandingPortalProps> = ({ openFeedbackOnLoad
             </p>
             <Link
               to="/Sains-KP2027"
-              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-violet-600 hover:bg-violet-700 text-white text-xs font-extrabold shadow-sm transition hover:-translate-y-0.5"
+              className="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-violet-600 hover:bg-violet-700 text-white text-xs font-extrabold shadow-sm transition hover:-translate-y-0.5 whitespace-nowrap"
             >
               <Sparkles className="w-3.5 h-3.5 text-amber-300" />
               <span>Baharu: Modul Sains T1 (KP2027)</span>
