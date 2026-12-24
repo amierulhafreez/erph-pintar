@@ -30,11 +30,38 @@
           return this[n];
         };
       }
+      window.__erphErrors = [];
+      function __showErphFallback(msg) {
+        try {
+          var root = document.getElementById('root');
+          if (!root || root.children.length > 0) return;
+          root.innerHTML =
+            '<div style="font-family:-apple-system,system-ui,sans-serif;padding:24px;max-width:420px;margin:48px auto;text-align:center;color:#0f172a;">' +
+            '<h2 style="font-size:18px;font-weight:800;margin:0 0 8px;">Gagal memuatkan e-RPH Pintar</h2>' +
+            '<p style="font-size:13px;color:#475569;margin:0 0 12px;word-break:break-word;">' +
+            String(msg || 'Ralat tidak diketahui') +
+            '</p>' +
+            '<button onclick="location.replace(location.pathname+\'?v=\'+Date.now())" style="background:#0f172a;color:#fff;border:none;border-radius:12px;padding:12px 20px;font-size:14px;font-weight:700;cursor:pointer;">Muat Semula Halaman</button>' +
+            '</div>';
+        } catch (e) {}
+      }
+      window.addEventListener('error', function (ev) {
+        var target = ev.target || ev.srcElement;
+        var msg = ev.message || (target && target.src ? 'Failed to load: ' + target.src : 'Runtime error');
+        window.__erphErrors.push(msg);
+        setTimeout(function () { __showErphFallback(msg); }, 400);
+      }, true);
+      window.addEventListener('unhandledrejection', function (ev) {
+        var reason = ev.reason;
+        var msg = reason ? (reason.message || String(reason)) : 'Promise rejection';
+        window.__erphErrors.push(msg);
+        setTimeout(function () { __showErphFallback(msg); }, 400);
+      });
       window.addEventListener('vite:preloadError', function () {
         try {
           if (!sessionStorage.getItem('erph_asset_reload')) {
             sessionStorage.setItem('erph_asset_reload', '1');
-            window.location.reload();
+            window.location.replace(window.location.pathname + '?v=' + Date.now());
           }
         } catch (e) {}
       });
